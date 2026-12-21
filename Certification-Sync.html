@@ -73,7 +73,7 @@
             <span id="autoYearRolloverBadge" class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">12월 차년도 자동전환 활성</span>
             <span id="syncStatusBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">로컬 저장됨</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">큐넷 전 종목 · 원자력 · 국가공인 · 어학 · 민간 · 국제기술 통합 관리</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">큐넷 전 종목 · 국가전문 · 원자력 · 국가공인 · 어학 · 민간 · 국제기술 통합 관리</p>
         </div>
       </div>
 
@@ -185,7 +185,7 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="전 종목 검색 (예: 3D프린터개발산업기사, 조경기사, 대기환경, 환경기능사, RI, ADsP)" class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="searchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="전 종목 검색 (예: 소방시설관리사, 연구실안전관리사, 환경측정분석사, 대기환경기사, RI)" class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600">✕</button>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -200,10 +200,11 @@
           </div>
         </div>
 
-        <!-- 7 Category Filter Tabs -->
+        <!-- 8 Category Filter Tabs (국가전문 추가) -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="categoryFilterBar">
           <button type="button" data-cat="ALL" onclick="setCategoryFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-600 text-white whitespace-nowrap">전체</button>
           <button type="button" data-cat="국가기술" onclick="setCategoryFilter('국가기술')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">국가기술</button>
+          <button type="button" data-cat="국가전문" onclick="setCategoryFilter('국가전문')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">국가전문</button>
           <button type="button" data-cat="원자력" onclick="setCategoryFilter('원자력')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">원자력</button>
           <button type="button" data-cat="국가공인" onclick="setCategoryFilter('국가공인')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">국가공인</button>
           <button type="button" data-cat="어학" onclick="setCategoryFilter('어학')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 whitespace-nowrap">어학</button>
@@ -219,8 +220,9 @@
               <button type="button" data-st="CONFIRMED" onclick="setStatusFilter('CONFIRMED')" class="px-2.5 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">확정만</button>
               <button type="button" data-st="FORECAST" onclick="setStatusFilter('FORECAST')" class="px-2.5 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">예상만</button>
             </div>
-            <select id="gradeFilterSelect" onchange="setGradeFilter(this.value)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-700 dark:text-slate-200" aria-label="국가기술 등급 필터">
+            <select id="gradeFilterSelect" onchange="setGradeFilter(this.value)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-700 dark:text-slate-200" aria-label="자격 등급 필터">
               <option value="ALL">전체 등급</option>
+              <option value="전문자격">전문자격 (국가전문)</option>
               <option value="기사">기사</option>
               <option value="산업기사">산업기사</option>
               <option value="기능사">기능사 (정기·상시)</option>
@@ -301,6 +303,7 @@
             <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">카테고리 분류 *</label>
             <select id="formCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold">
               <option value="국가기술">국가기술 (큐넷 · K-data)</option>
+              <option value="국가전문">국가전문 (소방시설 · 연구실안전 · 환경측정분석 등)</option>
               <option value="원자력">원자력 (KINS 면허 · 기술자격)</option>
               <option value="국가공인">국가공인 (공인 민간자격)</option>
               <option value="어학">어학 (TOEIC · JPT · JLPT 등)</option>
@@ -1192,7 +1195,7 @@
 
       // ==================== 6. 국제기술 ====================
       {
-        id: 'intl_ncees_fe', category: '국제기술', grade: '국제자격', baseCertName: 'FE (미국 예비기술사)', name: 'FE (Fundamentals of Engineering · 미국 예비기술사)',
+        id: 'intl_ncees_fe', category: '국제기술', grade: '국제자격', baseCertName: 'FE', name: 'FE (Fundamentals of Engineering · 미국 예비기술사)',
         agency: '미국 NCEES · 한국기술사회(KPEA) / Pearson VUE',
         round: '연중 상시 CBT', annualRoundsText: '분기별 Pearson VUE CBT 상시 예약',
         isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: 'Pearson VUE 서울 CBT 센터 시험 (6시간 · 110문항)',
@@ -1203,7 +1206,7 @@
         isConfirmed: true, userMemo: 'CBT 예약 후 [접수일 지정] 버튼으로 내 실제 시험일을 업데이트하세요'
       },
       {
-        id: 'intl_ncees_pe', category: '국제기술', grade: '국제자격', baseCertName: 'PE (미국 기술사)', name: 'PE (Professional Engineer · 미국 기술사)',
+        id: 'intl_ncees_pe', category: '국제기술', grade: '국제자격', baseCertName: 'PE', name: 'PE (Professional Engineer · 미국 기술사)',
         agency: '미국 NCEES · 한국기술사회(KPEA) / Pearson VUE',
         round: '연중 CBT 예약', annualRoundsText: '전공별 연중 CBT 상시 예약 (서류심사 통과 후)',
         isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: 'Pearson VUE CBT 8~9시간 전공 실무 시험 (80문항)',
@@ -1214,7 +1217,7 @@
         isConfirmed: true, userMemo: 'CBT 예약 후 [접수일 지정] 버튼으로 내 실제 시험일을 업데이트하세요'
       },
       {
-        id: 'intl_pmi_pmp', category: '국제기술', grade: '국제자격', baseCertName: 'PMP (프로젝트관리전문가)', name: 'PMP (Project Management Professional)',
+        id: 'intl_pmi_pmp', category: '국제기술', grade: '국제자격', baseCertName: 'PMP', name: 'PMP (Project Management Professional)',
         agency: '미국 PMI · Pearson VUE (교육협력: KPC·KPMA)',
         round: '연중 상시 CBT', annualRoundsText: 'PMI 자격심사 승인 후 1년 내 상시 CBT 예약',
         isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: 'Pearson VUE 센터/온라인 CBT (180문항 · 230분)',
@@ -1223,7 +1226,223 @@
         overview: '미국 프로젝트관리협회(PMI)가 인증하는 국제 프로젝트 관리 전문가 자격입니다.',
         docApplyStart: '2027-01-15', docApplyEnd: '2027-04-15', docExamDate: '2027-04-24', docPassDate: '2027-04-25', finalPassDate: '2027-04-25',
         isConfirmed: true, userMemo: 'CBT 예약 후 [접수일 지정]으로 내 시험일을 업데이트하세요'
+      },
+
+      // ==================== 7. 국가전문자격 (소방 · 연구실안전 · 환경측정분석 · 환경영향평가 · 큐넷 전문자격 전 종목) ====================
+      {
+        id: 'pro_fire_facility_2027', category: '국가전문', grade: '전문자격', baseCertName: '소방시설관리사', name: '소방시설관리사',
+        agency: '한국산업인력공단 (Q-Net) · 소방청',
+        round: '제27회 (연 1회)', annualRoundsText: '2027년 제27회 (1차 5.1 · 2차 9.4)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '2027 개편 2차 논문·기입형 2과목: 소방시설등 점검실무, 소방시설등 관리실무',
+        writtenSubjects: ['소방안전관리론', '소방기계 점검실무', '소방전기 점검실무', '소방 관계 법령 (2027 개편 4과목)'],
+        writtenMethod: '1차 객관식 선택형 (과목당 40점 이상 · 평균 60점 이상) / 1차 합격 시 다음 회 시험에 한해 1차 면제',
+        overview: '특정소방대상물의 소방시설 점검·정비 및 유지관리 업무를 수행하는 소방 분야 최상위 국가전문자격입니다. 2027년 제27회부터 개편 시험과목(1차 4과목·2차 점검실무/관리실무)과 개편 응시자격이 적용됩니다.',
+        docApplyStart: '2027-03-29', docApplyEnd: '2027-04-02', docExamDate: '2027-05-01', docPassDate: '2027-06-02',
+        pracApplyStart: '2027-07-26', pracApplyEnd: '2027-07-30', pracExamDate: '2027-09-04', pracExamNote: '2차 논술·필답형 9.4(토)', finalPassDate: '2027-12-08',
+        isConfirmed: true, userMemo: '한국산업인력공단 2027 국가전문자격 사전공고 확정 일정 (2027 과목 개편 적용)'
+      },
+      {
+        id: 'pro_lab_safety_2027', category: '국가전문', grade: '전문자격', baseCertName: '연구실안전관리사', name: '연구실안전관리사',
+        agency: '과학기술정보통신부 · 국가연구안전관리본부 (위탁시행: 한국생산성본부)',
+        round: '제6회 (연 1회 · 예상공고)', annualRoundsText: '매년 연 1회 시행 (통상 3~4월 공고 · 7월 1차 · 10월 2차)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '제2차 시험: 연구실 안전관리 실무 (단답형·서술형 필답 120분)',
+        writtenSubjects: [
+          '연구실 안전 관련 법령',
+          '연구실 안전관리 이론 및 체계',
+          '연구실 화학(가스) 안전관리',
+          '연구실 기계·물리 안전관리',
+          '연구실 생물 안전관리',
+          '연구실 전기·소방 안전관리',
+          '연구활동종사자 보건·위생관리 및 인간공학적 안전관리'
+        ],
+        writtenMethod: '제1차 객관식 4지선다 7과목 140문항 (150분) / 제1차 합격자는 다음 회의 시험에 한하여 제1차 시험 면제',
+        overview: '「연구실 안전환경 조성에 관한 법률」 제34조에 따른 연구실 안전 전문 국가자격으로, 사전유해인자위험분석 지도, 연구활동종사자 안전교육, 안전점검·정밀안전진단 및 연구실안전환경관리자 선임 직무를 수행합니다.',
+        docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-07-10', docPassDate: '2027-08-04',
+        pracApplyStart: '2027-08-30', pracApplyEnd: '2027-09-10', pracExamDate: '2027-10-16', pracExamNote: '2차 서술형 실무 (10월 토요일 예상)', finalPassDate: '2027-11-15',
+        isConfirmed: false, userMemo: '2022~2026(제1~5회) 5개년 공식 시행주기 기반 2027 제6회 예상 일정 (1차 합격 시 다음 회 시험에 한해 1차 면제)'
+      },
+      {
+        id: 'pro_env_analyst_air_2027', category: '국가전문', grade: '전문자격', baseCertName: '대기환경측정분석사', name: '환경측정분석사 — 대기분야 (대기환경측정분석사)',
+        agency: '기후에너지환경부 · 국립환경인재개발원 (qtest.mcee.go.kr)',
+        round: '상반기 필기·실기 (연 2회)', annualRoundsText: '필기 연 2회(6월·11월) · 실기 연 2회(상·하반기)',
+        isCbtDoc: false, pracType: '복합형(필답+작업)', pracDetail: '작업형(일반항목분석·중금속분석·유기물질분석) + 구술형 실기 (2027 하반기 제26회부터 GC 장비 2종 무작위 배정)',
+        writtenSubjects: ['대기분야 환경오염공정시험기준 (대기오염 · 실내공기질 · 악취)', '정도관리'],
+        writtenMethod: '객관식·주관식 혼합 필기 (과목당 40점·평균 60점 이상) / 필기 합격 발표일로부터 2년간 필기 면제',
+        overview: '「환경분야 시험·검사 등에 관한 법률」 제19조에 따른 대기·실내공기질·악취 분야 측정분석 숙련 국가전문자격입니다. 2026.12.11 국립환경인재개발원 공고 제2026-26호에 따라 2027 하반기(제26회) 실기부터 GC 장비 2종(Agilent 7890 / PerkinElmer Clarus 690) 추첨 배정이 적용됩니다.',
+        roundsData: [
+          { roundKey: 'EA1', roundLabel: '상반기(제23회 필기·하반기 실기)', isCbtDoc: false, docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16', pracApplyStart: '2027-08-02', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11.27/12.4', finalPassDate: '2028-01-14' },
+          { roundKey: 'EA2', roundLabel: '하반기(제24회 필기)', isCbtDoc: false, docApplyStart: '2027-10-05', docApplyEnd: '2027-10-15', docExamDate: '2027-11-20', docPassDate: '2027-12-17', pracApplyStart: '2027-08-02', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '선착순 차수별 작업형+구술형 (qtest 공고 확인)', finalPassDate: '2027-12-17' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16',
+        pracApplyStart: '2027-08-02', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11월 말', finalPassDate: '2028-01-14',
+        isConfirmed: true, userMemo: '국립환경인재개발원 공고 제2026-26호(2026.12.11) 시행계획 반영 · 실기 차수별 선착순 접수'
+      },
+      {
+        id: 'pro_env_analyst_water_2027', category: '국가전문', grade: '전문자격', baseCertName: '수질환경측정분석사', name: '환경측정분석사 — 수질분야 (수질환경측정분석사)',
+        agency: '기후에너지환경부 · 국립환경인재개발원 (qtest.mcee.go.kr)',
+        round: '상반기 필기·실기 (연 2회)', annualRoundsText: '필기 연 2회(6월·11월) · 실기 연 2회(상·하반기)',
+        isCbtDoc: false, pracType: '복합형(필답+작업)', pracDetail: '작업형(일반항목분석·중금속분석·유기물질분석) + 구술형 실기 (2027 하반기 제26회부터 GC 장비 2종 무작위 배정)',
+        writtenSubjects: ['수질분야 환경오염공정시험기준 (수질 · 먹는물)', '정도관리'],
+        writtenMethod: '객관식·주관식 혼합 필기 (과목당 40점·평균 60점 이상) / 필기 합격 발표일로부터 2년간 필기 면제',
+        overview: '「환경분야 시험·검사 등에 관한 법률」 제19조에 따른 수질·먹는물 분야 정밀 측정분석 국가전문자격입니다.',
+        roundsData: [
+          { roundKey: 'EW1', roundLabel: '상반기(제23회 필기·하반기 실기)', isCbtDoc: false, docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16', pracApplyStart: '2027-08-03', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11.28/12.5', finalPassDate: '2028-01-14' },
+          { roundKey: 'EW2', roundLabel: '하반기(제24회 필기)', isCbtDoc: false, docApplyStart: '2027-10-05', docApplyEnd: '2027-10-15', docExamDate: '2027-11-20', docPassDate: '2027-12-17', pracApplyStart: '2027-08-03', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '선착순 차수별 작업형+구술형 (qtest 공고 확인)', finalPassDate: '2027-12-17' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16',
+        pracApplyStart: '2027-08-03', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11월 말', finalPassDate: '2028-01-14',
+        isConfirmed: true, userMemo: '국립환경인재개발원 공고 제2026-26호(2026.12.11) 시행계획 반영 · 실기 차수별 선착순 접수'
+      },
+      {
+        id: 'pro_eia_2027', category: '국가전문', grade: '전문자격', baseCertName: '환경영향평가사', name: '환경영향평가사',
+        agency: '기후에너지환경부 · 한국환경산업기술원 · 한국환경보전원',
+        round: '제29회 (연 2회 · 제29·30회)', annualRoundsText: '2027년 제29회(상반기) · 제30회(하반기)',
+        isCbtDoc: false, pracType: '면접형(구술)', pracDetail: '제2차 구술·면접시험 (환경영향평가 실무 역량 종합 평가)',
+        writtenSubjects: ['환경정책', '국토환경계획', '환경영향평가실무', '환경영향평가제도'],
+        writtenMethod: '1차 주관식 논술·약술형 필기시험 (과목당 40점 · 평균 60점 이상) / 1차 합격 후 2년간 1차 면제',
+        overview: '「환경영향평가법」에 따라 환경현황 조사, 환경영향 예측·분석 및 환경보전방안 수립·검토를 총괄하는 환경 분야 최고위 국가전문자격입니다.',
+        roundsData: [
+          { roundKey: 'EIA29', roundLabel: '제29회(상반기)', isCbtDoc: false, docApplyStart: '2027-01-20', docApplyEnd: '2027-01-29', docExamDate: '2027-02-20', docPassDate: '2027-04-09', pracApplyStart: '2027-04-09', pracApplyEnd: '2027-04-19', pracExamDate: '2027-05-22', pracExamNote: '2차 면접 5.22(토)', finalPassDate: '2027-06-11' },
+          { roundKey: 'EIA30', roundLabel: '제30회(하반기)', isCbtDoc: false, docApplyStart: '2027-07-21', docApplyEnd: '2027-07-30', docExamDate: '2027-08-21', docPassDate: '2027-10-08', pracApplyStart: '2027-10-08', pracApplyEnd: '2027-10-18', pracExamDate: '2027-11-13', pracExamNote: '2차 면접 11.13(토)', finalPassDate: '2027-12-03' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-20', docApplyEnd: '2027-01-29', docExamDate: '2027-02-20', docPassDate: '2027-04-09',
+        pracApplyStart: '2027-04-09', pracApplyEnd: '2027-04-19', pracExamDate: '2027-05-22', pracExamNote: '2차 면접 5.22(토)', finalPassDate: '2027-06-11',
+        isConfirmed: true, userMemo: '한국환경산업기술원 공고 제2026-169호(2026.12.7) 확정 일정'
+      },
+      {
+        id: 'pro_water_plant_2027', category: '국가전문', grade: '전문자격', baseCertName: '정수시설운영관리사', name: '정수시설운영관리사 (1급 · 2급 · 3급)',
+        agency: '한국산업인력공단 (Q-Net) · 기후에너지환경부',
+        round: '제41회 (제41·42·43회)', annualRoundsText: '2027년 제41회(2.20) · 제42회(6.12) · 제43회(10.2)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '1차(객관식)·2차(주관식 필답형) 같은 날 동시 접수·시행',
+        writtenSubjects: ['수처리공정', '수질분석 및 관리', '설비운영(기계·장치 또는 계측기)', '정수시설 수리학'],
+        writtenMethod: '1차 선택형 + 2차 단답·서술형 동시 시행 (1차 합격 시 다음 회 1차 면제)',
+        overview: '「수도법」에 따라 지방상수도 및 광역정수장의 수처리 공정·수질·설비를 효율적으로 운영·관리하는 환경 국가전문자격입니다.',
+        roundsData: [
+          { roundKey: 'WP41', roundLabel: '제41회', isCbtDoc: false, docApplyStart: '2027-01-18', docApplyEnd: '2027-01-22', docExamDate: '2027-02-20', docPassDate: '2027-03-24', pracApplyStart: '2027-01-18', pracApplyEnd: '2027-01-22', pracExamDate: '2027-02-20', pracExamNote: '1·2차 동시 시행 2.20(토)', finalPassDate: '2027-04-28' },
+          { roundKey: 'WP42', roundLabel: '제42회', isCbtDoc: false, docApplyStart: '2027-05-10', docApplyEnd: '2027-05-14', docExamDate: '2027-06-12', docPassDate: '2027-07-14', pracApplyStart: '2027-05-10', pracApplyEnd: '2027-05-14', pracExamDate: '2027-06-12', pracExamNote: '1·2차 동시 시행 6.12(토)', finalPassDate: '2027-08-18' },
+          { roundKey: 'WP43', roundLabel: '제43회', isCbtDoc: false, docApplyStart: '2027-08-30', docApplyEnd: '2027-09-03', docExamDate: '2027-10-02', docPassDate: '2027-11-03', pracApplyStart: '2027-08-30', pracApplyEnd: '2027-09-03', pracExamDate: '2027-10-02', pracExamNote: '1·2차 동시 시행 10.2(토)', finalPassDate: '2027-12-08' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-18', docApplyEnd: '2027-01-22', docExamDate: '2027-02-20', docPassDate: '2027-03-24',
+        pracApplyStart: '2027-01-18', pracApplyEnd: '2027-01-22', pracExamDate: '2027-02-20', pracExamNote: '1·2차 동시 시행 2.20(토)', finalPassDate: '2027-04-28',
+        isConfirmed: true, userMemo: '한국산업인력공단 2027년 제41~43회 시행계획 확정 공고'
+      },
+      {
+        id: 'pro_ind_safety_2027', category: '국가전문', grade: '전문자격', baseCertName: '산업안전지도사', name: '산업안전지도사 (기계 · 전기 · 화공 · 건설안전)',
+        agency: '한국산업인력공단 (Q-Net) · 고용노동부',
+        round: '제17회 (연 1회)', annualRoundsText: '2027년 제17회 (1차 3.20 · 2차 6.5 · 3차 면접 9.1~9.4)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '2차 전공 논술·약술형 필답(6.5) + 3차 면접시험(접수 8.9~8.13 · 시행 9.1~9.4 · 발표 9.29)',
+        writtenSubjects: ['산업안전보건법령', '산업안전일반', '기업진단·지도'],
+        writtenMethod: '1차 객관식 3과목 / 기술사·기사+경력 등 일부 면제 및 1차 합격 시 다음 회 1차 면제',
+        overview: '사업장의 공정안전·유해위험 방지 및 안전보건 개선계획 진단·지도를 수행하는 고용노동부 소관 국가전문자격입니다.',
+        docApplyStart: '2027-02-15', docApplyEnd: '2027-02-19', docExamDate: '2027-03-20', docPassDate: '2027-04-21',
+        pracApplyStart: '2027-05-10', pracApplyEnd: '2027-05-14', pracExamDate: '2027-06-05', pracExamNote: '2차 6.5(토) / 3차 면접 9.1~9.4', finalPassDate: '2027-09-29',
+        isConfirmed: true, userMemo: '한국산업인력공단 2027 국가전문자격 사전공고 확정 일정'
+      },
+      {
+        id: 'pro_ind_health_2027', category: '국가전문', grade: '전문자격', baseCertName: '산업보건지도사', name: '산업보건지도사 (산업위생공학 · 직업환경의학)',
+        agency: '한국산업인력공단 (Q-Net) · 고용노동부',
+        round: '제17회 (연 1회)', annualRoundsText: '2027년 제17회 (1차 3.20 · 2차 6.5 · 3차 면접 9.1~9.4)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '2차 산업위생공학/직업환경의학 전공 필답(6.5) + 3차 면접시험(9.1~9.4)',
+        writtenSubjects: ['산업안전보건법령', '산업위생일반', '기업진단·지도'],
+        writtenMethod: '1차 객관식 3과목 / 1차 합격 시 다음 회 1차 면제',
+        overview: '작업환경 측정·개선, 유해화학물질 노출 평가 및 근로자 보건관리 진단·지도를 수행하는 국가전문자격입니다.',
+        docApplyStart: '2027-02-15', docApplyEnd: '2027-02-19', docExamDate: '2027-03-20', docPassDate: '2027-04-21',
+        pracApplyStart: '2027-05-10', pracApplyEnd: '2027-05-14', pracExamDate: '2027-06-05', pracExamNote: '2차 6.5(토) / 3차 면접 9.1~9.4', finalPassDate: '2027-09-29',
+        isConfirmed: true, userMemo: '한국산업인력공단 2027 국가전문자격 사전공고 확정 일정'
+      },
+      {
+        id: 'pro_kfsi_mgr1_2027', category: '국가전문', grade: '전문자격', baseCertName: '소방안전관리자 1급', name: '소방안전관리자 1급',
+        agency: '한국소방안전원 · 소방청 (소방안전24)',
+        round: '매월 상시 선착순 검정', annualRoundsText: '매월 공고 후 선착순 접수 (1급 오전 10:00 접수 오픈)',
+        isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: '강습교육 수료(또는 학력·경력 응시자격) 후 시·도지부 시험장 평가 (네이버 자격증 연동)',
+        writtenSubjects: ['1과목: 소방관계법령 · 건축관계법령 · 소방학개론 · 화기취급감독', '2과목: 소방시설 구조·점검 · 고층건축물 소방계획 · 작동기능점검표 작성'],
+        writtenMethod: '4지선다 객관식 50문항 (60분 · 과목당 40점 이상, 평균 70점 이상 합격)',
+        overview: '한국소방안전원이 시행·발급하는 1급 소방안전관리대상물 법정 선임 국가전문자격입니다. 취득 후 [5. 최종합격] 등록 시 네이버 자격증(N 자격증)과 연동됩니다.',
+        docApplyStart: '2027-02-18', docApplyEnd: '2027-12-20', docExamDate: '2027-03-13', docExamEnd: '2027-12-26', docPassDate: '2027-03-15', finalPassDate: '2027-03-15',
+        isConfirmed: true, userMemo: '매월 선착순 접수(3월 시험 2.18, 4월 3.18, 5월 4.15, 6월 5.12 오전 10시) · 접수 후 [접수일 지정] 가능'
+      },
+      {
+        id: 'pro_kfsi_mgr2_2027', category: '국가전문', grade: '전문자격', baseCertName: '소방안전관리자 2급', name: '소방안전관리자 2급',
+        agency: '한국소방안전원 · 소방청 (소방안전24)',
+        round: '매월 상시 선착순 검정', annualRoundsText: '매월 공고 후 선착순 접수 (2급 오후 14:00 접수 오픈)',
+        isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: '강습교육(5일 40시간) 또는 학력·경력 요건 충족 후 시·도지부 필기 평가 (네이버 자격증 연동)',
+        writtenSubjects: ['1과목: 소방관계법령 · 건축관계법령 · 소방학개론 · 위험물 및 전기·가스 안전관리', '2과목: 소방시설(소화·경보·피난) 구조·점검 · 소방계획 수립 · 응급처치'],
+        writtenMethod: '4지선다 객관식 50문항 (60분 · 과목당 40점 이상, 평균 70점 이상 합격)',
+        overview: '한국소방안전원이 시행·발급하는 2급 소방안전관리대상물 법정 선임 국가전문자격입니다. 취득 후 [5. 최종합격] 등록 시 네이버 자격증(N 자격증)과 바로 연동되며 종합검색에서 자동 제외됩니다.',
+        docApplyStart: '2027-02-18', docApplyEnd: '2027-12-20', docExamDate: '2027-03-13', docExamEnd: '2027-12-26', docPassDate: '2027-03-15', finalPassDate: '2027-03-15',
+        isConfirmed: true, userMemo: '매월 선착순 접수(3월 시험 2.18, 4월 3.18, 5월 4.15, 6월 5.12 오후 14시) · 접수 후 [접수일 지정] 가능'
+      },
+      {
+        id: 'pro_kfsi_mgr3_2027', category: '국가전문', grade: '전문자격', baseCertName: '소방안전관리자 3급', name: '소방안전관리자 3급 · 건설현장 소방안전관리자',
+        agency: '한국소방안전원 · 소방청 (소방안전24)',
+        round: '매월 상시 선착순 검정', annualRoundsText: '매월 공고 후 선착순 접수 (3급 오전 10:00 접수 오픈)',
+        isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: '강습교육 수료 후 시·도지부 시험장 필기 평가 (네이버 자격증 연동)',
+        writtenSubjects: ['1과목: 소방관계법령 · 소방학개론 · 화재예방 관리', '2과목: 자동화재탐지설비 등 소방시설 점검 및 소방계획'],
+        writtenMethod: '4지선다 객관식 50문항 (60분 · 과목당 40점 이상, 평균 70점 이상 합격)',
+        overview: '한국소방안전원이 시행·발급하는 3급 특정소방대상물 및 건설현장 소방안전관리자 국가자격입니다.',
+        docApplyStart: '2027-02-18', docApplyEnd: '2027-12-20', docExamDate: '2027-03-13', docExamEnd: '2027-12-26', docPassDate: '2027-03-15', finalPassDate: '2027-03-15',
+        isConfirmed: true, userMemo: '한국소방안전원 시·도지부 접수 후 [접수일 지정] 가능'
+      },
+      {
+        id: 'pro_kfsi_special_2027', category: '국가전문', grade: '전문자격', baseCertName: '특급 소방안전관리자', name: '특급 소방안전관리자',
+        agency: '한국소방안전원 · 소방청',
+        round: '제26회 (연 1회 · 예상공고)', annualRoundsText: '연 1회 시행 (통상 9월 1차 · 10월 말 2차)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '1차 선택형 필기 + 2차 서술·약술형 실무 평가',
+        writtenSubjects: ['1차·2차 초고층 및 대형 특정소방대상물 종합 방재·소방안전관리'],
+        writtenMethod: '1차 객관식 + 2차 서술형 (과목당 40점 · 평균 70점 이상)',
+        overview: '30층 이상 또는 연면적 10만㎡ 이상 특정소방대상물의 소방안전관리를 총괄하는 최상위 등급 소방안전관리자 자격입니다.',
+        docApplyStart: '2027-08-09', docApplyEnd: '2027-08-18', docExamDate: '2027-09-11', docPassDate: '2027-09-29',
+        pracApplyStart: '2027-10-04', pracApplyEnd: '2027-10-13', pracExamDate: '2027-10-30', pracExamNote: '2차 서술형 (10월 말 예상)', finalPassDate: '2027-12-10',
+        isConfirmed: false, userMemo: '전년도(제25회 1차 9.13 / 2차 10.31) 기준 2027년 제26회 예상 일정'
+      },
+      {
+        id: 'pro_kfsi_hazmat_2027', category: '국가전문', grade: '전문자격', baseCertName: '위험물안전관리자', name: '위험물안전관리자 · 위험물운송자 · 위험물통합자',
+        agency: '한국소방안전원 · 소방청',
+        round: '연중 상시 강습·검정', annualRoundsText: '전국 시·도지부 매월 강습교육 수료 후 자격시험 시행',
+        isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: '강습교육 이수 후 종료일 자격시험 평가 (네이버 자격증 연동 지원)',
+        writtenSubjects: ['위험물안전관리법령', '위험물의 성상 및 화재예방·진압 실무'],
+        writtenMethod: '객관식 평가 (평균 70점 이상 합격)',
+        overview: '한국소방안전원 강습교육 및 시험을 통해 취득하는 위험물 제조소등 안전관리·운송 국가자격으로 네이버 자격증 연동 대상(7종)에 포함됩니다.',
+        docApplyStart: '2027-01-11', docApplyEnd: '2027-12-17', docExamDate: '2027-02-19', docExamEnd: '2027-12-24', docPassDate: '2027-02-22', finalPassDate: '2027-02-22',
+        isConfirmed: true, userMemo: '시·도지부 일정 접수 후 [접수일 지정]으로 내 시험일을 등록하세요'
       }
+    ];
+
+    // Official 2027 HRDK Q-Net National Professional Certifications (2026.12.08 재공고 제2026-192호 전 종목)
+    // Tuple: [id, name, roundLabel, docApplyStart, docApplyEnd, docExamDate, docPassDate, pracApplyStart, pracApplyEnd, pracExamDate, pracNote, finalPassDate, pracType, overview]
+    var HRDK_PRO_CATALOG_2027 = [
+      ['pro_patent_64', '변리사', '제64회', '2027-01-11', '2027-01-15', '2027-02-27', '2027-03-31', '2027-04-19', '2027-04-23', '2027-07-30', '2차 논술 7.30(금)~7.31(토)', '2027-10-27', '필답형', '특허청 소관 · 산업재산권(특허·실용신안·디자인·상표) 출원·심판·감정 국가전문자격 (1차 산업재산권법·민법개론·자연과학개론)'],
+      ['pro_socwork_25', '사회복지사 1급', '제25회', '2027-01-07', '2027-01-08', '2027-01-16', '2027-02-17', null, null, null, null, '2027-03-24', '단일시험(실기없음)', '보건복지부 소관 국가전문자격 (정기접수 26.12.7~12.11 / 빈자리 추가접수 27.1.7~1.8 · 사회복지기초, 사회복지실천, 사회복지정책과 제도)'],
+      ['pro_franchise_25', '가맹거래사', '제25회', '2027-01-25', '2027-01-29', '2027-03-06', '2027-04-14', '2027-05-17', '2027-05-21', '2027-06-19', '2차 논술·서술 6.19(토)', '2027-08-11', '필답형', '공정거래위원회 소관 · 가맹사업 정보공개서 자문 및 분쟁조정 국가전문자격'],
+      ['pro_appraiser_38', '감정평가사', '제38회', '2027-02-01', '2027-02-05', '2027-04-03', '2027-05-06', '2027-05-17', '2027-05-21', '2027-07-03', '2차 논술 7.3(토)', '2027-10-27', '필답형', '국토교통부 소관 · 토지·건물·유무형 자산의 경제적 가치 감정평가 국가전문자격'],
+      ['pro_auction_25', '경매사', '제25회', '2027-02-01', '2027-02-05', '2027-03-06', '2027-04-07', '2027-05-17', '2027-05-21', '2027-06-19', '2차 실무 6.19(토)', '2027-07-14', '작업형', '농수산물 도매시장 경매 우선순위 결정 및 가격 평가 국가전문자격'],
+      ['pro_customs_44', '관세사', '제44회', '2027-02-01', '2027-02-05', '2027-03-13', '2027-04-14', '2027-05-10', '2027-05-14', '2027-06-12', '2차 논술 6.12(토)', '2027-10-27', '필답형', '관세청 소관 · 수출입 통관, 관세 환급 및 심사 청구 대리 국가전문자격'],
+      ['pro_heritage_craft_27', '국가유산수리기능자', '2027년 1·2회차', '2027-02-15', '2027-02-19', '2027-04-10', '2027-05-26', '2027-05-10', '2027-05-15', '2027-06-24', '2회차 실기·면접 6.24~7.8', '2027-08-18', '작업형', '국가유산청 소관 (구 문화재수리기능자) · 국가유산 수리 실무 기능 국가전문자격 (1회차 4.10~4.20 / 2회차 6.24~7.8)'],
+      ['pro_heritage_eng_45', '국가유산수리기술자', '제45회', '2027-02-22', '2027-02-26', '2027-03-27', '2027-05-19', '2027-06-21', '2027-06-25', '2027-07-24', '2차 면접 7.24(토)', '2027-08-11', '면접형(구술)', '국가유산청 소관 (구 문화재수리기술자) · 보수·단청·실측설계·조경·보존과학·식물보호 국가전문자격'],
+      ['pro_agri_qc_24', '농산물품질관리사', '제24회', '2027-02-22', '2027-02-26', '2027-04-03', '2027-05-06', '2027-05-17', '2027-05-21', '2027-07-10', '2차 필답형 실무 7.10(토)', '2027-08-18', '필답형', '농림축산식품부 소관 · 농산물 등급 판정, 수확 후 품질관리 및 유통 지도 국가전문자격'],
+      ['pro_mgmt_consult_42', '경영지도사', '제42회', '2027-03-08', '2027-03-12', '2027-04-10', '2027-05-12', '2027-06-14', '2027-06-18', '2027-07-17', '2차 논술·약술 7.17(토)', '2027-10-27', '필답형', '중소벤처기업부 소관 · 중소기업 인적자원·재무관리·생산관리·마케팅 진단·지도 국가전문자격'],
+      ['pro_tech_consult_42', '기술지도사', '제42회', '2027-03-08', '2027-03-12', '2027-04-10', '2027-05-12', '2027-06-14', '2027-06-18', '2027-07-17', '2차 전공 필답 7.17(토)', '2027-10-27', '필답형', '중소벤처기업부 소관 · 기계·금속·전기전자·화공·환경·생명·정보기술 중소기업 기술진단·지도 국가전문자격'],
+      ['pro_cta_64', '세무사', '제64회', '2027-03-22', '2027-03-26', '2027-04-24', '2027-05-26', '2027-06-14', '2027-06-18', '2027-07-24', '2차 논술·계산 7.24(토)', '2027-11-17', '필답형', '기획재정부·국세청 소관 · 조세 신고·자문·불복 대리 국가전문자격'],
+      ['pro_cpla_36', '공인노무사', '제36회', '2027-03-29', '2027-04-01', '2027-05-15', '2027-06-23', '2027-07-12', '2027-07-15', '2027-08-28', '2차 논술 8.28~8.29 / 3차 면접 11.26', '2027-11-17', '필답형', '고용노동부 소관 · 노동 관계 법령 자문·사건 대리 및 노무관리 진단 국가전문자격'],
+      ['pro_fish_qc_13', '수산물품질관리사', '제13회', '2027-03-29', '2027-04-02', '2027-05-08', '2027-06-09', '2027-08-02', '2027-08-06', '2027-09-25', '2차 실무 필답 9.25(토)', '2027-11-03', '필답형', '해양수산부 소관 · 수산물 등급판정, 생산·수확 후 품질관리 및 브랜드 개발 국가전문자격'],
+      ['pro_loss_adj_13', '손해평가사', '제13회', '2027-04-05', '2027-04-09', '2027-05-08', '2027-06-09', '2027-07-12', '2027-07-16', '2027-08-14', '2차 서술·계산 8.14(토)', '2027-11-17', '필답형', '농림축산식품부 소관 · 농어업재해보험 피해사실 확인 및 보험가액·손해액 평가 국가전문자격'],
+      ['pro_admin_agent_15', '행정사', '제15회', '2027-04-12', '2027-04-16', '2027-05-29', '2027-06-30', '2027-07-26', '2027-07-30', '2027-10-02', '2차 논술 10.2(토)', '2027-12-15', '필답형', '행정안전부 소관 · 행정기관 제출 서류 작성, 인허가 대리 및 행정 관계 법령 상담 국가전문자격'],
+      ['pro_marine_insp_27', '검수사 · 검량사 · 감정사', '2027년 정기', '2027-04-19', '2027-04-22', '2027-05-29', '2027-06-30', '2027-04-19', '2027-04-22', '2027-08-20', '1·2차 동시접수 · 2차 면접 8.20(금)', '2027-09-22', '면접형(구술)', '해양수산부 소관 · 선적화물 개수 계산·용적/중량 측정·선박 화물 감정 국가전문자격'],
+      ['pro_housing_mgr_30', '주택관리사보', '제30회', '2027-05-10', '2027-05-14', '2027-06-26', '2027-07-28', '2027-08-09', '2027-08-13', '2027-09-25', '2차 객관식+주관식 9.25(토)', '2027-12-08', '필답형', '국토교통부 소관 · 공동주택 운영·유지·보수 관리책임자 국가전문자격'],
+      ['pro_logistics_31', '물류관리사', '제31회', '2027-06-21', '2027-06-25', '2027-08-07', '2027-09-08', null, null, null, null, '2027-09-08', '단일시험(실기없음)', '국토교통부 소관 · 물류관리론, 화물운송론, 국제물류론, 보관하역론, 물류관련법규 국가전문자격'],
+      ['pro_youth_leader_35', '청소년지도사 (1급 · 2급 · 3급)', '제35회', '2027-06-28', '2027-07-02', '2027-08-21', '2027-09-22', null, null, null, null, '2027-11-03', '면접형(구술)', '성평등가족부 소관 · 청소년수련시설 및 청소년활동 지도 국가전문자격'],
+      ['pro_korean_edu_22', '한국어교육능력검정 (한국어교원 3급)', '제22회', '2027-07-05', '2027-07-09', '2027-08-14', '2027-09-22', '2027-10-01', '2027-10-07', '2027-11-06', '2차 면접 11.6(토)', '2027-11-24', '면접형(구술)', '문화체육관광부 소관 · 외국인 및 재외동포 대상 한국어 교육 국가전문자격'],
+      ['pro_tour_guide_27', '관광통역안내사', '2027년 정기', '2027-07-05', '2027-07-09', '2027-09-04', '2027-10-27', '2027-07-05', '2027-07-09', '2027-11-13', '1·2차 동시접수 · 면접 11.13~11.14', '2027-12-15', '면접형(구술)', '문화체육관광부 소관 · 외국인 관광객 대상 외국어 역사와 문화 안내 국가전문자격'],
+      ['pro_youth_counsel_26', '청소년상담사 (1급 · 2급 · 3급)', '제26회', '2027-07-12', '2027-07-16', '2027-09-11', '2027-10-27', '2027-11-01', '2027-11-05', '2027-11-29', '2차 면접 11.29~12.4', '2027-12-22', '면접형(구술)', '성평등가족부 소관 · 청소년 심리상담 및 복지 지원 국가전문자격'],
+      ['pro_realtor_38', '공인중개사', '제38회', '2027-08-02', '2027-08-06', '2027-10-30', '2027-12-01', null, null, null, null, '2027-12-01', '단일시험(실기없음)', '국토교통부 소관 · 1차(부동산학개론·민법)·2차(중개사법·공법·공시법/세법) 동시 시행 국가전문자격'],
+      ['pro_security_29', '경비지도사 (일반 · 기계)', '제29회', '2027-09-06', '2027-09-10', '2027-11-20', '2027-12-29', null, null, null, null, '2027-12-29', '단일시험(실기없음)', '경찰청 소관 · 경비원 지도·감독 및 교육 국가전문자격 (1·2차 동시접수·시행, 네이버 자격증 연동)'],
+      ['pro_dom_tour_27', '국내여행안내사 · 호텔관리사 · 호텔서비스사', '2027년 정기', '2027-09-06', '2027-09-10', '2027-11-06', '2027-12-01', '2027-09-06', '2027-09-10', '2027-12-11', '1·2차 동시접수 · 면접 12.11(토)', '2027-12-29', '면접형(구술)', '문화체육관광부 소관 · 국내 여행 안내 및 관광숙박업 운영·서비스 국가전문자격'],
+      ['pro_curator_28', '박물관및미술관준학예사', '제28회', '2027-10-25', '2027-10-29', '2027-11-13', '2027-12-29', null, null, null, null, '2027-12-29', '필답형', '문화체육관광부 소관 · 박물관·미술관 전시·소장품 관리 실무 국가전문자격'],
+      ['pro_forest_heal_27', '산림치유지도사 (1급 · 2급)', '2027년 정기', '2026-12-04', '2026-12-13', '2027-01-23', '2027-02-24', null, null, null, null, '2027-02-24', '단일시험(실기없음)', '산림청 · 한국산림복지진흥원 시행 · 치유의 숲 산림치유 프로그램 개발·지도 국가전문자격']
     ];
 
     var DEFAULT_CANCELLED_RECORDS = [
@@ -1239,6 +1458,38 @@
     // Expand QNET_COMPACT_CATALOG into full schedule objects and merge with CURATED_SCHEDULES_2027
     function buildFullBaseSchedules() {
       var list = JSON.parse(JSON.stringify(CURATED_SCHEDULES_2027));
+      HRDK_PRO_CATALOG_2027.forEach(function (p) {
+        list.push({
+          id: p[0],
+          category: '국가전문',
+          grade: '전문자격',
+          baseCertName: p[1].split('(')[0].trim(),
+          name: p[1],
+          agency: p[0] === 'pro_forest_heal_27' ? '산림청 · 한국산림복지진흥원' : '한국산업인력공단 (Q-Net 국가전문자격)',
+          round: p[2],
+          annualRoundsText: '2027년 ' + p[2] + ' 시행',
+          isCbtDoc: false,
+          pracType: p[12],
+          pracDetail: p[10] || '국가전문자격 2차(또는 단일) 본시험',
+          writtenSubjects: ['세부 과목은 큐넷(Q-Net) 자격별 시행계획 공고 참조 ([과목·개요 편집]에서 직접 메모 가능)'],
+          writtenMethod: '국가전문자격 법령 기준 (1·2차 구분 자격은 통상 1차 합격 시 다음 회 시험에 한해 1차 면제)',
+          overview: p[13],
+          roundsData: null,
+          selectedRoundIdx: 0,
+          docApplyStart: p[3],
+          docApplyEnd: p[4],
+          docExamDate: p[5],
+          docExamEnd: null,
+          docPassDate: p[6],
+          pracApplyStart: p[7],
+          pracApplyEnd: p[8],
+          pracExamDate: p[9],
+          pracExamNote: p[10],
+          finalPassDate: p[11],
+          isConfirmed: true,
+          userMemo: '2027년도 국가전문자격 시행일정 사전공고(제2026-192호) 반영'
+        });
+      });
       QNET_COMPACT_CATALOG.forEach(function (row, idx) {
         var nm = row[0];
         var fld = row[1];
@@ -1396,15 +1647,21 @@
         appState.userAddedSchedules = Array.isArray(loaded.userAddedSchedules) ? loaded.userAddedSchedules : [];
         appState.removedForecastIds = Array.isArray(loaded.removedForecastIds) ? loaded.removedForecastIds : [];
         appState.exemptSubjects = Array.isArray(loaded.exemptSubjects) ? loaded.exemptSubjects.map(function (ex) {
+          var normGrp = normalizeExemptGroupCode(ex.group, ex.name);
           return {
             id: ex.id,
             name: ex.name,
-            group: normalizeExemptGroupCode(ex.group, ex.name),
+            group: normGrp,
             passDate: ex.passDate,
-            expiryDate: ex.expiryDate || computeExemptionExpiryYmd(ex.passDate)
+            expiryDate: computeExemptionExpiryYmd(ex.passDate, normGrp, ex.name) || ex.expiryDate
           };
         }) : [];
-        appState.passedCerts = Array.isArray(loaded.passedCerts) ? loaded.passedCerts : [];
+        appState.passedCerts = Array.isArray(loaded.passedCerts) ? loaded.passedCerts.map(function (c) {
+          if (c && c.name && normalizeCertKey(c.name).indexOf('소방안전관리자') !== -1 && (!c.agency || c.agency === '한국산업인력공단')) {
+            c.agency = '한국소방안전원';
+          }
+          return c;
+        }) : [];
         appState.cancelledRecords = Array.isArray(loaded.cancelledRecords) && loaded.cancelledRecords.length > 0
           ? loaded.cancelledRecords
           : cloneDeep(DEFAULT_CANCELLED_RECORDS);
@@ -1545,7 +1802,7 @@
     }
 
     function normalizeCertKey(str) {
-      return String(str || '').replace(/\s+/g, '').replace(/\(.*?\)/g, '').toLowerCase();
+      return String(str || '').replace(/[\s·\-()]/g, '').toLowerCase();
     }
 
     function isCertAcquired(item) {
@@ -1579,9 +1836,33 @@
       return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
     }
 
-    function computeExemptionExpiryYmd(passYmd) {
+    function isTwoYearProfessionalExam(certName) {
+      var nm = normalizeCertKey(certName || '');
+      return nm.indexOf('환경측정분석사') !== -1 || nm.indexOf('환경영향평가사') !== -1;
+    }
+
+    function computeExemptionExpiryYmd(passYmd, group, certName) {
       var d = parseLocalDate(passYmd);
       if (!d) return '';
+      var normGrp = group || inferExemptGroupFromName(certName || '');
+      // 국가전문자격 중 '다음 회의 시험에 한하여 1차 면제'되는 연 1회 시행 종목 (예: 연구실안전관리사, 소방시설관리사 등)
+      if (normGrp === 'professional' && !isTwoYearProfessionalExam(certName)) {
+        var nextYr = d.getFullYear() + 1;
+        var nm = normalizeCertKey(certName || '');
+        if (nm.indexOf('연구실안전관리사') !== -1 && nextYr === 2026) {
+          return '2026-10-03'; // 2026년 제5회 연구실안전관리사 제2차 시험 공식 시행일
+        }
+        if (nm && typeof PROFESSIONAL_EXAM_ROUNDS_2027 !== 'undefined') {
+          var matched = PROFESSIONAL_EXAM_ROUNDS_2027.filter(function (p) {
+            return !p.twoYearRule && (nm.indexOf(normalizeCertKey(p.key)) !== -1 || normalizeCertKey(p.title).indexOf(nm) !== -1);
+          });
+          if (matched.length > 0) {
+            var md = matched[matched.length - 1].examDate.slice(5);
+            return nextYr + '-' + md;
+          }
+        }
+        return nextYr + '-12-31';
+      }
       var exp = new Date(d.getFullYear() + 2, d.getMonth(), d.getDate() - 1);
       return exp.getFullYear() + '-' + String(exp.getMonth() + 1).padStart(2, '0') + '-' + String(exp.getDate()).padStart(2, '0');
     }
@@ -1631,6 +1912,7 @@
     }
 
     function getCategoryStyle(cat) {
+      if (cat === '국가전문') return 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-900/30 dark:text-violet-300 dark:border-violet-800';
       if (cat === '원자력') return 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800';
       if (cat === '국가공인') return 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-900/30 dark:text-teal-300 dark:border-teal-800';
       if (cat === '어학') return 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-900/30 dark:text-sky-300 dark:border-sky-800';
@@ -2715,19 +2997,27 @@
 
     // Tab 4: 필기합격 과목 관리 & 실기 응시 가능 회차 판정
     var PROFESSIONAL_EXAM_ROUNDS_2027 = [
-      { key: '변리사', title: '변리사 제64회 2차', applyStart: '2027-04-19', examDate: '2027-07-30' },
-      { key: '산업안전지도사', title: '산업안전·보건지도사 제17회 2차', applyStart: '2027-05-10', examDate: '2027-06-05' },
-      { key: '관세사', title: '관세사 제44회 2차', applyStart: '2027-05-10', examDate: '2027-06-12' },
-      { key: '감정평가사', title: '감정평가사 제38회 2차', applyStart: '2027-05-17', examDate: '2027-06-19' },
-      { key: '가맹거래사', title: '가맹거래사·경매사 제25회 2차', applyStart: '2027-05-17', examDate: '2027-07-03' },
-      { key: '농산물품질관리사', title: '농산물품질관리사 제24회 2차', applyStart: '2027-05-17', examDate: '2027-07-10' },
-      { key: '경영지도사', title: '경영지도사·기술지도사 제42회 2차', applyStart: '2027-06-14', examDate: '2027-07-17' },
-      { key: '세무사', title: '세무사 제64회 2차', applyStart: '2027-06-14', examDate: '2027-07-24' },
-      { key: '손해평가사', title: '손해평가사 제13회 2차', applyStart: '2027-07-12', examDate: '2027-08-14' },
-      { key: '공인노무사', title: '공인노무사 제36회 2차', applyStart: '2027-07-12', examDate: '2027-08-28' },
-      { key: '소방시설관리사', title: '소방시설관리사 제27회 2차', applyStart: '2027-07-26', examDate: '2027-09-04' },
-      { key: '행정사', title: '행정사 제15회 2차', applyStart: '2027-07-26', examDate: '2027-10-02' },
-      { key: '주택관리사보', title: '주택관리사보 제30회 2차', applyStart: '2027-08-09', examDate: '2027-09-25' }
+      { key: '환경영향평가사', title: '환경영향평가사 제29회(상반기) 2차 면접', applyStart: '2027-04-09', examDate: '2027-05-22', twoYearRule: true },
+      { key: '변리사', title: '변리사 제64회 2차', applyStart: '2027-04-19', examDate: '2027-07-30', twoYearRule: false },
+      { key: '산업안전지도사', title: '산업안전·보건지도사 제17회 2차', applyStart: '2027-05-10', examDate: '2027-06-05', twoYearRule: false },
+      { key: '관세사', title: '관세사 제44회 2차', applyStart: '2027-05-10', examDate: '2027-06-12', twoYearRule: false },
+      { key: '가맹거래사', title: '가맹거래사·경매사 제25회 2차', applyStart: '2027-05-17', examDate: '2027-06-19', twoYearRule: false },
+      { key: '감정평가사', title: '감정평가사 제38회 2차', applyStart: '2027-05-17', examDate: '2027-07-03', twoYearRule: false },
+      { key: '농산물품질관리사', title: '농산물품질관리사 제24회 2차', applyStart: '2027-05-17', examDate: '2027-07-10', twoYearRule: false },
+      { key: '경영지도사', title: '경영지도사·기술지도사 제42회 2차', applyStart: '2027-06-14', examDate: '2027-07-17', twoYearRule: false },
+      { key: '세무사', title: '세무사 제64회 2차', applyStart: '2027-06-14', examDate: '2027-07-24', twoYearRule: false },
+      { key: '국가유산수리기술자', title: '국가유산수리기술자 제45회 2차 면접', applyStart: '2027-06-21', examDate: '2027-07-24', twoYearRule: false },
+      { key: '손해평가사', title: '손해평가사 제13회 2차', applyStart: '2027-07-12', examDate: '2027-08-14', twoYearRule: false },
+      { key: '공인노무사', title: '공인노무사 제36회 2차', applyStart: '2027-07-12', examDate: '2027-08-28', twoYearRule: false },
+      { key: '소방시설관리사', title: '소방시설관리사 제27회 2차', applyStart: '2027-07-26', examDate: '2027-09-04', twoYearRule: false },
+      { key: '행정사', title: '행정사 제15회 2차', applyStart: '2027-07-26', examDate: '2027-10-02', twoYearRule: false },
+      { key: '환경측정분석사', title: '환경측정분석사(대기·수질) 실기(작업형·구술형)', applyStart: '2027-08-02', examDate: '2027-08-21', twoYearRule: true },
+      { key: '수산물품질관리사', title: '수산물품질관리사 제13회 2차', applyStart: '2027-08-02', examDate: '2027-09-25', twoYearRule: false },
+      { key: '주택관리사보', title: '주택관리사보 제30회 2차', applyStart: '2027-08-09', examDate: '2027-09-25', twoYearRule: false },
+      { key: '연구실안전관리사', title: '연구실안전관리사 제6회 2차(실기 · 예상)', applyStart: '2027-08-30', examDate: '2027-10-16', twoYearRule: false },
+      { key: '한국어교육능력검정', title: '한국어교육능력검정 제22회 2차 면접', applyStart: '2027-10-01', examDate: '2027-11-06', twoYearRule: false },
+      { key: '환경영향평가사', title: '환경영향평가사 제30회(하반기) 2차 면접', applyStart: '2027-10-08', examDate: '2027-11-13', twoYearRule: true },
+      { key: '청소년상담사', title: '청소년상담사 제26회 2차 면접', applyStart: '2027-11-01', examDate: '2027-11-29', twoYearRule: false }
     ];
 
     function normalizeExemptGroupCode(groupVal, certName) {
@@ -2748,8 +3038,25 @@
       if (!nm) return 'engineer';
       if (nm.indexOf('기술사') !== -1) return 'pe';
       if (nm.indexOf('기능사') !== -1 || nm.indexOf('이용사') !== -1 || nm.indexOf('미용사') !== -1 || nm.indexOf('보석감정사') !== -1) return 'craftsman';
+      if (
+        nm.indexOf('관리사') !== -1 ||
+        nm.indexOf('분석사') !== -1 ||
+        nm.indexOf('평가사') !== -1 ||
+        nm.indexOf('지도사') !== -1 ||
+        nm.indexOf('노무사') !== -1 ||
+        nm.indexOf('세무사') !== -1 ||
+        nm.indexOf('변리사') !== -1 ||
+        nm.indexOf('관세사') !== -1 ||
+        nm.indexOf('행정사') !== -1 ||
+        nm.indexOf('중개사') !== -1 ||
+        nm.indexOf('상담사') !== -1
+      ) {
+        if (nm.indexOf('텔레마케팅관리사') === -1 && nm.indexOf('스포츠경영관리사') === -1 && nm.indexOf('이러닝운영관리사') === -1) {
+          return 'professional';
+        }
+      }
       for (var i = 0; i < PROFESSIONAL_EXAM_ROUNDS_2027.length; i++) {
-        if (nm.indexOf(PROFESSIONAL_EXAM_ROUNDS_2027[i].key) !== -1 || nm.indexOf('지도사') !== -1 || nm.indexOf('노무사') !== -1) {
+        if (nm.indexOf(PROFESSIONAL_EXAM_ROUNDS_2027[i].key) !== -1) {
           return 'professional';
         }
       }
@@ -2769,7 +3076,7 @@
       var passDate = document.getElementById('myExemptDateInput').value;
       if (!name || !passDate) { showToast('종목명과 필기 합격 발표일을 입력해 주세요.'); return; }
       var normalizedGroup = normalizeExemptGroupCode(group, name);
-      var expiryDate = computeExemptionExpiryYmd(passDate);
+      var expiryDate = computeExemptionExpiryYmd(passDate, normalizedGroup, name);
       appState.exemptSubjects.unshift({ id: 'ex_' + Date.now(), name: name, group: normalizedGroup, passDate: passDate, expiryDate: expiryDate });
       document.getElementById('myExemptNameInput').value = '';
       appState.activeExemptSubjectName = name;
@@ -2822,23 +3129,26 @@
       var todayYmd = getTodayYmd();
       box.innerHTML = appState.exemptSubjects.map(function (ex) {
         var isValid = ex.expiryDate >= todayYmd;
+        var remainDays = diffDaysFromToday(ex.expiryDate);
+        var dLabel = remainDays === 0 ? 'D-Day' : ('D-' + remainDays);
+        var ruleHint = (ex.group === 'professional' && !isTwoYearProfessionalExam(ex.name)) ? ' · 차기회차 기준' : '';
         return (
-          '<div class="flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
-            '<div class="min-w-0 flex-1">' +
-              '<div class="flex items-center gap-2 min-w-0">' +
-                '<span class="font-extrabold text-sm text-slate-900 dark:text-white whitespace-nowrap truncate" title="' + escapeHtml(ex.name) + '">' + escapeHtml(ex.name) + '</span>' +
-                (isValid
-                  ? '<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 text-[11px] font-bold shrink-0">유효기간</span>'
-                  : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[11px] font-bold shrink-0">만료</span>') +
-              '</div>' +
-              '<div class="mt-1.5 space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
-                '<div>필기발표일 : ' + escapeHtml(ex.passDate) + '</div>' +
-                '<div>만료일 : ' + escapeHtml(ex.expiryDate) + '</div>' +
-              '</div>' +
+          '<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<span class="font-extrabold text-sm text-slate-900 dark:text-white break-keep leading-snug">' + escapeHtml(ex.name) + '</span>' +
+              (isValid
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 text-[11px] font-extrabold shrink-0">유효기간 ' + dLabel + '</span>'
+                : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[11px] font-bold shrink-0">기간만료</span>') +
             '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0 self-center">' +
-              '<button type="button" onclick="inspectMyExemptSubject(\'' + ex.id + '\')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 font-bold whitespace-nowrap transition">응시 판정</button>' +
-              '<button type="button" onclick="removeMyExemptSubject(\'' + ex.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold whitespace-nowrap transition">삭제</button>' +
+            '<div class="mt-2 flex items-end justify-between gap-2 flex-wrap">' +
+              '<div class="space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
+                '<div>필기발표일 : ' + escapeHtml(ex.passDate) + '</div>' +
+                '<div>만료일 : ' + escapeHtml(ex.expiryDate) + escapeHtml(ruleHint) + '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
+                '<button type="button" onclick="inspectMyExemptSubject(\'' + ex.id + '\')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 font-bold whitespace-nowrap transition">응시 판정</button>' +
+                '<button type="button" onclick="removeMyExemptSubject(\'' + ex.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold whitespace-nowrap transition">삭제</button>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
@@ -2946,14 +3256,16 @@
         }
       }
 
-      var expYmd = computeExemptionExpiryYmd(passYmd);
+      var expYmd = computeExemptionExpiryYmd(passYmd, group, appState.activeExemptSubjectName);
       if (!expYmd) return;
+      var twoYrExpYmd = computeExemptionExpiryYmd(passYmd, 'engineer', '');
       var yr = appState.targetYear;
       var targetRounds = buildGroupPracticalRounds(group, yr, appState.activeExemptSubjectName);
 
       var eligibleCount = 0;
       var cardsHtml = targetRounds.map(function (r) {
-        var isEligible = r.applyStart <= expYmd;
+        var roundLimitYmd = (group === 'professional' && isTwoYearProfessionalExam(r.title)) ? twoYrExpYmd : expYmd;
+        var isEligible = r.applyStart <= roundLimitYmd;
         if (isEligible) eligibleCount++;
         return (
           '<div class="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs ' +
@@ -2969,15 +3281,24 @@
         );
       }).join('');
 
+      var isNextRoundOnly = (group === 'professional' && !isTwoYearProfessionalExam(appState.activeExemptSubjectName));
+      var expTitleLabel = isNextRoundOnly
+        ? '산출된 1차 면제 유효기한 (다음 회차 2차 시험 기준)'
+        : '유효기간 만료일 (필기발표일 + 2년 - 1일)';
+      var remainSummaryDays = diffDaysFromToday(expYmd);
+      var summaryDTag = remainSummaryDays >= 0
+        ? ' <span class="text-sm font-bold text-indigo-600 dark:text-indigo-300">(' + (remainSummaryDays === 0 ? 'D-Day' : 'D-' + remainSummaryDays) + ')</span>'
+        : ' <span class="text-sm font-bold text-rose-600 dark:text-rose-400">(기간만료)</span>';
+
       var profNoticeHtml = group === 'professional'
-        ? '<div class="mt-2 pt-2 border-t border-brand-200/70 dark:border-blue-800/70 text-[11px] text-slate-600 dark:text-slate-300">※ 국가전문자격은 개별 법령에 따라 통상 1차 합격 후 당해 및 다음 회(차기) 시험까지 1차 면제가 적용되므로 해당 자격 공고문을 함께 확인하세요.</div>'
+        ? '<div class="mt-2 pt-2 border-t border-brand-200/70 dark:border-blue-800/70 text-[11px] text-slate-600 dark:text-slate-300">※ 연구실안전관리사·소방시설관리사 등 연 1회 시행 국가전문자격은 <strong>다음 회의 시험(발표 다음 해 2차)</strong>에 한해 1차 시험이 면제되며, 환경측정분석사·환경영향평가사는 발표일로부터 <strong>2년간</strong> 면제됩니다.</div>'
         : '';
 
       summaryBox.innerHTML =
         '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
           '<div>' +
-            '<div class="text-slate-500 dark:text-slate-400 font-semibold">유효기간 만료일 (필기발표일 + 2년 - 1일)</div>' +
-            '<div class="text-lg font-extrabold text-brand-700 dark:text-blue-300 mt-0.5">' + expYmd + ' 까지 유효</div>' +
+            '<div class="text-slate-500 dark:text-slate-400 font-semibold">' + expTitleLabel + '</div>' +
+            '<div class="text-lg font-extrabold text-brand-700 dark:text-blue-300 mt-0.5">' + expYmd + ' 까지 유효' + summaryDTag + '</div>' +
           '</div>' +
           '<div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-brand-200 dark:border-blue-800 font-bold text-slate-800 dark:text-slate-100">' +
             yr + '년 응시 가능 회차: <span class="text-emerald-600 dark:text-emerald-400 text-sm font-extrabold">' + eligibleCount + '회</span>' +
@@ -2989,25 +3310,90 @@
     // Tab 5: 최종합격 (취득 완료 자격증 관리 & 네이버 자격증 앱 원클릭 인증 이동)
     var NAVER_CERT_PARTNER_KEYWORDS = [
       '한국산업인력공단',
+      '산업인력공단',
       '큐넷',
       'q-net',
       '대한상공회의소',
+      '상공회의소',
       '한국생산성본부',
+      '생산성본부',
       'kpc',
       '한국방송통신전파진흥원',
+      '전파진흥원',
       'kca',
       '한국교통안전공단',
+      '교통안전공단',
+      'kotsa',
       '한국공인회계사회',
+      '공인회계사회',
       'kicpa',
       '한국소방안전원',
+      '소방안전원',
+      'kfsi',
       '한국정보통신진흥협회',
+      '정보통신진흥협회',
       'kait',
       '한국지텔프위원회',
       '지텔프',
       'g-telp',
       '국민체육진흥공단',
+      '체육진흥공단',
+      'kspo',
       '경찰청',
       '해양경찰청'
+    ];
+
+    var NAVER_CERT_NAME_KEYWORDS = [
+      '소방안전관리자',
+      '위험물안전관리자',
+      '위험물운송자',
+      '위험물통합자',
+      '화재예방안전진단',
+      '컴퓨터활용능력',
+      '워드프로세서',
+      '유통관리사',
+      '무역영어',
+      '전산회계운용사',
+      '비서1급',
+      '비서2급',
+      '비서3급',
+      'itq',
+      'gtq',
+      'erp정보관리사',
+      'smat',
+      '리눅스마스터',
+      '디지털정보활용능력',
+      'diat',
+      'fat1급',
+      'fat2급',
+      'tat1급',
+      'tat2급',
+      'at자격',
+      '지텔프',
+      'gtelp',
+      '스포츠지도사',
+      '건강운동관리사',
+      '도로교통사고감정사',
+      '교통안전관리자',
+      '자동차진단평가사',
+      '수상구조사',
+      '동력수상레저',
+      '경비지도사',
+      '소방시설관리사',
+      '산업안전지도사',
+      '산업보건지도사',
+      '정수시설운영관리사',
+      '공인중개사',
+      '주택관리사보',
+      '행정사',
+      '공인노무사',
+      '세무사',
+      '변리사',
+      '관세사',
+      '감정평가사',
+      '손해평가사',
+      '물류관리사',
+      '사회복지사'
     ];
 
     var NON_NAVER_CERT_KEYWORDS = [
@@ -3021,18 +3407,48 @@
       '한국세무사회',
       '한국cfo협회',
       '한국표준협회',
-      '원자력안전법'
+      '원자력안전법',
+      '국가연구안전관리본부',
+      '국립환경인재개발원',
+      '한국환경산업기술원'
     ];
 
     function resolveKnownCertAgency(certName) {
-      var nm = normalizeCertKey(certName);
+      var raw = String(certName || '').trim();
+      var nm = normalizeCertKey(raw);
       if (!nm) return '';
+
+      // 1. Explicit agency mapping for multi-grade certifications (e.g., 소방안전관리자 2급 -> 한국소방안전원)
+      if (nm.indexOf('소방안전관리자') !== -1 || nm.indexOf('위험물안전관리자') !== -1 || nm.indexOf('위험물운송자') !== -1 || nm.indexOf('위험물통합자') !== -1) {
+        return '한국소방안전원';
+      }
+      if (nm.indexOf('컴퓨터활용능력') !== -1 || nm.indexOf('워드프로세서') !== -1 || nm.indexOf('유통관리사') !== -1 || nm.indexOf('무역영어') !== -1 || nm.indexOf('전산회계운용사') !== -1) {
+        return '대한상공회의소';
+      }
+      if (nm.indexOf('연구실안전관리사') !== -1) return '과학기술정보통신부 (국가연구안전관리본부)';
+      if (nm.indexOf('환경측정분석사') !== -1) return '국립환경인재개발원';
+      if (nm.indexOf('환경영향평가사') !== -1) return '한국환경산업기술원';
+      if (nm.indexOf('itq') !== -1 || nm.indexOf('gtq') !== -1 || nm.indexOf('erp정보관리사') !== -1 || nm.indexOf('smat') !== -1) {
+        return '한국생산성본부';
+      }
+      if (nm.indexOf('리눅스마스터') !== -1 || nm.indexOf('디지털정보활용능력') !== -1 || nm.indexOf('diat') !== -1) {
+        return '한국정보통신진흥협회';
+      }
+      if (nm.indexOf('fat') !== -1 || nm.indexOf('tat') !== -1) return '한국공인회계사회';
+      if (nm.indexOf('스포츠지도사') !== -1 || nm.indexOf('건강운동관리사') !== -1) return '국민체육진흥공단';
+      if (nm.indexOf('도로교통사고감정사') !== -1 || nm.indexOf('교통안전관리자') !== -1 || nm.indexOf('자동차진단평가사') !== -1) return '한국교통안전공단';
+      if (nm.indexOf('경비지도사') !== -1) return '경찰청';
+      if (nm.indexOf('수상구조사') !== -1 || nm.indexOf('동력수상레저') !== -1) return '해양경찰청';
+
+      // 2. Exact or prefix match in BASE_CATALOG_CACHE
       var found = BASE_CATALOG_CACHE.find(function (c) {
-        return normalizeCertKey(c.baseCertName || c.name) === nm;
+        var baseKey = normalizeCertKey(c.baseCertName || c.name);
+        return baseKey === nm || (baseKey.length >= 4 && nm.indexOf(baseKey) !== -1);
       });
       if (!found || !found.agency) return '';
+      if (found.agency.indexOf('한국소방안전원') !== -1) return '한국소방안전원';
       if (found.agency.indexOf('한국산업인력공단') !== -1) return '한국산업인력공단';
-      return found.agency.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+      return found.agency.split('·')[0].replace(/\s*\(.*?\)\s*/g, ' ').trim();
     }
 
     function autoFillPassedAgency(certName) {
@@ -3049,6 +3465,15 @@
       var normName = normalizeCertKey(nameRaw);
 
       if (nameRaw.indexOf('동위원소취급자') !== -1 || /\b(ri|sri)\b/i.test(nameRaw)) return false;
+      if (normName.indexOf('연구실안전관리사') !== -1 || normName.indexOf('환경측정분석사') !== -1 || normName.indexOf('환경영향평가사') !== -1) {
+        return false;
+      }
+
+      // Always recognize explicit Naver Certificate supported certificate names (including 소방안전관리자 특급/1급/2급/3급!)
+      for (var nIdx = 0; nIdx < NAVER_CERT_NAME_KEYWORDS.length; nIdx++) {
+        if (normName.indexOf(NAVER_CERT_NAME_KEYWORDS[nIdx]) !== -1) return true;
+      }
+
       for (var i = 0; i < NON_NAVER_CERT_KEYWORDS.length; i++) {
         if (agencyRaw.indexOf(NON_NAVER_CERT_KEYWORDS[i]) !== -1) return false;
       }
@@ -3061,7 +3486,8 @@
         return true;
       }
       var matched = BASE_CATALOG_CACHE.find(function (c) {
-        return normalizeCertKey(c.baseCertName || c.name) === normName;
+        var baseKey = normalizeCertKey(c.baseCertName || c.name);
+        return baseKey === normName;
       });
       if (matched) {
         var mAgency = String(matched.agency || '').toLowerCase();
@@ -3133,22 +3559,22 @@
         var naverBtnHtml = isNaverCertEligible(c)
           ? '<button type="button" onclick="openNaverCertApp(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-naver hover:opacity-95 text-white font-extrabold text-xs flex items-center gap-1 shadow-sm whitespace-nowrap transition" title="휴대폰 네이버앱 자격증 인증 페이지로 바로 이동">' +
               '<span class="font-black">N</span>' +
-              '<span>네이버 자격증</span>' +
+              '<span>자격증</span>' +
             '</button>'
           : '';
         return (
-          '<div class="flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
-            '<div class="min-w-0 flex-1">' +
-              '<div class="font-extrabold text-sm text-slate-900 dark:text-white whitespace-nowrap truncate" title="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</div>' +
-              '<div class="mt-1.5 space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
+          '<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="font-extrabold text-sm text-slate-900 dark:text-white break-keep leading-snug">' + escapeHtml(c.name) + '</div>' +
+            '<div class="mt-2 flex items-end justify-between gap-2 flex-wrap">' +
+              '<div class="space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
                 '<div>발급기관 : ' + escapeHtml(c.agency || '') + '</div>' +
                 '<div>취득일 : ' + escapeHtml(c.date || '') + '</div>' +
                 '<div>자격번호 : ' + escapeHtml(c.number || '') + '</div>' +
               '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0 self-center">' +
-              naverBtnHtml +
-              '<button type="button" onclick="removePassedCert(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold text-xs whitespace-nowrap transition">삭제</button>' +
+              '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
+                naverBtnHtml +
+                '<button type="button" onclick="removePassedCert(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold text-xs whitespace-nowrap transition">삭제</button>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
