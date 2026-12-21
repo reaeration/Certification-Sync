@@ -87,10 +87,7 @@
           <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">네이버 등록법</span>
         </button>
-        <button type="button" onclick="switchTab('github')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-700 dark:hover:bg-slate-600 flex items-center gap-1 transition" title="GitHub 업로드용 HTML 다운로드">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">GitHub · 백업</span>
-        </button>
+
         <button type="button" onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition" aria-label="테마 전환">
           <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -115,11 +112,11 @@
         </button>
         <button type="button" data-tab-top="exemption" onclick="switchTab('exemption')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
           <i data-lucide="calculator" class="w-4 h-4"></i>
-          <span>4. 필기면제 판독기</span>
+          <span>4. 필기합격</span>
         </button>
-        <button type="button" data-tab-top="github" onclick="switchTab('github')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
+        <button type="button" data-tab-top="passed" onclick="switchTab('passed')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
           <i data-lucide="award" class="w-4 h-4"></i>
-          <span>5. 합격내역 · GitHub 연동</span>
+          <span>5. 최종합격</span>
         </button>
       </div>
     </nav>
@@ -157,12 +154,12 @@
         </div>
       </div>
 
-      <!-- Box 4: 취득 완료 자격증 (유지) -->
-      <div onclick="switchTab('github')" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
+      <!-- Box 4: 취득 완료 자격증 -->
+      <div onclick="switchTab('passed')" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
         <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">취득 완료 자격증</div>
         <div class="mt-1 flex items-baseline justify-between gap-1">
           <span id="statPassedCount" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0건</span>
-          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">이력서·CSV →</span>
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">최종합격 관리 →</span>
         </div>
       </div>
     </section>
@@ -292,7 +289,10 @@
             <h2 id="editorFormTitle" class="text-base font-extrabold text-slate-900 dark:text-white">새 자격증 시험 일정 추가 / 종목 상세 정보 편집</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">종합검색 카드에서 [일정 수정]을 누르면 이곳으로 불러와 확정 공고일이나 필기 과목·실기 형태를 자유롭게 보완할 수 있습니다.</p>
           </div>
-          <button type="button" onclick="resetScheduleForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600">입력 초기화</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetScheduleForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600">입력 초기화</button>
+            <button type="button" onclick="openResetConfirmModal()" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-xs font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-100">초기 데이터 리셋</button>
+          </div>
         </div>
 
         <input type="hidden" id="formCertId" value="" />
@@ -420,57 +420,48 @@
     </section>
 
     <!-- =========================================================
-         TAB 4: 필기면제 과목 관리 & 실기 응시 가능 회차 판독기
+         TAB 4: 필기합격 (필기합격 과목 관리 & 실기 응시 가능 회차 판정)
          ========================================================= -->
     <section id="tab-exemption" class="hidden space-y-4">
       <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3.5">
         <div>
-          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">내 필기면제 보유 과목 관리</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">필기 합격한 종목과 발표일을 등록해 두면 유효기간(<span class="font-bold">발표일 + 2년 - 1일</span>)이 남은 과목 수가 상단 <strong class="text-indigo-600 dark:text-indigo-400">[필기면제 과목 OO건]</strong>에 자동 표시됩니다.</p>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">필기합격 과목 관리</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
-          <input id="myExemptNameInput" type="text" placeholder="종목명 (예: 수질환경기사)" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+          <input id="myExemptNameInput" type="text" oninput="autoMatchExemptGroup(this.value)" placeholder="종목명 (예: 폐기물처리기사)" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
           <select id="myExemptGroupInput" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold">
-            <option value="qnet_engineer">큐넷 정기 기사·산업기사</option>
-            <option value="qnet_craftsman">큐넷 정기 기능사</option>
-            <option value="kdata_bigdata">빅데이터분석기사</option>
-            <option value="kins_nuclear">KINS 원자력·방사선관리</option>
+            <option value="engineer">기사 · 산업기사</option>
+            <option value="craftsman">기능사</option>
+            <option value="pe">기술사</option>
+            <option value="professional">전문자격</option>
           </select>
           <input id="myExemptDateInput" type="date" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-          <button type="button" onclick="addMyExemptSubject()" class="px-3 py-2 rounded-lg font-bold bg-indigo-600 hover:bg-indigo-700 text-white">+ 필기면제 과목 등록</button>
+          <button type="button" onclick="addMyExemptSubject()" class="px-3 py-2 rounded-lg font-bold bg-indigo-600 hover:bg-indigo-700 text-white">+ 필기합격 과목 등록</button>
         </div>
 
         <div id="myExemptListContainer" class="space-y-2"></div>
       </div>
 
       <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">당해 연도 실기 응시 가능 회차 상세 판독기</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">실기 원서접수 시작일 기준으로 필기면제(2년) 유효 여부를 자동 판정합니다.</p>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">실기 응시 가능 회차 판정</h3>
+          <div id="activeExemptSubjectBadge" class="hidden"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
             <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">판독 대상 시험군</label>
-            <select id="exemptGroupSelect" onchange="calculateExemption()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold">
-              <option value="qnet_engineer">큐넷 정기 기사·산업기사 (연 3회)</option>
-              <option value="qnet_craftsman">큐넷 정기 기능사 (연 4회)</option>
-              <option value="kdata_bigdata">K-data 빅데이터분석기사 (연 2회)</option>
-              <option value="kins_nuclear">KINS 원자력기사 / 방사선관리기술사</option>
+            <select id="exemptGroupSelect" onchange="handleExemptGroupChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold">
+              <option value="engineer">기사 · 산업기사</option>
+              <option value="craftsman">기능사</option>
+              <option value="pe">기술사</option>
+              <option value="professional">전문자격</option>
             </select>
           </div>
           <div>
             <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">필기 합격 발표일 선택</label>
             <input id="exemptPassDateInput" type="date" value="2025-06-11" onchange="calculateExemption()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold" />
-          </div>
-          <div class="flex flex-col justify-end">
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 mb-1">빠른 발표일 예시:</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="setExemptSample('2025-03-12')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-semibold">25년 1회(3/12)</button>
-              <button type="button" onclick="setExemptSample('2025-06-11')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-semibold">25년 2회(6/11)</button>
-              <button type="button" onclick="setExemptSample('2025-09-10')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-semibold">25년 3회(9/10)</button>
-            </div>
           </div>
         </div>
 
@@ -480,110 +471,24 @@
     </section>
 
     <!-- =========================================================
-         TAB 5: 합격내역 (종합검색 자동 제외) & GitHub 배포·연간 동기화
+         TAB 5: 최종합격 (취득 완료 자격증 관리 · 네이버 자격증 연동)
          ========================================================= -->
-    <section id="tab-github" class="hidden space-y-4">
+    <section id="tab-passed" class="hidden space-y-4">
       <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">취득 완료 자격증 관리 (종합검색 자동 제외 연동)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">여기에 취득한 자격증을 등록하면 <strong class="text-slate-700 dark:text-slate-200">1. 종합검색에서 해당 종목의 일정과 자격정보가 자동으로 제외</strong>됩니다.</p>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="copyResumeText()" class="px-3 py-2 rounded-xl text-xs font-bold bg-brand-50 text-brand-700 dark:bg-blue-900/40 dark:text-blue-300 border border-brand-200 dark:border-blue-800 hover:bg-brand-100 flex items-center gap-1">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>이력서 양식 복사</span>
-            </button>
-            <button type="button" onclick="exportPortfolioCSV()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1">
-              <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
-              <span>엑셀 CSV 다운로드</span>
-            </button>
-          </div>
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">취득 완료 자격증 관리</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">취득 자격증 등록 시 종합검색에서 자동 제외</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">
-          <input id="passNameInput" type="text" placeholder="자격증명 (예: 대기환경기사)" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+          <input id="passNameInput" type="text" oninput="autoFillPassedAgency(this.value)" placeholder="자격증명 (예: 대기환경기사)" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
           <input id="passAgencyInput" type="text" placeholder="발급기관 (예: 한국산업인력공단)" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
           <input id="passDateInput" type="date" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
           <input id="passNumInput" type="text" placeholder="자격번호 (선택)" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
           <button type="button" onclick="addPassedCert()" class="px-3 py-2 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-700 text-white">+ 취득 등록</button>
         </div>
 
-        <div id="passedListContainer" class="space-y-2"></div>
-      </div>
-
-      <!-- GitHub Pages Upload & Annual Rollover Manager -->
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border-2 border-brand-500/30 dark:border-blue-500/30 shadow-sm space-y-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white dark:bg-blue-600 mb-1.5">
-            <i data-lucide="github" class="w-3 h-3"></i>
-            <span>매년 12월 차년도 자동 전환 &amp; GitHub Pages 영구 운영</span>
-          </div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">GitHub 바로 덮어쓰기용 HTML 내보내기</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">매년 12월 1일이 되면 기준연도가 다음 해(예: 2027년 12월 → 2028년)로 자동 전환되며, 매년 말 새 시행공고 동기화 시에도 내 관심·응시예정·취득 기록은 그대로 유지됩니다.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
-            <label class="block font-bold text-slate-700 dark:text-slate-200">1. 다운로드할 HTML 파일명</label>
-            <select id="exportFilenameSelect" onchange="updateGithubPreviewUrl()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold">
-              <option value="Certification-Sync.html" selected>Certification-Sync.html (현재 GitHub Pages 파일명)</option>
-              <option value="certsync.html">certsync.html</option>
-              <option value="index.html">index.html (기본 루트 주소용)</option>
-            </select>
-            <label class="inline-flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300 font-medium pt-1">
-              <input id="bakeStateCheckbox" type="checkbox" checked class="rounded text-brand-600" />
-              <span>내 관심·응시예정·접수시험일·필기면제·취득내역을 HTML에 포함해 저장</span>
-            </label>
-            <button type="button" onclick="downloadGithubReadyHtml()" class="w-full py-2.5 px-4 rounded-xl font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="file-code" class="w-4 h-4"></i>
-              <span>GitHub 업로드용 HTML 다운로드</span>
-            </button>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
-            <label class="block font-bold text-slate-700 dark:text-slate-200">2. 내 GitHub Pages 배포 주소</label>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="ghUserInput" type="text" value="reaeration" oninput="updateGithubPreviewUrl()" placeholder="GitHub 아이디" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-              <input id="ghRepoInput" type="text" value="Certification-Sync" oninput="updateGithubPreviewUrl()" placeholder="저장소명" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-brand-700 dark:text-blue-300 break-all" id="ghPagesUrlPreview">
-              https://reaeration.github.io/Certification-Sync/Certification-Sync.html
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">해가 바뀌어 새 공고 JSON/HTML을 덮어써도 주소는 영구 고정됩니다.</span>
-              <button type="button" onclick="copyGithubPagesUrl()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 font-bold shrink-0">주소 복사</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <span class="font-bold text-slate-800 dark:text-slate-200">3. 선택형 JSON 백업 &amp; 원격 동기화</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="exportDataJson()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100">JSON 백업 저장</button>
-              <label class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 cursor-pointer">
-                <span>JSON 불러오기</span>
-                <input type="file" accept=".json" onchange="importDataJson(event)" class="hidden" />
-              </label>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="remoteSyncUrlInput" type="url" placeholder="(선택) Firebase Realtime DB .json 주소 또는 GitHub Raw JSON URL" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            <div class="flex gap-1.5">
-              <button type="button" onclick="pullFromRemoteUrl()" class="flex-1 px-3 py-2 rounded-lg bg-slate-800 text-white dark:bg-slate-700 font-bold hover:opacity-90">원격 불러오기</button>
-              <button type="button" onclick="pushToFirebaseRest()" class="flex-1 px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700">클라우드 저장</button>
-            </div>
-          </div>
-          <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap gap-2">
-            <span id="lastSyncTimestamp">마지막 로컬 저장: 방금 전</span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="saveLocalSnapshot()" class="underline hover:text-brand-600 font-semibold">스냅샷 보관</button>
-              <button type="button" onclick="restoreLocalSnapshot()" class="underline hover:text-brand-600 font-semibold">스냅샷 복원</button>
-              <button type="button" onclick="openResetConfirmModal()" class="underline text-rose-600 hover:text-rose-700 font-semibold">초기 데이터 리셋</button>
-            </div>
-          </div>
-        </div>
+        <div id="passedListContainer" class="space-y-2.5"></div>
       </div>
     </section>
   </main>
@@ -606,11 +511,11 @@
       </button>
       <button type="button" data-tab-bottom="exemption" onclick="switchTab('exemption')" class="flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
         <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i>
-        <span>필기면제</span>
+        <span>필기합격</span>
       </button>
-      <button type="button" data-tab-bottom="github" onclick="switchTab('github')" class="flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
-        <i data-lucide="github" class="w-4 h-4 mb-0.5"></i>
-        <span>합격·GitHub</span>
+      <button type="button" data-tab-bottom="passed" onclick="switchTab('passed')" class="flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
+        <i data-lucide="award" class="w-4 h-4 mb-0.5"></i>
+        <span>최종합격</span>
       </button>
     </div>
   </nav>
@@ -788,12 +693,7 @@
   </div>
 
   <script>
-    /*__CERTSYNC_EMBEDDED_STATE_START__*/
-    var EMBEDDED_USER_STATE = null;
-    /*__CERTSYNC_EMBEDDED_STATE_END__*/
-
     var STORAGE_KEY = 'certsync_perpetual_v42_state';
-    var SNAPSHOT_KEY = 'certsync_perpetual_v42_snapshot';
 
     // Automatic December Rollover Rule:
     // Jan~Nov -> Current calendar year; December (month === 12) -> Automatically advances to (current year + 1)
@@ -1440,9 +1340,7 @@
       searchQuery: '',
       renderLimit: 25,
       darkMode: false,
-      ghUser: 'reaeration',
-      ghRepo: 'Certification-Sync',
-      remoteSyncUrl: '',
+      activeExemptSubjectName: '',
       interests: ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'], // ★ 관심 체크
       planned: ['qnet_air_eng', 'kins_ri_2027'], // ✓ 실제 시험응시 예정
       bookedDates: {}, // { [certId]: { docDate, pracDate, memo } }
@@ -1487,13 +1385,9 @@
       if (raw) {
         try { loaded = JSON.parse(raw); } catch (e) { loaded = null; }
       }
-      if (!loaded && EMBEDDED_USER_STATE) {
-        loaded = cloneDeep(EMBEDDED_USER_STATE);
-      }
 
       if (loaded) {
         appState.targetYear = loaded.targetYear || autoYr;
-        // If calendar month is Dec and saved year is behind autoYr, automatically advance!
         if (autoYr > appState.targetYear) appState.targetYear = autoYr;
         appState.interests = Array.isArray(loaded.interests) ? loaded.interests : appState.interests;
         appState.planned = Array.isArray(loaded.planned) ? loaded.planned : appState.planned;
@@ -1501,15 +1395,20 @@
         appState.customOverrides = loaded.customOverrides || {};
         appState.userAddedSchedules = Array.isArray(loaded.userAddedSchedules) ? loaded.userAddedSchedules : [];
         appState.removedForecastIds = Array.isArray(loaded.removedForecastIds) ? loaded.removedForecastIds : [];
-        appState.exemptSubjects = Array.isArray(loaded.exemptSubjects) ? loaded.exemptSubjects : [];
+        appState.exemptSubjects = Array.isArray(loaded.exemptSubjects) ? loaded.exemptSubjects.map(function (ex) {
+          return {
+            id: ex.id,
+            name: ex.name,
+            group: normalizeExemptGroupCode(ex.group, ex.name),
+            passDate: ex.passDate,
+            expiryDate: ex.expiryDate || computeExemptionExpiryYmd(ex.passDate)
+          };
+        }) : [];
         appState.passedCerts = Array.isArray(loaded.passedCerts) ? loaded.passedCerts : [];
         appState.cancelledRecords = Array.isArray(loaded.cancelledRecords) && loaded.cancelledRecords.length > 0
           ? loaded.cancelledRecords
           : cloneDeep(DEFAULT_CANCELLED_RECORDS);
         appState.darkMode = Boolean(loaded.darkMode);
-        appState.ghUser = loaded.ghUser || 'reaeration';
-        appState.ghRepo = loaded.ghRepo || 'Certification-Sync';
-        appState.remoteSyncUrl = loaded.remoteSyncUrl || '';
       } else {
         appState.targetYear = autoYr;
         appState.cancelledRecords = cloneDeep(DEFAULT_CANCELLED_RECORDS);
@@ -1521,15 +1420,6 @@
 
       WORKING_SCHEDULES = rebuildWorkingSchedules();
       applyTheme();
-
-      var ghUserEl = document.getElementById('ghUserInput');
-      var ghRepoEl = document.getElementById('ghRepoInput');
-      var remoteUrlEl = document.getElementById('remoteSyncUrlInput');
-      if (ghUserEl) ghUserEl.value = appState.ghUser;
-      if (ghRepoEl) ghRepoEl.value = appState.ghRepo;
-      if (remoteUrlEl) remoteUrlEl.value = appState.remoteSyncUrl;
-
-      updateGithubPreviewUrl();
       renderAll();
       calculateExemption();
     }
@@ -1556,10 +1446,6 @@
     }
 
     function persistState(statusText) {
-      appState.ghUser = (document.getElementById('ghUserInput') || {}).value || 'reaeration';
-      appState.ghRepo = (document.getElementById('ghRepoInput') || {}).value || 'Certification-Sync';
-      appState.remoteSyncUrl = (document.getElementById('remoteSyncUrlInput') || {}).value || '';
-
       var ok = safeSetStorage(STORAGE_KEY, JSON.stringify({
         targetYear: appState.targetYear,
         interests: appState.interests,
@@ -1571,15 +1457,10 @@
         exemptSubjects: appState.exemptSubjects,
         passedCerts: appState.passedCerts,
         cancelledRecords: appState.cancelledRecords,
-        darkMode: appState.darkMode,
-        ghUser: appState.ghUser,
-        ghRepo: appState.ghRepo,
-        remoteSyncUrl: appState.remoteSyncUrl
+        darkMode: appState.darkMode
       }));
       var badge = document.getElementById('syncStatusBadge');
       if (badge) badge.textContent = statusText || (ok ? '로컬 저장됨' : '메모리 모드');
-      var ts = document.getElementById('lastSyncTimestamp');
-      if (ts) ts.textContent = '마지막 로컬 저장: ' + new Date().toLocaleTimeString('ko-KR');
     }
 
     var toastTimer = null;
@@ -1635,8 +1516,9 @@
     }
 
     function switchTab(tabName) {
+      if (tabName === 'github') tabName = 'passed';
       appState.activeTab = tabName;
-      var tabs = ['timeline', 'bookmarks', 'editor', 'exemption', 'github'];
+      var tabs = ['timeline', 'bookmarks', 'editor', 'exemption', 'passed'];
       tabs.forEach(function (t) {
         var sec = document.getElementById('tab-' + t);
         if (sec) {
@@ -2831,34 +2713,102 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // Tab 4: Exempt Subjects
+    // Tab 4: 필기합격 과목 관리 & 실기 응시 가능 회차 판정
+    var PROFESSIONAL_EXAM_ROUNDS_2027 = [
+      { key: '변리사', title: '변리사 제64회 2차', applyStart: '2027-04-19', examDate: '2027-07-30' },
+      { key: '산업안전지도사', title: '산업안전·보건지도사 제17회 2차', applyStart: '2027-05-10', examDate: '2027-06-05' },
+      { key: '관세사', title: '관세사 제44회 2차', applyStart: '2027-05-10', examDate: '2027-06-12' },
+      { key: '감정평가사', title: '감정평가사 제38회 2차', applyStart: '2027-05-17', examDate: '2027-06-19' },
+      { key: '가맹거래사', title: '가맹거래사·경매사 제25회 2차', applyStart: '2027-05-17', examDate: '2027-07-03' },
+      { key: '농산물품질관리사', title: '농산물품질관리사 제24회 2차', applyStart: '2027-05-17', examDate: '2027-07-10' },
+      { key: '경영지도사', title: '경영지도사·기술지도사 제42회 2차', applyStart: '2027-06-14', examDate: '2027-07-17' },
+      { key: '세무사', title: '세무사 제64회 2차', applyStart: '2027-06-14', examDate: '2027-07-24' },
+      { key: '손해평가사', title: '손해평가사 제13회 2차', applyStart: '2027-07-12', examDate: '2027-08-14' },
+      { key: '공인노무사', title: '공인노무사 제36회 2차', applyStart: '2027-07-12', examDate: '2027-08-28' },
+      { key: '소방시설관리사', title: '소방시설관리사 제27회 2차', applyStart: '2027-07-26', examDate: '2027-09-04' },
+      { key: '행정사', title: '행정사 제15회 2차', applyStart: '2027-07-26', examDate: '2027-10-02' },
+      { key: '주택관리사보', title: '주택관리사보 제30회 2차', applyStart: '2027-08-09', examDate: '2027-09-25' }
+    ];
+
+    function normalizeExemptGroupCode(groupVal, certName) {
+      var nm = String(certName || '').trim();
+      if (groupVal === 'engineer' || groupVal === 'craftsman' || groupVal === 'pe' || groupVal === 'professional') {
+        return groupVal;
+      }
+      if (groupVal === 'qnet_craftsman') return 'craftsman';
+      if (groupVal === 'kins_nuclear') {
+        return nm.indexOf('기술사') !== -1 ? 'pe' : 'engineer';
+      }
+      if (groupVal === 'qnet_engineer' || groupVal === 'kdata_bigdata') return 'engineer';
+      return inferExemptGroupFromName(nm);
+    }
+
+    function inferExemptGroupFromName(name) {
+      var nm = String(name || '').trim();
+      if (!nm) return 'engineer';
+      if (nm.indexOf('기술사') !== -1) return 'pe';
+      if (nm.indexOf('기능사') !== -1 || nm.indexOf('이용사') !== -1 || nm.indexOf('미용사') !== -1 || nm.indexOf('보석감정사') !== -1) return 'craftsman';
+      for (var i = 0; i < PROFESSIONAL_EXAM_ROUNDS_2027.length; i++) {
+        if (nm.indexOf(PROFESSIONAL_EXAM_ROUNDS_2027[i].key) !== -1 || nm.indexOf('지도사') !== -1 || nm.indexOf('노무사') !== -1) {
+          return 'professional';
+        }
+      }
+      return 'engineer';
+    }
+
+    function autoMatchExemptGroup(val) {
+      var trimmed = String(val || '').trim();
+      if (!trimmed) return;
+      var sel = document.getElementById('myExemptGroupInput');
+      if (sel) sel.value = inferExemptGroupFromName(trimmed);
+    }
+
     function addMyExemptSubject() {
       var name = document.getElementById('myExemptNameInput').value.trim();
       var group = document.getElementById('myExemptGroupInput').value;
       var passDate = document.getElementById('myExemptDateInput').value;
       if (!name || !passDate) { showToast('종목명과 필기 합격 발표일을 입력해 주세요.'); return; }
+      var normalizedGroup = normalizeExemptGroupCode(group, name);
       var expiryDate = computeExemptionExpiryYmd(passDate);
-      appState.exemptSubjects.unshift({ id: 'ex_' + Date.now(), name: name, group: group, passDate: passDate, expiryDate: expiryDate });
+      appState.exemptSubjects.unshift({ id: 'ex_' + Date.now(), name: name, group: normalizedGroup, passDate: passDate, expiryDate: expiryDate });
       document.getElementById('myExemptNameInput').value = '';
+      appState.activeExemptSubjectName = name;
       persistState();
       renderAll();
-      document.getElementById('exemptGroupSelect').value = group;
+      document.getElementById('exemptGroupSelect').value = normalizedGroup;
       document.getElementById('exemptPassDateInput').value = passDate;
       calculateExemption();
-      showToast('[' + name + '] 필기면제 과목이 등록되었습니다.');
+      showToast('[' + name + '] 필기합격 과목이 등록되었습니다.');
     }
 
     function removeMyExemptSubject(id) {
+      var target = appState.exemptSubjects.find(function (x) { return x.id === id; });
       appState.exemptSubjects = appState.exemptSubjects.filter(function (x) { return x.id !== id; });
+      if (target && appState.activeExemptSubjectName === target.name) {
+        appState.activeExemptSubjectName = '';
+      }
       persistState();
       renderAll();
+      calculateExemption();
     }
 
     function inspectMyExemptSubject(id) {
       var ex = appState.exemptSubjects.find(function (x) { return x.id === id; });
       if (!ex) return;
-      document.getElementById('exemptGroupSelect').value = ex.group || 'qnet_engineer';
+      var normalizedGroup = normalizeExemptGroupCode(ex.group, ex.name);
+      appState.activeExemptSubjectName = ex.name;
+      document.getElementById('exemptGroupSelect').value = normalizedGroup;
       document.getElementById('exemptPassDateInput').value = ex.passDate;
+      calculateExemption();
+    }
+
+    function clearActiveExemptSubjectFilter() {
+      appState.activeExemptSubjectName = '';
+      calculateExemption();
+    }
+
+    function handleExemptGroupChange() {
+      appState.activeExemptSubjectName = '';
       calculateExemption();
     }
 
@@ -2866,75 +2816,140 @@
       var box = document.getElementById('myExemptListContainer');
       if (!box) return;
       if (appState.exemptSubjects.length === 0) {
-        box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">등록된 필기면제 보유 과목이 없습니다.</div>';
+        box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">등록된 필기합격 과목이 없습니다.</div>';
         return;
       }
       var todayYmd = getTodayYmd();
       box.innerHTML = appState.exemptSubjects.map(function (ex) {
         var isValid = ex.expiryDate >= todayYmd;
-        var remainDays = diffDaysFromToday(ex.expiryDate);
         return (
-          '<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
-            '<div class="min-w-0">' +
-              '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(ex.name) + '</span>' +
+          '<div class="flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="font-extrabold text-sm text-slate-900 dark:text-white whitespace-nowrap truncate" title="' + escapeHtml(ex.name) + '">' + escapeHtml(ex.name) + '</span>' +
                 (isValid
-                  ? '<span class="px-2 py-0.2 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 text-[10px] font-bold">면제 유효 (D-' + remainDays + ')</span>'
-                  : '<span class="px-2 py-0.2 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[10px] font-bold">만료</span>') +
+                  ? '<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 text-[11px] font-bold shrink-0">유효기간</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[11px] font-bold shrink-0">만료</span>') +
               '</div>' +
-              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">필기 발표일: ' + escapeHtml(ex.passDate) + ' → 만료일: <strong>' + escapeHtml(ex.expiryDate) + '</strong></div>' +
+              '<div class="mt-1.5 space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
+                '<div>필기발표일 : ' + escapeHtml(ex.passDate) + '</div>' +
+                '<div>만료일 : ' + escapeHtml(ex.expiryDate) + '</div>' +
+              '</div>' +
             '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<button type="button" onclick="inspectMyExemptSubject(\'' + ex.id + '\')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">회차 판독</button>' +
-              '<button type="button" onclick="removeMyExemptSubject(\'' + ex.id + '\')" class="px-2 py-1 rounded-lg text-rose-600 font-bold">삭제</button>' +
+            '<div class="flex items-center gap-1.5 shrink-0 self-center">' +
+              '<button type="button" onclick="inspectMyExemptSubject(\'' + ex.id + '\')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 font-bold whitespace-nowrap transition">응시 판정</button>' +
+              '<button type="button" onclick="removeMyExemptSubject(\'' + ex.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold whitespace-nowrap transition">삭제</button>' +
             '</div>' +
           '</div>'
         );
       }).join('');
     }
 
-    function setExemptSample(ymd) {
-      var el = document.getElementById('exemptPassDateInput');
-      if (el) el.value = ymd;
-      calculateExemption();
-    }
+    function buildGroupPracticalRounds(group, yr, subjectName) {
+      var nm = normalizeCertKey(subjectName || '');
 
-    function calculateExemption() {
-      var passYmd = (document.getElementById('exemptPassDateInput') || {}).value;
-      var group = (document.getElementById('exemptGroupSelect') || {}).value;
-      var summaryBox = document.getElementById('exemptionSummaryBox');
-      var roundsBox = document.getElementById('exemptionRoundsList');
-      if (!passYmd || !summaryBox || !roundsBox) return;
+      if (nm) {
+        if (nm.indexOf('빅데이터분석기사') !== -1) {
+          return [
+            { title: yr + '년 빅데이터분석기사 제14회(상반기) 실기', applyStart: shiftYmdToTargetYear('2027-05-24', yr), examDate: shiftYmdToTargetYear('2027-06-26', yr) },
+            { title: yr + '년 빅데이터분석기사 제15회(하반기) 실기', applyStart: shiftYmdToTargetYear('2027-10-25', yr), examDate: shiftYmdToTargetYear('2027-11-27', yr) }
+          ];
+        }
+        if (nm.indexOf('원자력기사') !== -1) {
+          return [
+            { title: yr + '년 KINS 원자력기사 실기', applyStart: shiftYmdToTargetYear('2027-10-18', yr), examDate: shiftYmdToTargetYear('2027-11-14', yr) }
+          ];
+        }
+        if (nm.indexOf('방사선관리기술사') !== -1) {
+          return [
+            { title: yr + '년 KINS 방사선관리기술사 면접(실기)', applyStart: shiftYmdToTargetYear('2027-06-21', yr), examDate: shiftYmdToTargetYear('2027-07-15', yr) }
+          ];
+        }
+        var matchedCatalog = BASE_CATALOG_CACHE.find(function (c) {
+          return normalizeCertKey(c.baseCertName || c.name) === nm;
+        });
+        if (matchedCatalog && Array.isArray(matchedCatalog.roundsData) && matchedCatalog.roundsData.length > 0) {
+          var customRounds = matchedCatalog.roundsData.filter(function (r) { return Boolean(r.pracApplyStart); }).map(function (r) {
+            return {
+              title: yr + '년 ' + (matchedCatalog.baseCertName || matchedCatalog.name) + ' ' + r.roundLabel + ' 실기',
+              applyStart: shiftYmdToTargetYear(r.pracApplyStart, yr),
+              examDate: shiftYmdToTargetYear(r.pracExamDate, yr)
+            };
+          });
+          if (customRounds.length > 0) return customRounds;
+        }
+        if (group === 'professional') {
+          var profFiltered = PROFESSIONAL_EXAM_ROUNDS_2027.filter(function (p) {
+            return nm.indexOf(normalizeCertKey(p.key)) !== -1 || normalizeCertKey(p.title).indexOf(nm) !== -1;
+          }).map(function (p) {
+            return {
+              title: yr + '년 ' + p.title,
+              applyStart: shiftYmdToTargetYear(p.applyStart, yr),
+              examDate: shiftYmdToTargetYear(p.examDate, yr)
+            };
+          });
+          if (profFiltered.length > 0) return profFiltered;
+        }
+      }
 
-      var expYmd = computeExemptionExpiryYmd(passYmd);
-      if (!expYmd) return;
-      var yr = appState.targetYear;
-
-      var targetRounds = [];
-      if (group === 'qnet_engineer') {
-        targetRounds = [
-          { title: yr + '년 정기 기사·산업기사 제1회 실기', applyStart: shiftYmdToTargetYear('2027-03-22', yr), examDate: shiftYmdToTargetYear('2027-04-18', yr) },
-          { title: yr + '년 정기 기사·산업기사 제2회 실기', applyStart: shiftYmdToTargetYear('2027-06-15', yr), examDate: shiftYmdToTargetYear('2027-07-10', yr) },
-          { title: yr + '년 정기 기사·산업기사 제3회 실기', applyStart: shiftYmdToTargetYear('2027-09-21', yr), examDate: shiftYmdToTargetYear('2027-11-06', yr) }
-        ];
-      } else if (group === 'qnet_craftsman') {
-        targetRounds = [
+      if (group === 'craftsman') {
+        return [
           { title: yr + '년 정기 기능사 제1회 실기', applyStart: shiftYmdToTargetYear('2027-02-02', yr), examDate: shiftYmdToTargetYear('2027-03-14', yr) },
           { title: yr + '년 정기 기능사 제2회 실기', applyStart: shiftYmdToTargetYear('2027-04-26', yr), examDate: shiftYmdToTargetYear('2027-05-29', yr) },
           { title: yr + '년 정기 기능사 제3회 실기', applyStart: shiftYmdToTargetYear('2027-07-26', yr), examDate: shiftYmdToTargetYear('2027-08-28', yr) },
           { title: yr + '년 정기 기능사 제4회 실기', applyStart: shiftYmdToTargetYear('2027-10-05', yr), examDate: shiftYmdToTargetYear('2027-11-28', yr) }
         ];
-      } else if (group === 'kdata_bigdata') {
-        targetRounds = [
-          { title: yr + '년 빅데이터분석기사 상반기 실기', applyStart: shiftYmdToTargetYear('2027-05-24', yr), examDate: shiftYmdToTargetYear('2027-06-26', yr) },
-          { title: yr + '년 빅데이터분석기사 하반기 실기', applyStart: shiftYmdToTargetYear('2027-10-25', yr), examDate: shiftYmdToTargetYear('2027-11-27', yr) }
-        ];
-      } else {
-        targetRounds = [
-          { title: yr + '년 방사선관리기술사 면접(실기)', applyStart: shiftYmdToTargetYear('2027-06-21', yr), examDate: shiftYmdToTargetYear('2027-07-15', yr) },
-          { title: yr + '년 원자력기사 실기', applyStart: shiftYmdToTargetYear('2027-10-18', yr), examDate: shiftYmdToTargetYear('2027-11-14', yr) }
+      }
+      if (group === 'pe') {
+        return [
+          { title: yr + '년 정기 기술사 제141회 면접', applyStart: shiftYmdToTargetYear('2027-03-29', yr), examDate: shiftYmdToTargetYear('2027-05-01', yr) },
+          { title: yr + '년 KINS 방사선관리기술사 면접', applyStart: shiftYmdToTargetYear('2027-06-21', yr), examDate: shiftYmdToTargetYear('2027-07-15', yr) },
+          { title: yr + '년 정기 기술사 제142회 면접', applyStart: shiftYmdToTargetYear('2027-07-05', yr), examDate: shiftYmdToTargetYear('2027-08-07', yr) },
+          { title: yr + '년 정기 기술사 제143회 면접', applyStart: shiftYmdToTargetYear('2027-11-01', yr), examDate: shiftYmdToTargetYear('2027-12-04', yr) }
         ];
       }
+      if (group === 'professional') {
+        return PROFESSIONAL_EXAM_ROUNDS_2027.map(function (p) {
+          return {
+            title: yr + '년 ' + p.title,
+            applyStart: shiftYmdToTargetYear(p.applyStart, yr),
+            examDate: shiftYmdToTargetYear(p.examDate, yr)
+          };
+        });
+      }
+      return [
+        { title: yr + '년 정기 기사·산업기사 제1회 실기', applyStart: shiftYmdToTargetYear('2027-03-22', yr), examDate: shiftYmdToTargetYear('2027-04-18', yr) },
+        { title: yr + '년 빅데이터분석기사 제14회(상반기) 실기', applyStart: shiftYmdToTargetYear('2027-05-24', yr), examDate: shiftYmdToTargetYear('2027-06-26', yr) },
+        { title: yr + '년 정기 기사·산업기사 제2회 실기', applyStart: shiftYmdToTargetYear('2027-06-15', yr), examDate: shiftYmdToTargetYear('2027-07-10', yr) },
+        { title: yr + '년 정기 기사·산업기사 제3회 실기', applyStart: shiftYmdToTargetYear('2027-09-21', yr), examDate: shiftYmdToTargetYear('2027-11-06', yr) },
+        { title: yr + '년 KINS 원자력기사 실기', applyStart: shiftYmdToTargetYear('2027-10-18', yr), examDate: shiftYmdToTargetYear('2027-11-14', yr) },
+        { title: yr + '년 빅데이터분석기사 제15회(하반기) 실기', applyStart: shiftYmdToTargetYear('2027-10-25', yr), examDate: shiftYmdToTargetYear('2027-11-27', yr) }
+      ];
+    }
+
+    function calculateExemption() {
+      var passYmd = (document.getElementById('exemptPassDateInput') || {}).value;
+      var group = (document.getElementById('exemptGroupSelect') || {}).value || 'engineer';
+      var summaryBox = document.getElementById('exemptionSummaryBox');
+      var roundsBox = document.getElementById('exemptionRoundsList');
+      var subjBadge = document.getElementById('activeExemptSubjectBadge');
+      if (!passYmd || !summaryBox || !roundsBox) return;
+
+      if (subjBadge) {
+        if (appState.activeExemptSubjectName) {
+          subjBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800';
+          subjBadge.innerHTML = '<span>판정 종목: ' + escapeHtml(appState.activeExemptSubjectName) + '</span>' +
+            '<button type="button" onclick="clearActiveExemptSubjectFilter()" class="ml-0.5 text-indigo-500 hover:text-indigo-800 font-extrabold" title="시험군 전체 보기">✕</button>';
+        } else {
+          subjBadge.className = 'hidden';
+          subjBadge.innerHTML = '';
+        }
+      }
+
+      var expYmd = computeExemptionExpiryYmd(passYmd);
+      if (!expYmd) return;
+      var yr = appState.targetYear;
+      var targetRounds = buildGroupPracticalRounds(group, yr, appState.activeExemptSubjectName);
 
       var eligibleCount = 0;
       var cardsHtml = targetRounds.map(function (r) {
@@ -2945,41 +2960,160 @@
             (isEligible ? 'bg-emerald-50/60 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800' : 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-800 opacity-75') + '">' +
             '<div>' +
               '<div class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(r.title) + '</div>' +
-              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">실기 접수시작: <strong>' + escapeHtml(r.applyStart) + '</strong> · 시험일: ' + escapeHtml(r.examDate) + '</div>' +
+              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">실기·2차 접수시작: <strong>' + escapeHtml(r.applyStart) + '</strong> · 시험일: ' + escapeHtml(r.examDate) + '</div>' +
             '</div>' +
             (isEligible
-              ? '<span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-600 text-white shrink-0">필기면제 응시 가능</span>'
-              : '<span class="px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0">면제기간 만료</span>') +
+              ? '<span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-600 text-white shrink-0">응시 가능</span>'
+              : '<span class="px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0">기간 만료</span>') +
           '</div>'
         );
       }).join('');
 
+      var profNoticeHtml = group === 'professional'
+        ? '<div class="mt-2 pt-2 border-t border-brand-200/70 dark:border-blue-800/70 text-[11px] text-slate-600 dark:text-slate-300">※ 국가전문자격은 개별 법령에 따라 통상 1차 합격 후 당해 및 다음 회(차기) 시험까지 1차 면제가 적용되므로 해당 자격 공고문을 함께 확인하세요.</div>'
+        : '';
+
       summaryBox.innerHTML =
         '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
           '<div>' +
-            '<div class="text-slate-500 dark:text-slate-400 font-semibold">산출된 필기면제 만료일 (발표일 + 2년 - 1일)</div>' +
+            '<div class="text-slate-500 dark:text-slate-400 font-semibold">유효기간 만료일 (필기발표일 + 2년 - 1일)</div>' +
             '<div class="text-lg font-extrabold text-brand-700 dark:text-blue-300 mt-0.5">' + expYmd + ' 까지 유효</div>' +
           '</div>' +
           '<div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-brand-200 dark:border-blue-800 font-bold text-slate-800 dark:text-slate-100">' +
-            yr + '년 응시 가능 실기 회차: <span class="text-emerald-600 dark:text-emerald-400 text-sm font-extrabold">' + eligibleCount + '회</span>' +
+            yr + '년 응시 가능 회차: <span class="text-emerald-600 dark:text-emerald-400 text-sm font-extrabold">' + eligibleCount + '회</span>' +
           '</div>' +
-        '</div>';
+        '</div>' + profNoticeHtml;
       roundsBox.innerHTML = cardsHtml;
     }
 
-    // Tab 5: Acquired Certifications
+    // Tab 5: 최종합격 (취득 완료 자격증 관리 & 네이버 자격증 앱 원클릭 인증 이동)
+    var NAVER_CERT_PARTNER_KEYWORDS = [
+      '한국산업인력공단',
+      '큐넷',
+      'q-net',
+      '대한상공회의소',
+      '한국생산성본부',
+      'kpc',
+      '한국방송통신전파진흥원',
+      'kca',
+      '한국교통안전공단',
+      '한국공인회계사회',
+      'kicpa',
+      '한국소방안전원',
+      '한국정보통신진흥협회',
+      'kait',
+      '한국지텔프위원회',
+      '지텔프',
+      'g-telp',
+      '국민체육진흥공단',
+      '경찰청',
+      '해양경찰청'
+    ];
+
+    var NON_NAVER_CERT_KEYWORDS = [
+      '한국데이터산업진흥원',
+      'k-data',
+      'ybm',
+      'toeic',
+      'jlpt',
+      'ncees',
+      'pmi',
+      '한국세무사회',
+      '한국cfo협회',
+      '한국표준협회',
+      '원자력안전법'
+    ];
+
+    function resolveKnownCertAgency(certName) {
+      var nm = normalizeCertKey(certName);
+      if (!nm) return '';
+      var found = BASE_CATALOG_CACHE.find(function (c) {
+        return normalizeCertKey(c.baseCertName || c.name) === nm;
+      });
+      if (!found || !found.agency) return '';
+      if (found.agency.indexOf('한국산업인력공단') !== -1) return '한국산업인력공단';
+      return found.agency.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    }
+
+    function autoFillPassedAgency(certName) {
+      var agencyInput = document.getElementById('passAgencyInput');
+      if (!agencyInput || agencyInput.value.trim()) return;
+      var matchedAgency = resolveKnownCertAgency(certName);
+      if (matchedAgency) agencyInput.placeholder = '발급기관 (자동인식: ' + matchedAgency + ')';
+      else agencyInput.placeholder = '발급기관 (예: 한국산업인력공단)';
+    }
+
+    function isNaverCertEligible(cert) {
+      var agencyRaw = String((cert && cert.agency) || '').toLowerCase();
+      var nameRaw = String((cert && cert.name) || '').trim();
+      var normName = normalizeCertKey(nameRaw);
+
+      if (nameRaw.indexOf('동위원소취급자') !== -1 || /\b(ri|sri)\b/i.test(nameRaw)) return false;
+      for (var i = 0; i < NON_NAVER_CERT_KEYWORDS.length; i++) {
+        if (agencyRaw.indexOf(NON_NAVER_CERT_KEYWORDS[i]) !== -1) return false;
+      }
+
+      for (var j = 0; j < NAVER_CERT_PARTNER_KEYWORDS.length; j++) {
+        if (agencyRaw.indexOf(NAVER_CERT_PARTNER_KEYWORDS[j]) !== -1) return true;
+      }
+
+      if (normName === normalizeCertKey('원자력기사') || normName === normalizeCertKey('방사선관리기술사')) {
+        return true;
+      }
+      var matched = BASE_CATALOG_CACHE.find(function (c) {
+        return normalizeCertKey(c.baseCertName || c.name) === normName;
+      });
+      if (matched) {
+        var mAgency = String(matched.agency || '').toLowerCase();
+        for (var k = 0; k < NAVER_CERT_PARTNER_KEYWORDS.length; k++) {
+          if (mAgency.indexOf(NAVER_CERT_PARTNER_KEYWORDS[k]) !== -1) return true;
+        }
+      }
+
+      if (/(기술사|기능장|산업기사|기사|기능사)$/.test(nameRaw) && nameRaw.indexOf('빅데이터분석기사') === -1) {
+        return true;
+      }
+      return false;
+    }
+
+    function openNaverCertApp(certId) {
+      var cert = appState.passedCerts.find(function (c) { return c.id === certId; });
+      var certLabel = cert && cert.name ? '[' + cert.name + '] ' : '';
+      var webCertAuthUrl = 'https://license.nid.naver.com/';
+      var ua = navigator.userAgent || '';
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+
+      if (isMobile) {
+        var naverSchemeUrl = 'naversearchapp://inappbrowser?url=' + encodeURIComponent(webCertAuthUrl) + '&target=new&version=6';
+        var launchedAt = Date.now();
+        showToast(certLabel + '네이버앱 자격증 인증 화면으로 이동합니다.');
+        window.location.href = naverSchemeUrl;
+        setTimeout(function () {
+          if (!document.hidden && (Date.now() - launchedAt) < 2300) {
+            window.open(webCertAuthUrl, '_blank', 'noopener,noreferrer');
+          }
+        }, 1400);
+      } else {
+        window.open(webCertAuthUrl, '_blank', 'noopener,noreferrer');
+        showToast(certLabel + '네이버 자격증 인증 페이지를 열었습니다. (휴대폰에서는 네이버앱으로 바로 연결됩니다)');
+      }
+    }
+
     function addPassedCert() {
       var name = document.getElementById('passNameInput').value.trim();
-      var agency = document.getElementById('passAgencyInput').value.trim() || '한국산업인력공단';
+      var typedAgency = document.getElementById('passAgencyInput').value.trim();
+      var agency = typedAgency || resolveKnownCertAgency(name) || '한국산업인력공단';
       var date = document.getElementById('passDateInput').value;
       var num = document.getElementById('passNumInput').value.trim();
       if (!name) { showToast('취득한 자격증명을 입력해 주세요.'); return; }
       appState.passedCerts.unshift({ id: 'pass_' + Date.now(), name: name, agency: agency, date: date, number: num });
       document.getElementById('passNameInput').value = '';
+      document.getElementById('passAgencyInput').value = '';
+      document.getElementById('passAgencyInput').placeholder = '발급기관 (예: 한국산업인력공단)';
       document.getElementById('passNumInput').value = '';
       persistState();
       renderAll();
-      showToast('[' + name + '] 취득 등록 완료 (종합검색에서 자동 제외됨).');
+      showToast('[' + name + '] 취득 등록 완료 (종합검색 자동 제외)');
     }
 
     function removePassedCert(id) {
@@ -2996,19 +3130,25 @@
         return;
       }
       box.innerHTML = appState.passedCerts.map(function (c) {
+        var naverBtnHtml = isNaverCertEligible(c)
+          ? '<button type="button" onclick="openNaverCertApp(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-naver hover:opacity-95 text-white font-extrabold text-xs flex items-center gap-1 shadow-sm whitespace-nowrap transition" title="휴대폰 네이버앱 자격증 인증 페이지로 바로 이동">' +
+              '<span class="font-black">N</span>' +
+              '<span>네이버 자격증</span>' +
+            '</button>'
+          : '';
         return (
-          '<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
-            '<div class="min-w-0">' +
-              '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(c.name) + '</span>' +
-                '<span class="text-slate-500">| ' + escapeHtml(c.agency) + '</span>' +
-                '<span class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px] font-bold">검색 제외됨</span>' +
+          '<div class="flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="font-extrabold text-sm text-slate-900 dark:text-white whitespace-nowrap truncate" title="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</div>' +
+              '<div class="mt-1.5 space-y-0.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">' +
+                '<div>발급기관 : ' + escapeHtml(c.agency || '') + '</div>' +
+                '<div>취득일 : ' + escapeHtml(c.date || '') + '</div>' +
+                '<div>자격번호 : ' + escapeHtml(c.number || '') + '</div>' +
               '</div>' +
-              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">취득일: ' + escapeHtml(c.date || '-') + ' · 자격번호: ' + escapeHtml(c.number || '미입력') + '</div>' +
             '</div>' +
-            '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<button type="button" onclick="copySingleCertLine(\'' + c.id + '\')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">복사</button>' +
-              '<button type="button" onclick="removePassedCert(\'' + c.id + '\')" class="px-2 py-1 rounded-lg text-rose-600 font-bold">삭제</button>' +
+            '<div class="flex items-center gap-1.5 shrink-0 self-center">' +
+              naverBtnHtml +
+              '<button type="button" onclick="removePassedCert(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-bold text-xs whitespace-nowrap transition">삭제</button>' +
             '</div>' +
           '</div>'
         );
@@ -3022,220 +3162,6 @@
       renderMyExemptList();
       renderPassedList();
       refreshIcons();
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { showToast(successMsg); }).catch(function () { fallbackCopy(text, successMsg); });
-      } else fallbackCopy(text, successMsg);
-    }
-
-    function fallbackCopy(text, successMsg) {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('복사 실패'); }
-      document.body.removeChild(ta);
-    }
-
-    function copySingleCertLine(id) {
-      var c = appState.passedCerts.find(function (x) { return x.id === id; });
-      if (!c) return;
-      copyTextToClipboard(c.name + ' | ' + c.agency + ' | 취득일: ' + (c.date || '-') + (c.number ? ' | 자격번호: ' + c.number : ''), '복사되었습니다.');
-    }
-
-    function copyResumeText() {
-      if (appState.passedCerts.length === 0) { showToast('취득 자격증을 먼저 등록해 주세요.'); return; }
-      var lines = appState.passedCerts.map(function (c) {
-        return '• ' + c.name + ' | 발급기관: ' + c.agency + ' | 취득일: ' + (c.date || '-') + (c.number ? ' | 자격번호: ' + c.number : '');
-      }).join('\n');
-      copyTextToClipboard(lines, '이력서 양식이 클립보드에 복사되었습니다.');
-    }
-
-    function exportPortfolioCSV() {
-      var rows = [['구분', '분류', '등급', '자격증명', '기관', '회차/자격번호', '접수시작', '시험일/취득일', '내접수지정일']];
-      appState.passedCerts.forEach(function (p) {
-        rows.push(['취득완료', '-', '-', p.name, p.agency, p.number || '-', '-', p.date || '-', '-']);
-      });
-      getActiveUnacquiredSchedules().filter(function (s) {
-        return appState.planned.indexOf(s.id) !== -1 || appState.interests.indexOf(s.id) !== -1;
-      }).forEach(function (s) {
-        var tag = appState.planned.indexOf(s.id) !== -1 ? '시험응시예정' : '관심종목';
-        var b = appState.bookedDates[s.id] || {};
-        rows.push([tag, s.category, s.grade || '-', s.name, s.agency, s.round, s.docApplyStart || '-', s.docExamDate || '-', b.docDate || b.pracDate || '-']);
-      });
-      var csv = '\uFEFF' + rows.map(function (r) {
-        return r.map(function (cell) { return '"' + String(cell || '').replace(/"/g, '""') + '"'; }).join(',');
-      }).join('\r\n');
-      triggerDownloadBlob(csv, 'CertSync_My_Export.csv', 'text/csv;charset=utf-8');
-      showToast('CSV 파일을 내려받았습니다.');
-    }
-
-    function updateGithubPreviewUrl() {
-      var user = ((document.getElementById('ghUserInput') || {}).value || '').trim() || 'reaeration';
-      var repo = ((document.getElementById('ghRepoInput') || {}).value || '').trim() || 'Certification-Sync';
-      var fname = ((document.getElementById('exportFilenameSelect') || {}).value) || 'Certification-Sync.html';
-      var suffix = fname === 'index.html' ? '' : fname;
-      var preview = document.getElementById('ghPagesUrlPreview');
-      if (preview) preview.textContent = 'https://' + user + '.github.io/' + repo + '/' + suffix;
-    }
-
-    function copyGithubPagesUrl() {
-      var preview = document.getElementById('ghPagesUrlPreview');
-      if (preview) copyTextToClipboard(preview.textContent.trim(), '주소를 복사했습니다.');
-    }
-
-    function downloadGithubReadyHtml() {
-      persistState();
-      var fname = document.getElementById('exportFilenameSelect').value || 'Certification-Sync.html';
-      var bake = document.getElementById('bakeStateCheckbox').checked;
-
-      // Clear bulky rendered timeline cards temporarily when serializing HTML so the exported file stays lean and crisp!
-      var tl = document.getElementById('timelineContainer');
-      var prevTlHtml = tl ? tl.innerHTML : '';
-      if (tl) tl.innerHTML = '';
-
-      var htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      if (tl) tl.innerHTML = prevTlHtml;
-
-      var payload = bake ? JSON.stringify({
-        targetYear: appState.targetYear,
-        interests: appState.interests,
-        planned: appState.planned,
-        bookedDates: appState.bookedDates,
-        customOverrides: appState.customOverrides,
-        userAddedSchedules: appState.userAddedSchedules,
-        removedForecastIds: appState.removedForecastIds,
-        exemptSubjects: appState.exemptSubjects,
-        passedCerts: appState.passedCerts,
-        cancelledRecords: appState.cancelledRecords,
-        darkMode: appState.darkMode,
-        ghUser: appState.ghUser,
-        ghRepo: appState.ghRepo,
-        remoteSyncUrl: appState.remoteSyncUrl
-      }) : 'null';
-
-      var markerRegex = /\/\*__CERTSYNC_EMBEDDED_STATE_START__\*\/[\s\S]*?\/\*__CERTSYNC_EMBEDDED_STATE_END__\*\//;
-      var replacement = '/*__CERTSYNC_EMBEDDED_STATE_START__*/\n    var EMBEDDED_USER_STATE = ' + payload + ';\n    /*__CERTSYNC_EMBEDDED_STATE_END__*/';
-      var finalHtml = htmlSource.replace(markerRegex, replacement);
-
-      triggerDownloadBlob(finalHtml, fname, 'text/html;charset=utf-8');
-      showToast('[' + fname + '] 다운로드 완료! GitHub 저장소에 덮어쓰세요.');
-    }
-
-    function exportDataJson() {
-      var data = {
-        version: '4.2',
-        exportedAt: new Date().toISOString(),
-        targetYear: appState.targetYear,
-        interests: appState.interests,
-        planned: appState.planned,
-        bookedDates: appState.bookedDates,
-        customOverrides: appState.customOverrides,
-        userAddedSchedules: appState.userAddedSchedules,
-        removedForecastIds: appState.removedForecastIds,
-        exemptSubjects: appState.exemptSubjects,
-        passedCerts: appState.passedCerts,
-        cancelledRecords: appState.cancelledRecords
-      };
-      triggerDownloadBlob(JSON.stringify(data, null, 2), 'certsync-data.json', 'application/json;charset=utf-8');
-      showToast('certsync-data.json 백업 파일을 저장했습니다.');
-    }
-
-    function importDataJson(event) {
-      var file = event.target.files && event.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          var parsed = JSON.parse(e.target.result);
-          if (parsed && (Array.isArray(parsed.interests) || Array.isArray(parsed.planned))) {
-            appState.interests = parsed.interests || appState.interests;
-            appState.planned = parsed.planned || appState.planned;
-            appState.bookedDates = parsed.bookedDates || appState.bookedDates;
-            appState.customOverrides = parsed.customOverrides || appState.customOverrides;
-            appState.userAddedSchedules = parsed.userAddedSchedules || appState.userAddedSchedules;
-            appState.removedForecastIds = parsed.removedForecastIds || appState.removedForecastIds;
-            appState.exemptSubjects = parsed.exemptSubjects || appState.exemptSubjects;
-            appState.passedCerts = parsed.passedCerts || appState.passedCerts;
-            appState.cancelledRecords = parsed.cancelledRecords || appState.cancelledRecords;
-            WORKING_SCHEDULES = rebuildWorkingSchedules();
-            persistState('JSON 복원됨');
-            renderAll();
-            showToast('백업 데이터를 불러왔습니다.');
-          } else {
-            showToast('유효한 CertSync JSON 파일이 아닙니다.');
-          }
-        } catch (err) {
-          showToast('JSON 파일을 읽는 중 오류가 발생했습니다.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    async function pullFromRemoteUrl() {
-      var url = (document.getElementById('remoteSyncUrlInput').value || '').trim();
-      if (!url || url.indexOf('https://') !== 0) { showToast('https:// 주소를 입력해 주세요.'); return; }
-      try {
-        var res = await fetch(url);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        var parsed = await res.json();
-        if (parsed) {
-          appState.interests = parsed.interests || appState.interests;
-          appState.planned = parsed.planned || appState.planned;
-          appState.bookedDates = parsed.bookedDates || appState.bookedDates;
-          appState.customOverrides = parsed.customOverrides || appState.customOverrides;
-          appState.userAddedSchedules = parsed.userAddedSchedules || appState.userAddedSchedules;
-          appState.exemptSubjects = parsed.exemptSubjects || appState.exemptSubjects;
-          appState.passedCerts = parsed.passedCerts || appState.passedCerts;
-          WORKING_SCHEDULES = rebuildWorkingSchedules();
-          persistState('원격 동기화됨');
-          renderAll();
-          showToast('원격 데이터를 동기화했습니다.');
-        }
-      } catch (err) {
-        showToast('원격 불러오기 실패: URL 또는 권한을 확인해 주세요.');
-      }
-    }
-
-    async function pushToFirebaseRest() {
-      var url = (document.getElementById('remoteSyncUrlInput').value || '').trim();
-      if (!url || url.indexOf('https://') !== 0 || url.indexOf('.json') === -1) {
-        showToast('Firebase Realtime DB REST 주소(.../certsync.json) 입력 시 작동합니다.');
-        return;
-      }
-      try {
-        var payload = {
-          updatedAt: new Date().toISOString(),
-          interests: appState.interests,
-          planned: appState.planned,
-          bookedDates: appState.bookedDates,
-          customOverrides: appState.customOverrides,
-          userAddedSchedules: appState.userAddedSchedules,
-          exemptSubjects: appState.exemptSubjects,
-          passedCerts: appState.passedCerts
-        };
-        var res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        persistState('클라우드 저장됨');
-        showToast('클라우드에 저장했습니다.');
-      } catch (err) {
-        showToast('클라우드 저장 실패');
-      }
-    }
-
-    function saveLocalSnapshot() {
-      persistState();
-      var raw = safeGetStorage(STORAGE_KEY);
-      if (raw && safeSetStorage(SNAPSHOT_KEY, raw)) showToast('스냅샷을 보관했습니다.');
-    }
-
-    function restoreLocalSnapshot() {
-      var snap = safeGetStorage(SNAPSHOT_KEY);
-      if (!snap) { showToast('보관된 스냅샷이 없습니다.'); return; }
-      safeSetStorage(STORAGE_KEY, snap);
-      initApp();
-      showToast('스냅샷 시점으로 복원했습니다.');
     }
 
     function openNaverGuideModal() { document.getElementById('naverGuideModal').classList.remove('hidden'); }
