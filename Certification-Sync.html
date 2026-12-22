@@ -52,6 +52,71 @@
     .dark .bottom-nav-active {
       color: #60A5FA;
     }
+
+    /* Smooth Tactile UI Transitions & Micro-Interactions */
+    @keyframes tabPanelEnter {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel-animate {
+      animation: tabPanelEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    button, select, input {
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .cert-card-smooth {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+    }
+    @media (hover: hover) {
+      .cert-card-smooth:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+      }
+      .dark .cert-card-smooth:hover {
+        box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    /* Smooth Modal Backdrop & Dialog Spring */
+    .modal-backdrop-smooth {
+      opacity: 0;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop-smooth.modal-visible {
+      opacity: 1;
+    }
+    .modal-backdrop-smooth > div {
+      transform: translateY(12px) scale(0.97);
+      opacity: 0;
+      transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+    }
+    .modal-backdrop-smooth.modal-visible > div {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Smooth Toast Entrance */
+    .toast-smooth {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-smooth.toast-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel-animate { animation: none; }
+      button, select, input, .cert-card-smooth, .modal-backdrop-smooth, .modal-backdrop-smooth > div, .toast-smooth {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 min-h-screen pb-24 md:pb-10 transition-colors duration-200">
@@ -84,9 +149,9 @@
           <i data-lucide="archive-x" class="w-3.5 h-3.5"></i>
           <span>미시행 사유</span>
         </button>
-        <button type="button" onclick="openNaverGuideModal()" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-1 transition" title="네이버 캘린더 ics 등록 위치 안내">
+        <button type="button" onclick="openNaverGuideModal()" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-1 transition" title="네이버 캘린더 .ics 파일 등록 방법">
           <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-          <span>네이버 등록법</span>
+          <span>네이버 캘린더</span>
         </button>
         <button type="button" onclick="toggleDarkMode()" class="shrink-0 p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" aria-label="테마 전환">
           <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
@@ -186,7 +251,7 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="전 종목 검색 (예: 소방시설관리사, 연구실안전관리사, 환경측정분석사, 대기환경기사, RI)" class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="searchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="전 종목 검색 (예: 비서 1급, 투자자산운용사, 소방시설관리사, 연구실안전관리사, 대기환경기사)" class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600">✕</button>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -250,11 +315,8 @@
          TAB 2: 관심종목 (종합검색에서 ★ 관심으로 체크한 후보 자격증 모음)
          ========================================================= -->
     <section id="tab-interests" class="hidden space-y-3.5">
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">관심종목 관리 (<span id="subCountInterest">0</span>건)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">종합검색에서 후보로 체크해 둔 종목들입니다. 실제 치를 시험이 결정되면 카드 우측 상단의 <strong>[+ 응시예정]</strong>을 눌러 <strong>3. 응시종목</strong>으로 넘기세요.</p>
-        </div>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">관심종목 관리 (<span id="subCountInterest">0</span>건)</h2>
       </div>
 
       <div id="interestConflictContainer" class="hidden"></div>
@@ -387,7 +449,7 @@
   <!-- =========================================================
        MODAL 0: 내 실제 접수 시험일 · 시간 직접 지정 모달 (CBT 필기/작업형 실기용!)
        ========================================================= -->
-  <div id="bookedDateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="bookedDateModal" onclick="handleModalBackdropClick(event, closeBookedDateModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4 text-xs">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">내 실제 접수 시험일 · 시간 업데이트</h3>
@@ -424,7 +486,7 @@
   </div>
 
   <!-- MODAL 1: Q-Net 스타일 종목 개요 · 당해 시행회차 · 필기과목 · 실기형태 상세 -->
-  <div id="certDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="certDetailModal" onclick="handleModalBackdropClick(event, closeCertDetailModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
       <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
         <div>
@@ -448,27 +510,12 @@
     </div>
   </div>
 
-  <!-- MODAL 2: 당해 미시행 · 회차제외 종목 및 사유 모음함 -->
-  <div id="cancelledModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODAL 2: 당해년도 미시행 내역 -->
+  <div id="cancelledModal" onclick="handleModalBackdropClick(event, closeCancelledModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">당해 미시행 · 회차제외 확인 내역 및 사유 모음</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">시행계획 공고에서 당해 미시행(격년 시행·폐지·특정 회차 미배정)으로 확인되었거나 예상공고에서 제외 처리한 종목과 사유를 모아 확인합니다.</p>
-        </div>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">당해년도 미시행 내역</h3>
         <button type="button" onclick="closeCancelledModal()" class="text-slate-400 hover:text-slate-600 font-bold px-2">✕</button>
-      </div>
-
-      <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-2 text-xs">
-        <div class="font-bold text-amber-900 dark:text-amber-200">+ 미시행 확인 종목 직접 기록하기</div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-          <input id="cancelNameInput" type="text" placeholder="종목·회차명" class="px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-          <input id="cancelAgencyInput" type="text" placeholder="주관기관" class="px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-          <input id="cancelReasonInput" type="text" placeholder="미시행 사유 (예: 격년 시행으로 미실시)" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-        </div>
-        <div class="flex justify-end">
-          <button type="button" onclick="addManualCancelledRecord()" class="px-3 py-1.5 rounded-lg font-bold bg-amber-600 hover:bg-amber-700 text-white">사유 기록 추가</button>
-        </div>
       </div>
 
       <div id="cancelledListContainer" class="space-y-2.5 text-xs"></div>
@@ -480,7 +527,7 @@
   </div>
 
   <!-- MODAL 3: 예상공고 → 당해/회차 미시행 제외 처리 입력 모달 -->
-  <div id="moveToCancelModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="moveToCancelModal" onclick="handleModalBackdropClick(event, closeMoveToCancelModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4 text-xs">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">예상공고 미시행 제외 및 사유 기록</h3>
@@ -505,13 +552,13 @@
     </div>
   </div>
 
-  <!-- MODAL 4: Corrected Naver Calendar .ics Registration Guide -->
-  <div id="naverGuideModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODAL 4: 네이버 캘린더 .ics 파일 등록 방법 -->
+  <div id="naverGuideModal" onclick="handleModalBackdropClick(event, closeNaverGuideModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="w-7 h-7 rounded-lg bg-naver text-white font-extrabold text-xs flex items-center justify-center">N</span>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">네이버 캘린더 .ics 파일 정확한 등록 방법</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">네이버 캘린더 .ics 파일 등록 방법</h3>
         </div>
         <button type="button" onclick="closeNaverGuideModal()" class="text-slate-400 hover:text-slate-600 font-bold px-1.5">✕</button>
       </div>
@@ -522,7 +569,7 @@
 
       <ol class="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
         <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-          <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 1.</span> 카드 하단의 <strong>[N 네이버(.ics)]</strong> 또는 응시예정 탭의 <strong>[일괄 .ics 다운로드]</strong>를 눌러 <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">.ics</code> 파일을 내려받습니다. (내 접수 시험일을 지정해 두면 그 날짜로 생성됩니다.)
+          <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 1.</span> 카드 하단의 <strong>[N 네이버(.ics)]</strong> 또는 응시종목 탭의 <strong>[일괄 .ics 다운로드]</strong>를 눌러 <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">.ics</code> 파일을 내려받습니다. (내 접수 시험일을 지정해 두면 그 날짜로 생성됩니다.)
         </li>
         <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 2 (PC 웹).</span> 네이버 캘린더 좌측 사이드바 <strong>[내 캘린더]</strong> 목록에서 일정을 넣을 캘린더 이름 오른쪽의 <strong>[▶] 화살표</strong>를 클릭한 뒤 <strong>[가져오기/내보내기]</strong>를 선택합니다.
@@ -531,17 +578,13 @@
           <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 3.</span> 팝업창에서 <strong>[파일 업로드]</strong> 선택 → 내려받은 <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">.ics</code> 파일 선택 → 알림 설정 후 <strong>[저장]</strong>을 누르면 완료됩니다.
         </li>
       </ol>
-
-      <div class="flex justify-end">
-        <button type="button" onclick="closeNaverGuideModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-slate-700">확인했습니다</button>
-      </div>
     </div>
   </div>
 
 
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold shadow-lg flex items-center gap-2">
+  <div id="toastBox" class="toast-smooth hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold shadow-lg flex items-center gap-2">
     <span id="toastMessage">저장되었습니다.</span>
   </div>
 
@@ -1258,7 +1301,481 @@
         writtenMethod: '객관식 평가 (평균 70점 이상 합격)',
         overview: '한국소방안전원 강습교육 및 시험을 통해 취득하는 위험물 제조소등 안전관리·운송 국가자격으로 네이버 자격증 연동 대상(7종)에 포함됩니다.',
         docApplyStart: '2027-01-11', docApplyEnd: '2027-12-17', docExamDate: '2027-02-19', docExamEnd: '2027-12-24', docPassDate: '2027-02-22', finalPassDate: '2027-02-22',
-        isConfirmed: true, userMemo: '시·도지부 일정 접수 후 [접수일 지정]으로 내 시험일을 등록하세요'
+        isConfirmed: true, userMemo: '시·도지부 일정 접수 후 [실기일·메모 지정]으로 내 시험일을 등록하세요'
+      },
+
+      // ==================== 8. 대한상공회의소 · 한국방송통신전파진흥원 위탁 국가기술자격 ====================
+      {
+        id: 'kcci_sec_1', category: '국가기술', grade: '서비스·전문', baseCertName: '비서 1급', name: '비서 1급',
+        agency: '대한상공회의소 (국가기술자격 · 고용노동부)',
+        round: '2027 상시 (5·8·11월 일요일 필기)', annualRoundsText: '2027년 5월 · 8월 · 11월 일요일 필기 시행 / 실기 상시(OA 자격 대체 가능)',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '컴퓨터활용 실무 (컴퓨터활용능력 1·2급, 워드프로세서, 전산회계운용사 등 취득 시 실기 면제 대체 가능)',
+        writtenSubjects: ['비서실무', '경영일반', '사무영어', '사무정보관리'],
+        writtenMethod: 'CBT 객관식 4과목 80문항 (과목당 40점 · 평균 60점 이상)',
+        overview: '대한상공회의소가 위탁 시행하는 국가기술자격으로, 경영진 보좌·일정관리·비즈니스 영어 및 문서·정보관리 역량을 검증합니다. (큐넷이 아닌 대한상공회의소 자격평가사업단 시행 종목)',
+        docApplyStart: '2027-04-12', docApplyEnd: '2027-11-20', docExamDate: '2027-05-09', docExamEnd: '2027-11-28', docPassDate: '2027-05-10',
+        pracApplyStart: '2027-01-04', pracApplyEnd: '2027-12-15', pracExamDate: '2027-05-22', pracExamNote: '상시 실기 또는 컴활·워드·ITQ A등급 등으로 실기 대체', finalPassDate: '2027-06-04',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 공고 확정: 비서 1급 필기는 5·8·11월 일요일 시행'
+      },
+      {
+        id: 'kcci_sec_23', category: '국가기술', grade: '서비스·전문', baseCertName: '비서 2급 · 3급', name: '비서 2급 · 비서 3급',
+        agency: '대한상공회의소 (국가기술자격 · 고용노동부)',
+        round: '2027 연중 상시 CBT', annualRoundsText: '2027.1.4 접수 오픈 · 1.8부터 전국 상의 연중 상시 시행',
+        isCbtDoc: true, pracType: '작업형', pracDetail: 'OA 실무 작업형 (컴활·워드·ITQ 등 사무정보 자격으로 실기 면제 신청 가능)',
+        writtenSubjects: ['2급: 비서실무 · 경영일반 · 사무영어(또는 사무정보관리)', '3급: 비서실무 · 사무정보관리'],
+        writtenMethod: 'CBT 상시 필기 (시험 다음 날 오전 10시 결과 발표)',
+        overview: '대한상공회의소가 시행하는 비서 직무 국가기술자격으로 전국 상공회의소 상시시험장에서 원하는 날짜를 선택해 응시할 수 있습니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-12-20', docExamDate: '2027-01-08', docExamEnd: '2027-12-26', docPassDate: '2027-01-09', finalPassDate: '2027-01-22',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 상시 자격시험 시작일정 확정 (3. 응시종목에서 내 응시일 지정 가능)'
+      },
+      {
+        id: 'kcci_comp_1', category: '국가기술', grade: '서비스·전문', baseCertName: '컴퓨터활용능력 1급', name: '컴퓨터활용능력 1급',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 연중 상시 CBT', annualRoundsText: '2027.1.4 접수 시작 · 1.8 최초 시험 (연중 상시)',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '스프레드시트 실무(Excel) + 데이터베이스 실무(Access) 각 45분 (70점 이상)',
+        writtenSubjects: ['컴퓨터 일반', '스프레드시트 일반', '데이터베이스 일반'],
+        writtenMethod: 'CBT 객관식 60문항 (60분 · 과목당 40점, 평균 60점 이상)',
+        overview: '대한상공회의소가 시행하는 사무자동화 대표 국가기술자격으로 공무원·공기업 채용 및 승진 가점에 폭넓게 활용됩니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-12-20', docExamDate: '2027-01-08', docExamEnd: '2027-12-26', docPassDate: '2027-01-09',
+        pracApplyStart: '2027-01-09', pracApplyEnd: '2027-12-20', pracExamDate: '2027-01-16', pracExamNote: '전국 상의 상시 실기 선택 접수 (2주 뒤 금요일 발표)', finalPassDate: '2027-01-29',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 상시 시작일정 확정'
+      },
+      {
+        id: 'kcci_comp_2', category: '국가기술', grade: '서비스·전문', baseCertName: '컴퓨터활용능력 2급', name: '컴퓨터활용능력 2급',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 연중 상시 CBT', annualRoundsText: '2027.1.4 접수 시작 · 1.8 최초 시험 (연중 상시)',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '스프레드시트 실무(Excel) 40분 (70점 이상)',
+        writtenSubjects: ['컴퓨터 일반', '스프레드시트 일반'],
+        writtenMethod: 'CBT 객관식 40문항 (40분)',
+        overview: '대한상공회의소가 시행하는 스프레드시트 데이터 관리 및 활용 국가기술자격입니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-12-20', docExamDate: '2027-01-08', docExamEnd: '2027-12-26', docPassDate: '2027-01-09',
+        pracApplyStart: '2027-01-09', pracApplyEnd: '2027-12-20', pracExamDate: '2027-01-16', pracExamNote: '전국 상의 상시 실기 선택 접수', finalPassDate: '2027-01-29',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 상시 시작일정 확정'
+      },
+      {
+        id: 'kcci_word', category: '국가기술', grade: '서비스·전문', baseCertName: '워드프로세서', name: '워드프로세서 (단일등급)',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 연중 상시 CBT', annualRoundsText: '2027.1.4 접수 시작 · 1.8 최초 시험 (연중 상시)',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '문서편집 기능 실무 작업형 (30분 · 80점 이상)',
+        writtenSubjects: ['워드프로세싱 일반', 'PC 운영체제', '컴퓨터와 정보활용'],
+        writtenMethod: 'CBT 객관식 60문항 (60분)',
+        overview: '대한상공회의소가 시행하는 전자문서 작성·편집·관리 국가기술자격입니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-12-20', docExamDate: '2027-01-08', docExamEnd: '2027-12-26', docPassDate: '2027-01-09',
+        pracApplyStart: '2027-01-09', pracApplyEnd: '2027-12-20', pracExamDate: '2027-01-16', pracExamNote: '전국 상의 상시 실기', finalPassDate: '2027-01-29',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 상시 시작일정 확정'
+      },
+      {
+        id: 'kcci_acc_1', category: '국가기술', grade: '서비스·전문', baseCertName: '전산회계운용사 1급', name: '전산회계운용사 1급 · 2급 · 3급',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 상시 (1급 실기 4.17 · 10.16)', annualRoundsText: '2·3급 연중 상시 / 1급 필기 5·8·11월 일요일 · 1급 실기 4.17, 10.16',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '회계 프로그램(뉴젠 Splus 등) 전표·결산·원가·세무 실무 작업형 (70점 이상)',
+        writtenSubjects: ['재무회계', '원가관리회계', '세무회계 (급수별 과목 차등)'],
+        writtenMethod: 'CBT 객관식 필기 (평균 60점 이상)',
+        overview: '대한상공회의소가 시행하는 회계정보시스템 운용 분야 유일의 국가기술자격입니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-11-20', docExamDate: '2027-01-08', docExamEnd: '2027-11-28', docPassDate: '2027-01-09',
+        pracApplyStart: '2027-03-15', pracApplyEnd: '2027-09-24', pracExamDate: '2027-04-17', pracExamNote: '1급 실기 4.17(토) / 10.16(토) · 2·3급은 연중 상시', finalPassDate: '2027-04-30',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 공고 확정'
+      },
+      {
+        id: 'kcci_bi_2027', category: '국가기술', grade: '서비스·전문', baseCertName: '경영정보시각화능력', name: '경영정보시각화능력 (BI)',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '제1회 (연 4회)', annualRoundsText: '필기 1.23 / 4.3 / 7.3 / 10.2 · 실기 2.20 / 5.8 / 8.7 / 11.6',
+        isCbtDoc: false, pracType: '작업형', pracDetail: 'Tableau / Power BI 활용 경영데이터 시각화 대시보드 제작 작업형',
+        writtenSubjects: ['경영정보 일반', '데이터 해석 및 활용', '경영정보 시각화 디자인'],
+        writtenMethod: '객관식 60문항 (60분)',
+        overview: '대한상공회의소가 신설·시행하는 비즈니스 인텔리전스(BI) 데이터 시각화 국가기술자격입니다.',
+        roundsData: [
+          { roundKey: 'BI1', roundLabel: '제1회', isCbtDoc: false, docApplyStart: '2027-01-04', docApplyEnd: '2027-01-11', docExamDate: '2027-01-23', docPassDate: '2027-01-29', pracApplyStart: '2027-02-01', pracApplyEnd: '2027-02-08', pracExamDate: '2027-02-20', pracExamNote: 'BI 시각화 작업형 2.20(토)', finalPassDate: '2027-03-05' },
+          { roundKey: 'BI2', roundLabel: '제2회', isCbtDoc: false, docApplyStart: '2027-03-11', docApplyEnd: '2027-03-18', docExamDate: '2027-04-03', docPassDate: '2027-04-09', pracApplyStart: '2027-04-15', pracApplyEnd: '2027-04-22', pracExamDate: '2027-05-08', pracExamNote: 'BI 시각화 작업형 5.8(토)', finalPassDate: '2027-05-21' },
+          { roundKey: 'BI3', roundLabel: '제3회', isCbtDoc: false, docApplyStart: '2027-06-10', docApplyEnd: '2027-06-17', docExamDate: '2027-07-03', docPassDate: '2027-07-09', pracApplyStart: '2027-07-15', pracApplyEnd: '2027-07-22', pracExamDate: '2027-08-07', pracExamNote: 'BI 시각화 작업형 8.7(토)', finalPassDate: '2027-08-20' },
+          { roundKey: 'BI4', roundLabel: '제4회', isCbtDoc: false, docApplyStart: '2027-09-09', docApplyEnd: '2027-09-16', docExamDate: '2027-10-02', docPassDate: '2027-10-08', pracApplyStart: '2027-10-14', pracApplyEnd: '2027-10-21', pracExamDate: '2027-11-06', pracExamNote: 'BI 시각화 작업형 11.6(토)', finalPassDate: '2027-11-19' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-01-11', docExamDate: '2027-01-23', docPassDate: '2027-01-29',
+        pracApplyStart: '2027-02-01', pracApplyEnd: '2027-02-08', pracExamDate: '2027-02-20', pracExamNote: 'BI 시각화 작업형 2.20(토)', finalPassDate: '2027-03-05',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 연간 8회(필기 4회·실기 4회) 시험일 확정'
+      },
+      {
+        id: 'kcci_ecom_2027', category: '국가기술', grade: '서비스·전문', baseCertName: '전자상거래관리사 2급', name: '전자상거래관리사 2급 · 전자상거래운용사',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 상시 CBT', annualRoundsText: '2027.1.4 접수 시작 · 전국 상의 상시 시행 (1급은 2027 격년 미시행)',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '전자상거래 쇼핑몰 구축·운영 실무 작업형',
+        writtenSubjects: ['전자상거래 기획', '전자상거래 운영 및 관리', '전자상거래 시스템 운영 및 관리', '전자상거래 관련 법규'],
+        writtenMethod: 'CBT 객관식 필기 + 작업형 실기',
+        overview: '대한상공회의소가 시행하는 온라인 커머스·쇼핑몰 기획 및 운영 국가기술자격입니다.',
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-12-15', docExamDate: '2027-01-08', docExamEnd: '2027-12-24', docPassDate: '2027-01-09', finalPassDate: '2027-01-29',
+        isConfirmed: true, userMemo: '전자상거래관리사 1급은 격년 시행으로 [미시행 사유]에 보관됨'
+      },
+      {
+        id: 'kcci_steno_2027', category: '국가기술', grade: '서비스·전문', baseCertName: '한글속기', name: '한글속기 (1급 · 2급 · 3급)',
+        agency: '대한상공회의소 (국가기술자격)',
+        round: '2027 정기 (연 2회)', annualRoundsText: '매년 상·하반기 연 2회 실기 검정',
+        isCbtDoc: false, pracType: '작업형', pracDetail: '연설체·논설체 실시간 속기 및 번문 정확도 작업형 (필기 시험 없음 · 90% 이상 정확도)',
+        writtenSubjects: ['별도 필기시험 없이 컴퓨터 속기 실기 단일 검정'],
+        writtenMethod: '실기 100% 작업형 (연설체·논설체 각 5분)',
+        overview: '국회·법원·지방의회·자막방송 기록 전문가 진출에 필수적인 대한상공회의소 시행 국가기술자격입니다.',
+        docApplyStart: '2027-03-16', docApplyEnd: '2027-03-22', docExamDate: '2027-04-17', docPassDate: '2027-05-13', finalPassDate: '2027-05-13',
+        isConfirmed: false, userMemo: '상·하반기 정기 일정 공고 기준 예상 일정'
+      },
+      {
+        id: 'kca_infocomm_2027', category: '국가기술', grade: '기사', baseCertName: '정보통신기사', name: '정보통신기사 · 정보통신산업기사',
+        agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
+        round: '제1회 (연 3회: 1·2·4회)', annualRoundsText: '2027년 정기 제1회 · 제2회 · 제4회 (KCA 시행)',
+        isCbtDoc: true, pracType: '필답형', pracDetail: '정보통신설비 설계·시공 및 감리 실무 — 필답형',
+        writtenSubjects: ['디지털전자회로', '정보통신시스템', '정보통신네트워크', '정보전송공학', '전자계산기일반 및 정보설비기준'],
+        writtenMethod: '전국 12개 KCA 시험장 CBT 필기',
+        overview: '한국방송통신전파진흥원(KCA)이 위탁 시행하는 정보통신 네트워크·전송설비 설계 및 감리 국가기술자격입니다.',
+        roundsData: [
+          { roundKey: 'KCA1', roundLabel: '제1회', isCbtDoc: true, docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12', pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 필답형', finalPassDate: '2027-05-07' },
+          { roundKey: 'KCA2', roundLabel: '제2회', isCbtDoc: true, docApplyStart: '2027-05-10', docApplyEnd: '2027-05-14', docExamDate: '2027-05-24', docExamEnd: '2027-06-14', docPassDate: '2027-06-18', pracApplyStart: '2027-06-21', pracApplyEnd: '2027-06-24', pracExamDate: '2027-07-24', pracExamNote: '7.24~8.6 필답형', finalPassDate: '2027-08-27' },
+          { roundKey: 'KCA4', roundLabel: '제4회', isCbtDoc: true, docApplyStart: '2027-08-30', docApplyEnd: '2027-09-02', docExamDate: '2027-09-13', docExamEnd: '2027-10-08', docPassDate: '2027-10-15', pracApplyStart: '2027-10-18', pracApplyEnd: '2027-10-21', pracExamDate: '2027-11-13', pracExamNote: '11.13~11.28 필답형', finalPassDate: '2027-12-10' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12',
+        pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 필답형', finalPassDate: '2027-05-07',
+        isConfirmed: true, userMemo: '한국방송통신전파진흥원(KCA) 2027 국가기술자격 검정시행계획 확정'
+      },
+      {
+        id: 'kca_infosec_2027', category: '국가기술', grade: '기사', baseCertName: '정보보안기사', name: '정보보안기사 · 정보보안산업기사',
+        agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
+        round: '제1회 (연 3회: 1·2·4회)', annualRoundsText: '2027년 정기 제1회 · 제2회 · 제4회 (KCA 시행)',
+        isCbtDoc: true, pracType: '필답형', pracDetail: '정보보안 실무 (시스템·네트워크·애플리케이션 침해대응 및 보안관제 필답·단답·서술형)',
+        writtenSubjects: ['시스템 보안', '네트워크 보안', '애플리케이션 보안', '정보보안 일반', '정보보안 관리 및 법규'],
+        writtenMethod: 'KCA 전국 시험장 CBT 필기 (과목당 40점 · 평균 60점 이상)',
+        overview: '사이버 침해사고 분석·대응 및 정보보호 관리체계(ISMS) 운영 역량을 검증하는 정보보호 대표 국가기술자격입니다.',
+        roundsData: [
+          { roundKey: 'SEC1', roundLabel: '제1회', isCbtDoc: true, docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12', pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 실기', finalPassDate: '2027-05-07' },
+          { roundKey: 'SEC2', roundLabel: '제2회', isCbtDoc: true, docApplyStart: '2027-05-10', docApplyEnd: '2027-05-14', docExamDate: '2027-05-24', docExamEnd: '2027-06-14', docPassDate: '2027-06-18', pracApplyStart: '2027-06-21', pracApplyEnd: '2027-06-24', pracExamDate: '2027-07-24', pracExamNote: '7.24~8.6 실기', finalPassDate: '2027-08-27' },
+          { roundKey: 'SEC4', roundLabel: '제4회', isCbtDoc: true, docApplyStart: '2027-08-30', docApplyEnd: '2027-09-02', docExamDate: '2027-09-13', docExamEnd: '2027-10-08', docPassDate: '2027-10-15', pracApplyStart: '2027-10-18', pracApplyEnd: '2027-10-21', pracExamDate: '2027-11-13', pracExamNote: '11.13~11.28 실기', finalPassDate: '2027-12-10' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12',
+        pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 실기', finalPassDate: '2027-05-07',
+        isConfirmed: true, userMemo: '한국방송통신전파진흥원(KCA) 2027 검정시행계획 확정'
+      },
+      {
+        id: 'kca_wireless_2027', category: '국가기술', grade: '기사', baseCertName: '무선설비기사', name: '무선설비 · 방송통신 · 전파전자통신 (기사 · 산업기사 · 기능사)',
+        agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
+        round: '제1회 (KCA 정기 1·2·4회)', annualRoundsText: '2027년 KCA 정기검정 제1회 · 제2회 · 제4회',
+        isCbtDoc: true, pracType: '작업형', pracDetail: '무선·방송·전파통신 회로 조립·계측기 측정 및 설비 설계 실무 작업형',
+        writtenSubjects: ['디지털전자회로', '무선통신시스템 / 방송통신시스템', '안테나공학 / 전송기술', '전자계산기일반 및 무선설비기준'],
+        writtenMethod: 'KCA 전국 시험장 CBT 필기',
+        overview: '큐넷이 아닌 한국방송통신전파진흥원(KCA)에서 시행하는 전파·무선·방송통신 분야 국가기술자격 통합 일정입니다.',
+        roundsData: [
+          { roundKey: 'W1', roundLabel: '제1회', isCbtDoc: true, docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12', pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 작업형', finalPassDate: '2027-05-07' },
+          { roundKey: 'W2', roundLabel: '제2회', isCbtDoc: true, docApplyStart: '2027-05-10', docApplyEnd: '2027-05-14', docExamDate: '2027-05-24', docExamEnd: '2027-06-14', docPassDate: '2027-06-18', pracApplyStart: '2027-06-21', pracApplyEnd: '2027-06-24', pracExamDate: '2027-07-24', pracExamNote: '7.24~8.6 작업형', finalPassDate: '2027-08-27' },
+          { roundKey: 'W4', roundLabel: '제4회', isCbtDoc: true, docApplyStart: '2027-08-30', docApplyEnd: '2027-09-02', docExamDate: '2027-09-13', docExamEnd: '2027-10-08', docPassDate: '2027-10-15', pracApplyStart: '2027-10-18', pracApplyEnd: '2027-10-21', pracExamDate: '2027-11-13', pracExamNote: '11.13~11.28 작업형', finalPassDate: '2027-12-10' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-25', docApplyEnd: '2027-01-28', docExamDate: '2027-02-10', docExamEnd: '2027-03-05', docPassDate: '2027-03-12',
+        pracApplyStart: '2027-03-15', pracApplyEnd: '2027-03-18', pracExamDate: '2027-04-10', pracExamNote: '4.10~4.25 작업형', finalPassDate: '2027-05-07',
+        isConfirmed: true, userMemo: '한국방송통신전파진흥원(KCA) 2027 검정시행계획 확정 · 네이버 자격증 연동'
+      },
+
+      // ==================== 9. 금융 · 투자 · 자산관리 · 회계 · 경제 · 역사 · IT 전 분야 확충 ====================
+      {
+        id: 'kofia_fund_mgr_2027', category: '민간', grade: '금융전문', baseCertName: '투자자산운용사', name: '투자자산운용사',
+        agency: '금융투자협회 (자본시장법 법정 금융투자 전문인력)',
+        round: '제48회 (연 4회: 48~51회)', annualRoundsText: '2027년 제48회(3.7) · 49회(6.20) · 50회(9.5) · 51회(12.19)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 4지선다 100문항 (120분 · 과목별 과락 40%, 전체 70점 이상)',
+        writtenSubjects: ['금융상품 및 세제 · 부동산관련 상품 · 대안투자상품', '투자운용 및 전략 II · 투자분석', '직무윤리 및 법규 · 거시경제 및 분산투자'],
+        writtenMethod: '지필 객관식 100문항 단일 전형 (응시자격 제한 없음)',
+        overview: '집합투자재산·신탁재산 또는 투자일임재산을 운용하는 펀드매니저·자산운용 업무 필수 금융투자 전문자격입니다. (국가기술자격이 아닌 자본시장법 근거 금융투자협회 자격)',
+        roundsData: [
+          { roundKey: 'FM48', roundLabel: '제48회(3월)', isCbtDoc: false, docApplyStart: '2027-01-25', docApplyEnd: '2027-01-29', docExamDate: '2027-03-07', docPassDate: '2027-03-18', finalPassDate: '2027-03-18' },
+          { roundKey: 'FM49', roundLabel: '제49회(6월)', isCbtDoc: false, docApplyStart: '2027-05-10', docApplyEnd: '2027-05-14', docExamDate: '2027-06-20', docPassDate: '2027-07-01', finalPassDate: '2027-07-01' },
+          { roundKey: 'FM50', roundLabel: '제50회(9월)', isCbtDoc: false, docApplyStart: '2027-07-26', docApplyEnd: '2027-07-30', docExamDate: '2027-09-05', docPassDate: '2027-09-16', finalPassDate: '2027-09-16' },
+          { roundKey: 'FM51', roundLabel: '제51회(12월)', isCbtDoc: false, docApplyStart: '2027-11-08', docApplyEnd: '2027-11-12', docExamDate: '2027-12-19', docPassDate: '2027-12-30', finalPassDate: '2027-12-30' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-25', docApplyEnd: '2027-01-29', docExamDate: '2027-03-07', docPassDate: '2027-03-18', finalPassDate: '2027-03-18',
+        isConfirmed: true, userMemo: '금융투자협회 2027 자격시험 일정 확정 공고'
+      },
+      {
+        id: 'kofia_analyst_2027', category: '민간', grade: '금융전문', baseCertName: '금융투자분석사', name: '금융투자분석사 (애널리스트)',
+        agency: '금융투자협회',
+        round: '제25회 (연 1회)', annualRoundsText: '2027년 제25회 (5.9 일요일)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 100문항 단일 전형 (전체 70점 이상 합격)',
+        writtenSubjects: ['증권분석 기초 · 계량분석', '재무분석 · 가치평가론(주식/채권/파생)', '경제분석 · 자본시장법규 및 직무윤리'],
+        writtenMethod: '지필 객관식 단일 전형 (응시자격 제한 없음)',
+        overview: '금융투자회사 리서치센터에서 기업·산업 가치평가 및 조사분석자료(리포트)를 작성·공표하는 애널리스트 전문자격입니다.',
+        docApplyStart: '2027-03-29', docApplyEnd: '2027-04-02', docExamDate: '2027-05-09', docPassDate: '2027-05-20', finalPassDate: '2027-05-20',
+        isConfirmed: true, userMemo: '금융투자협회 2027 확정 공고 (연 1회 시행)'
+      },
+      {
+        id: 'kofia_frm_2027', category: '민간', grade: '금융전문', baseCertName: '재무위험관리사', name: '재무위험관리사 (국내 FRM)',
+        agency: '금융투자협회',
+        round: '제19회 (연 1회)', annualRoundsText: '2027년 제19회 (8.8 일요일)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 100문항 (70점 이상 합격)',
+        writtenSubjects: ['리스크관리 기초(통계·채권·파생)', '시장리스크 · 신용리스크 · 운영리스크 관리', '리스크관리 사례 및 관련 법규'],
+        writtenMethod: '지필 객관식 단일 전형',
+        overview: '금융기관 및 기업의 시장·신용·운영 재무위험을 측정·통제·관리하는 리스크관리 전문자격입니다.',
+        docApplyStart: '2027-06-28', docApplyEnd: '2027-07-02', docExamDate: '2027-08-08', docPassDate: '2027-08-19', finalPassDate: '2027-08-19',
+        isConfirmed: true, userMemo: '금융투자협회 2027 확정 공고 (연 1회 시행)'
+      },
+      {
+        id: 'kofia_sec_adv_2027', category: '민간', grade: '금융전문', baseCertName: '증권투자권유자문인력', name: '증권투자권유자문인력 · 증권투자권유대행인',
+        agency: '금융투자협회',
+        round: '제36회 (연 3회: 36~38회)', annualRoundsText: '자문인력 1.17 / 4.18 / 10.17 · 대행인(일반응시 가능) 4.18 / 10.17',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 100문항 (대행인은 누구나 응시 가능, 자문인력은 금융투자회사 종사자 요건 확인)',
+        writtenSubjects: ['금융시장 및 증권분석', '증권투자 전략 및 리스크관리', '직무윤리 및 투자권유 법규'],
+        writtenMethod: '객관식 4지선다 100문항',
+        overview: '주식·채권 등 증권 상품에 대한 투자권유 및 투자자문 업무를 수행하기 위한 금융투자협회 자격입니다.',
+        roundsData: [
+          { roundKey: 'SA36', roundLabel: '제36회(자문 1월)', isCbtDoc: false, docApplyStart: '2026-12-14', docApplyEnd: '2026-12-18', docExamDate: '2027-01-17', docPassDate: '2027-01-28', finalPassDate: '2027-01-28' },
+          { roundKey: 'SA37', roundLabel: '제37회·대행25회(4월)', isCbtDoc: false, docApplyStart: '2027-03-08', docApplyEnd: '2027-03-12', docExamDate: '2027-04-18', docPassDate: '2027-04-29', finalPassDate: '2027-04-29' },
+          { roundKey: 'SA38', roundLabel: '제38회·대행26회(10월)', isCbtDoc: false, docApplyStart: '2027-09-06', docApplyEnd: '2027-09-10', docExamDate: '2027-10-17', docPassDate: '2027-10-28', finalPassDate: '2027-10-28' }
+        ],
+        selectedRoundIdx: 1,
+        docApplyStart: '2027-03-08', docApplyEnd: '2027-03-12', docExamDate: '2027-04-18', docPassDate: '2027-04-29', finalPassDate: '2027-04-29',
+        isConfirmed: true, userMemo: '금융투자협회 2027 확정 공고 (일반 수험생은 권유대행인 회차 4.18 / 10.17 응시 가능)'
+      },
+      {
+        id: 'kofia_fund_adv_2027', category: '민간', grade: '금융전문', baseCertName: '펀드투자권유자문인력', name: '펀드투자권유자문인력 · 펀드투자권유대행인',
+        agency: '금융투자협회',
+        round: '제36회 (연 3회: 36~38회)', annualRoundsText: '자문인력 2.14 / 5.30 / 11.28 · 대행인(일반응시 가능) 5.30 / 11.28',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 100문항 (대행인은 응시자격 제한 없음)',
+        writtenSubjects: ['펀드일반 및 영업실무·법규', '펀드운용·평가', '부동산펀드'],
+        writtenMethod: '객관식 4지선다 100문항',
+        overview: '집합투자기구(펀드) 투자권유 및 자문 업무를 수행하는 금융투자 전문자격입니다.',
+        roundsData: [
+          { roundKey: 'FA36', roundLabel: '제36회(자문 2월)', isCbtDoc: false, docApplyStart: '2027-01-04', docApplyEnd: '2027-01-08', docExamDate: '2027-02-14', docPassDate: '2027-02-25', finalPassDate: '2027-02-25' },
+          { roundKey: 'FA37', roundLabel: '제37회·대행25회(5월)', isCbtDoc: false, docApplyStart: '2027-04-19', docApplyEnd: '2027-04-23', docExamDate: '2027-05-30', docPassDate: '2027-06-10', finalPassDate: '2027-06-10' },
+          { roundKey: 'FA38', roundLabel: '제38회·대행26회(11월)', isCbtDoc: false, docApplyStart: '2027-10-18', docApplyEnd: '2027-10-22', docExamDate: '2027-11-28', docPassDate: '2027-12-09', finalPassDate: '2027-12-09' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-04', docApplyEnd: '2027-01-08', docExamDate: '2027-02-14', docPassDate: '2027-02-25', finalPassDate: '2027-02-25',
+        isConfirmed: true, userMemo: '금융투자협회 2027 확정 공고'
+      },
+      {
+        id: 'kofia_deriv_adv_2027', category: '민간', grade: '금융전문', baseCertName: '파생상품투자권유자문인력', name: '파생상품투자권유자문인력',
+        agency: '금융투자협회',
+        round: '제40회 (연 3회: 40~42회)', annualRoundsText: '2027년 제40회(3.28) · 41회(7.11) · 42회(11.7)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 100문항 단일 전형',
+        writtenSubjects: ['선물·옵션·스왑 파생상품 이해', '파생결합증권(ELS·DLS) 및 리스크관리', '파생상품 영업실무 및 법규'],
+        writtenMethod: '객관식 4지선다 100문항',
+        overview: '파생상품·파생결합증권 투자권유 및 자문을 수행하기 위한 금융투자협회 자격입니다.',
+        roundsData: [
+          { roundKey: 'DA40', roundLabel: '제40회(3월)', isCbtDoc: false, docApplyStart: '2027-02-22', docApplyEnd: '2027-02-26', docExamDate: '2027-03-28', docPassDate: '2027-04-08', finalPassDate: '2027-04-08' },
+          { roundKey: 'DA41', roundLabel: '제41회(7월)', isCbtDoc: false, docApplyStart: '2027-05-31', docApplyEnd: '2027-06-04', docExamDate: '2027-07-11', docPassDate: '2027-07-22', finalPassDate: '2027-07-22' },
+          { roundKey: 'DA42', roundLabel: '제42회(11월)', isCbtDoc: false, docApplyStart: '2027-09-27', docApplyEnd: '2027-10-01', docExamDate: '2027-11-07', docPassDate: '2027-11-18', finalPassDate: '2027-11-18' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-02-22', docApplyEnd: '2027-02-26', docExamDate: '2027-03-28', docPassDate: '2027-04-08', finalPassDate: '2027-04-08',
+        isConfirmed: true, userMemo: '금융투자협회 2027 확정 공고'
+      },
+      {
+        id: 'kbi_fp_2027', category: '국가공인', grade: '국가공인', baseCertName: '자산관리사(은행FP)', name: '자산관리사 (은행FP)',
+        agency: '한국금융연수원 (금융위원회 국가공인)',
+        round: '제70회 (연 3회: 70~72회)', annualRoundsText: '2027년 제70회(4.3) · 71회(7.24) · 72회(11.6)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '1부 + 2부 객관식 필기 평가 (부별 평균 60점 이상)',
+        writtenSubjects: ['1부: 자산관리 기본지식 · 세무설계 · 보험 및 은퇴설계', '2부: 금융자산 투자설계 · 비금융자산(부동산) 투자설계'],
+        writtenMethod: '1부·2부 객관식 지필 평가 (부별 부분합격 제도 운영)',
+        overview: '금융위원회 소관 국가공인 민간자격으로 고객 재무목표에 맞춘 금융·부동산·세무·은퇴 종합 자산관리 역량을 평가합니다.',
+        roundsData: [
+          { roundKey: 'FP70', roundLabel: '제70회(4월)', isCbtDoc: false, docApplyStart: '2027-02-23', docApplyEnd: '2027-03-02', docExamDate: '2027-04-03', docPassDate: '2027-04-16', finalPassDate: '2027-04-16' },
+          { roundKey: 'FP71', roundLabel: '제71회(7월)', isCbtDoc: false, docApplyStart: '2027-06-15', docApplyEnd: '2027-06-22', docExamDate: '2027-07-24', docPassDate: '2027-08-06', finalPassDate: '2027-08-06' },
+          { roundKey: 'FP72', roundLabel: '제72회(11월)', isCbtDoc: false, docApplyStart: '2027-09-28', docApplyEnd: '2027-10-05', docExamDate: '2027-11-06', docPassDate: '2027-11-19', finalPassDate: '2027-11-19' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-02-23', docApplyEnd: '2027-03-02', docExamDate: '2027-04-03', docPassDate: '2027-04-16', finalPassDate: '2027-04-16',
+        isConfirmed: true, userMemo: '한국금융연수원 2027 확정 공고'
+      },
+      {
+        id: 'kbi_cca_2027', category: '국가공인', grade: '국가공인', baseCertName: '신용분석사', name: '신용분석사',
+        agency: '한국금융연수원 (금융위원회 국가공인)',
+        round: '제67회 (연 3회: 67~69회)', annualRoundsText: '2027년 제67회(2.20) · 68회(6.19) · 69회(10.23)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '1부(회계학 I·II) + 2부(신용분석·종합사례) 객관식 지필',
+        writtenSubjects: ['1부: 기업회계기준 · 특수회계 및 연결회계', '2부: 재무분석 · 현금흐름분석 · 시장환경분석 · 종합신용분석'],
+        writtenMethod: '1부(120분) + 2부(180분) 객관식 지필 평가',
+        overview: '기업의 재무제표 및 비재무 위험을 정밀 분석해 신용등급과 여신 한도를 심사하는 금융권 대표 국가공인 자격입니다.',
+        roundsData: [
+          { roundKey: 'CC67', roundLabel: '제67회(2월)', isCbtDoc: false, docApplyStart: '2027-01-12', docApplyEnd: '2027-01-19', docExamDate: '2027-02-20', docPassDate: '2027-03-05', finalPassDate: '2027-03-05' },
+          { roundKey: 'CC68', roundLabel: '제68회(6월)', isCbtDoc: false, docApplyStart: '2027-05-11', docApplyEnd: '2027-05-18', docExamDate: '2027-06-19', docPassDate: '2027-07-02', finalPassDate: '2027-07-02' },
+          { roundKey: 'CC69', roundLabel: '제69회(10월)', isCbtDoc: false, docApplyStart: '2027-09-06', docApplyEnd: '2027-09-13', docExamDate: '2027-10-23', docPassDate: '2027-11-05', finalPassDate: '2027-11-05' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-12', docApplyEnd: '2027-01-19', docExamDate: '2027-02-20', docPassDate: '2027-03-05', finalPassDate: '2027-03-05',
+        isConfirmed: true, userMemo: '한국금융연수원 2027 확정 공고'
+      },
+      {
+        id: 'kbi_fx_2027', category: '국가공인', grade: '국가공인', baseCertName: '외환전문역', name: '외환전문역 (I종 · II종)',
+        agency: '한국금융연수원 (금융위원회 국가공인)',
+        round: '제58회 (연 3회: 58~60회)', annualRoundsText: '2027년 제58회(3.13) · 59회(7.3) · 60회(11.20)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: 'I종(개인외환·외국환거래법) / II종(수출입·국제무역규칙·환리스크) 선택·동시 응시 가능',
+        writtenSubjects: ['I종: 외국환거래법규 · 외환관리실무 · 환리스크관리', 'II종: 수출입실무 · 국제무역규칙(UCP600 등) · 외환관련여신'],
+        writtenMethod: '종별 3과목 객관식 평가',
+        overview: '외국환거래법규, 개인·기업 수출입 외환실무 및 환리스크 헤지 능력을 검증하는 국가공인 금융자격입니다.',
+        roundsData: [
+          { roundKey: 'FX58', roundLabel: '제58회(3월)', isCbtDoc: false, docApplyStart: '2027-02-02', docApplyEnd: '2027-02-10', docExamDate: '2027-03-13', docPassDate: '2027-03-26', finalPassDate: '2027-03-26' },
+          { roundKey: 'FX59', roundLabel: '제59회(7월)', isCbtDoc: false, docApplyStart: '2027-05-25', docApplyEnd: '2027-06-01', docExamDate: '2027-07-03', docPassDate: '2027-07-16', finalPassDate: '2027-07-16' },
+          { roundKey: 'FX60', roundLabel: '제60회(11월)', isCbtDoc: false, docApplyStart: '2027-10-12', docApplyEnd: '2027-10-19', docExamDate: '2027-11-20', docPassDate: '2027-12-03', finalPassDate: '2027-12-03' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-02-02', docApplyEnd: '2027-02-10', docExamDate: '2027-03-13', docPassDate: '2027-03-26', finalPassDate: '2027-03-26',
+        isConfirmed: true, userMemo: '한국금융연수원 2027 확정 공고'
+      },
+      {
+        id: 'fpsb_afpk_2027', category: '민간', grade: '재무설계', baseCertName: 'AFPK', name: 'AFPK (개인재무설계사)',
+        agency: '(사)한국재무설계협회 (한국FPSB)',
+        round: '제96회 (연 3회: 96~98회)', annualRoundsText: '2027년 제96회(3.20) · 97회(8.21) · 98회(11.20)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '모듈 1 + 모듈 2 총 200문항 (평균 70% 이상, 지정 교육 수료 필수)',
+        writtenSubjects: ['모듈 1: 재무설계 개론 · 윤리 · 은퇴설계 · 부동산설계 · 상속설계', '모듈 2: 위험관리와 보험설계 · 투자설계 · 세금설계'],
+        writtenMethod: '지필 객관식 4지선다 (부분합격 가능)',
+        overview: '은퇴·투자·세금·부동산·상속 등 생애 전반의 개인 재무설계 전문성을 인증하는 한국FPSB 대표 자격입니다.',
+        roundsData: [
+          { roundKey: 'AF96', roundLabel: '제96회(3월)', isCbtDoc: false, docApplyStart: '2027-02-22', docApplyEnd: '2027-03-08', docExamDate: '2027-03-20', docPassDate: '2027-04-09', finalPassDate: '2027-04-09' },
+          { roundKey: 'AF97', roundLabel: '제97회(8월)', isCbtDoc: false, docApplyStart: '2027-07-26', docApplyEnd: '2027-08-09', docExamDate: '2027-08-21', docPassDate: '2027-09-10', finalPassDate: '2027-09-10' },
+          { roundKey: 'AF98', roundLabel: '제98회(11월)', isCbtDoc: false, docApplyStart: '2027-10-25', docApplyEnd: '2027-11-08', docExamDate: '2027-11-20', docPassDate: '2027-12-10', finalPassDate: '2027-12-10' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-02-22', docApplyEnd: '2027-03-08', docExamDate: '2027-03-20', docPassDate: '2027-04-09', finalPassDate: '2027-04-09',
+        isConfirmed: true, userMemo: '한국재무설계협회 2027 시험일정 공지 확정'
+      },
+      {
+        id: 'kcci_dist_2027', category: '국가공인', grade: '국가공인', baseCertName: '유통관리사', name: '유통관리사 (1급 · 2급 · 3급)',
+        agency: '대한상공회의소 (산업통상부 국가공인)',
+        round: '제1회 (연 3회: 1~3회)', annualRoundsText: '2027년 제1회(4.24) · 제2회(8.14) · 제3회(11.27)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 필기 단일 전형 (네이버 자격증 연동)',
+        writtenSubjects: ['유통·물류 일반관리', '상권분석', '유통마케팅', '유통정보'],
+        writtenMethod: '객관식 5지선다 지필 시험 (과목당 40점 · 평균 60점 이상)',
+        overview: '유통업체 전문화·대형화에 따른 상권분석, 유통물류 및 머천다이징 기획 능력을 평가하는 국가공인 자격입니다.',
+        roundsData: [
+          { roundKey: 'DT1', roundLabel: '제1회(4월)', isCbtDoc: false, docApplyStart: '2027-04-01', docApplyEnd: '2027-04-07', docExamDate: '2027-04-24', docPassDate: '2027-05-25', finalPassDate: '2027-05-25' },
+          { roundKey: 'DT2', roundLabel: '제2회(8월)', isCbtDoc: false, docApplyStart: '2027-07-22', docApplyEnd: '2027-07-28', docExamDate: '2027-08-14', docPassDate: '2027-09-13', finalPassDate: '2027-09-13' },
+          { roundKey: 'DT3', roundLabel: '제3회(11월)', isCbtDoc: false, docApplyStart: '2027-11-04', docApplyEnd: '2027-11-10', docExamDate: '2027-11-27', docPassDate: '2027-12-28', finalPassDate: '2027-12-28' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-04-01', docApplyEnd: '2027-04-07', docExamDate: '2027-04-24', docPassDate: '2027-05-25', finalPassDate: '2027-05-25',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 확정 일정 · 네이버 자격증 연동'
+      },
+      {
+        id: 'kcci_trade_eng_2027', category: '국가공인', grade: '국가공인', baseCertName: '무역영어', name: '무역영어 (1급 · 2급 · 3급)',
+        agency: '대한상공회의소 (산업통상부 국가공인)',
+        round: '2027 상시 (5·8·11월 일요일)', annualRoundsText: '2027년 5월 · 8월 · 11월 매주 일요일 상시 CBT 시행',
+        isCbtDoc: true, pracType: '단일시험(실기없음)', pracDetail: 'CBT 객관식 75문항 90분 단일 전형 (네이버 자격증 연동)',
+        writtenSubjects: ['영문해석', '영작문', '무역실무 (Incoterms · 신용장 · 해상보험 · 무역계약)'],
+        writtenMethod: 'CBT 객관식 75문항 (평균 60점 이상, 1급은 과목당 40점 과락 적용)',
+        overview: '무역 서신 작성 및 국제무역 계약·결제·운송 실무 역량을 검증하는 대한상공회의소 국가공인 자격입니다.',
+        docApplyStart: '2027-04-12', docApplyEnd: '2027-11-20', docExamDate: '2027-05-09', docExamEnd: '2027-11-28', docPassDate: '2027-05-10', finalPassDate: '2027-05-10',
+        isConfirmed: true, userMemo: '대한상공회의소 2027 공고 확정: 5·8·11월 일요일 상시 CBT'
+      },
+      {
+        id: 'kicpa_at_2027', category: '국가공인', grade: '국가공인', baseCertName: 'AT자격시험(FAT·TAT)', name: 'AT자격시험 (FAT 1·2급 · TAT 1·2급)',
+        agency: '한국공인회계사회 (금융위원회·국세청 관련 국가공인)',
+        round: '제96회 (연 8회: 96~103회)', annualRoundsText: '2.27 / 4.17 / 6.12 / 7.17 / 8.21 / 10.16 / 11.13 / 12.18',
+        isCbtDoc: false, pracType: '복합형(필답+작업)', pracDetail: '이론(30%) + 더존 Smart A 회계·세무 실무(70%) 비대면/시험장 평가 (네이버 자격증 연동)',
+        writtenSubjects: ['FAT: 재무회계 및 부가가치세 기초 실무', 'TAT: 재무회계 · 부가가치세 · 원천징수(소득세) 세무정보 실무'],
+        writtenMethod: '이론 + 실무 통합 시험 (70점 이상 합격)',
+        overview: '한국공인회계사회가 주관하는 더존 Smart A 기반 회계정보(FAT)·세무정보(TAT) 국가공인 자격입니다.',
+        roundsData: [
+          { roundKey: 'AT96', roundLabel: '제96회(2월)', isCbtDoc: false, docApplyStart: '2027-02-11', docApplyEnd: '2027-02-18', docExamDate: '2027-02-27', docPassDate: '2027-03-05', finalPassDate: '2027-03-05' },
+          { roundKey: 'AT97', roundLabel: '제97회(4월)', isCbtDoc: false, docApplyStart: '2027-04-01', docApplyEnd: '2027-04-08', docExamDate: '2027-04-17', docPassDate: '2027-04-23', finalPassDate: '2027-04-23' },
+          { roundKey: 'AT98', roundLabel: '제98회(6월)', isCbtDoc: false, docApplyStart: '2027-05-27', docApplyEnd: '2027-06-03', docExamDate: '2027-06-12', docPassDate: '2027-06-18', finalPassDate: '2027-06-18' },
+          { roundKey: 'AT99', roundLabel: '제99회(7월)', isCbtDoc: false, docApplyStart: '2027-07-01', docApplyEnd: '2027-07-08', docExamDate: '2027-07-17', docPassDate: '2027-07-23', finalPassDate: '2027-07-23' },
+          { roundKey: 'AT100', roundLabel: '제100회(8월)', isCbtDoc: false, docApplyStart: '2027-08-05', docApplyEnd: '2027-08-12', docExamDate: '2027-08-21', docPassDate: '2027-08-27', finalPassDate: '2027-08-27' },
+          { roundKey: 'AT101', roundLabel: '제101회(10월)', isCbtDoc: false, docApplyStart: '2027-09-30', docApplyEnd: '2027-10-07', docExamDate: '2027-10-16', docPassDate: '2027-10-22', finalPassDate: '2027-10-22' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-02-11', docApplyEnd: '2027-02-18', docExamDate: '2027-02-27', docPassDate: '2027-03-05', finalPassDate: '2027-03-05',
+        isConfirmed: true, userMemo: '한국공인회계사회 2027 확정 일정 · 네이버 자격증 연동'
+      },
+      {
+        id: 'samil_acct_2027', category: '국가공인', grade: '국가공인', baseCertName: '재경관리사', name: '재경관리사 · 회계관리 (1급 · 2급)',
+        agency: '삼일회계법인 (기획재정부·금융위원회 국가공인)',
+        round: '제130회 (연 8회)', annualRoundsText: '1.30 / 3.27 / 5.22 / 6.26 / 7.31 / 9.25 / 11.13 / 12.18',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 필기 단일 전형 (과목별 70점 이상 합격)',
+        writtenSubjects: ['재무회계 (K-IFRS)', '세무회계 (법인세·소득세·부가가치세)', '원가관리회계'],
+        writtenMethod: '과목당 40문항 객관식 4지선다 (총 150분)',
+        overview: '삼일회계법인이 시행하는 기업 재무·세무·원가관리 회계 책임자급 실무 국가공인 자격입니다.',
+        roundsData: [
+          { roundKey: 'SM130', roundLabel: '1월(1.30)', isCbtDoc: false, docApplyStart: '2027-01-05', docApplyEnd: '2027-01-12', docExamDate: '2027-01-30', docPassDate: '2027-02-05', finalPassDate: '2027-02-05' },
+          { roundKey: 'SM131', roundLabel: '3월(3.27)', isCbtDoc: false, docApplyStart: '2027-02-25', docApplyEnd: '2027-03-04', docExamDate: '2027-03-27', docPassDate: '2027-04-02', finalPassDate: '2027-04-02' },
+          { roundKey: 'SM132', roundLabel: '5월(5.22)', isCbtDoc: false, docApplyStart: '2027-04-22', docApplyEnd: '2027-04-29', docExamDate: '2027-05-22', docPassDate: '2027-05-28', finalPassDate: '2027-05-28' },
+          { roundKey: 'SM133', roundLabel: '6월(6.26)', isCbtDoc: false, docApplyStart: '2027-06-01', docApplyEnd: '2027-06-08', docExamDate: '2027-06-26', docPassDate: '2027-07-02', finalPassDate: '2027-07-02' },
+          { roundKey: 'SM134', roundLabel: '7월(7.31)', isCbtDoc: false, docApplyStart: '2027-07-06', docApplyEnd: '2027-07-13', docExamDate: '2027-07-31', docPassDate: '2027-08-06', finalPassDate: '2027-08-06' },
+          { roundKey: 'SM135', roundLabel: '9월(9.25)', isCbtDoc: false, docApplyStart: '2027-08-26', docApplyEnd: '2027-09-02', docExamDate: '2027-09-25', docPassDate: '2027-10-01', finalPassDate: '2027-10-01' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-05', docApplyEnd: '2027-01-12', docExamDate: '2027-01-30', docPassDate: '2027-02-05', finalPassDate: '2027-02-05',
+        isConfirmed: true, userMemo: '삼일회계법인 2027 연간 8회 일정 확정'
+      },
+      {
+        id: 'mk_test_2027', category: '국가공인', grade: '국가공인', baseCertName: '매경TEST', name: '매경TEST (경제·경영 이해력 인증)',
+        agency: '매일경제신문 (기획재정부 국가공인)',
+        round: '제120회 (연 8회: 119~126회)', annualRoundsText: '1.9 / 2.27 / 4.10 / 5.29 / 7.10 / 9.4 / 10.23 / 12.4',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '경제·경영 각 40문항 총 80문항 (90분 · 1000점 만점, 600점 우수 이상 국가공인)',
+        writtenSubjects: ['경제 (미시·거시·국제경제·금융정책)', '경영 (전략·회계·재무·마케팅·인사조직)'],
+        writtenMethod: '객관식 80문항 지필 평가',
+        overview: '경제·금융·기업경영 전반의 실무 사고력과 시사 이해력을 1,000점 척도로 평가하는 국가공인 시험입니다.',
+        roundsData: [
+          { roundKey: 'MK119', roundLabel: '제119회(1월)', isCbtDoc: false, docApplyStart: '2026-12-07', docApplyEnd: '2026-12-28', docExamDate: '2027-01-09', docPassDate: '2027-01-15', finalPassDate: '2027-01-15' },
+          { roundKey: 'MK120', roundLabel: '제120회(2월)', isCbtDoc: false, docApplyStart: '2027-01-11', docApplyEnd: '2027-02-15', docExamDate: '2027-02-27', docPassDate: '2027-03-05', finalPassDate: '2027-03-05' },
+          { roundKey: 'MK121', roundLabel: '제121회(4월)', isCbtDoc: false, docApplyStart: '2027-03-01', docApplyEnd: '2027-03-29', docExamDate: '2027-04-10', docPassDate: '2027-04-16', finalPassDate: '2027-04-16' },
+          { roundKey: 'MK122', roundLabel: '제122회(5월)', isCbtDoc: false, docApplyStart: '2027-04-12', docApplyEnd: '2027-05-17', docExamDate: '2027-05-29', docPassDate: '2027-06-04', finalPassDate: '2027-06-04' },
+          { roundKey: 'MK123', roundLabel: '제123회(7월)', isCbtDoc: false, docApplyStart: '2027-05-31', docApplyEnd: '2027-06-28', docExamDate: '2027-07-10', docPassDate: '2027-07-16', finalPassDate: '2027-07-16' },
+          { roundKey: 'MK124', roundLabel: '제124회(9월)', isCbtDoc: false, docApplyStart: '2027-07-12', docApplyEnd: '2027-08-23', docExamDate: '2027-09-04', docPassDate: '2027-09-10', finalPassDate: '2027-09-10' }
+        ],
+        selectedRoundIdx: 1,
+        docApplyStart: '2027-01-11', docApplyEnd: '2027-02-15', docExamDate: '2027-02-27', docPassDate: '2027-03-05', finalPassDate: '2027-03-05',
+        isConfirmed: true, userMemo: '매일경제 2027 정기시험 연간 일정 확정'
+      },
+      {
+        id: 'hk_tesat_2027', category: '국가공인', grade: '국가공인', baseCertName: '한경 TESAT', name: '한경 TESAT (경제·경영 이해력 시험)',
+        agency: '한국경제신문 (기획재정부 국가공인)',
+        round: '제111회 (연 8회: 111~118회)', annualRoundsText: '2.20 / 3.27 / 5.15 / 6.26 / 8.14 / 10.2 / 11.6 / 12.18',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '경제이론 · 시사경제경영 · 상황판단 총 80문항 (100분 · 300점 만점, 3급 이상 국가공인)',
+        writtenSubjects: ['경제이론(미시·거시·금융·국제)', '시사 경제·경영', '경제 추론 및 상황판단'],
+        writtenMethod: '객관식 5지선다 80문항',
+        overview: '한국경제신문이 주관하는 시장경제 원리와 금융·시사 의사결정 능력 측정 국가공인 시험입니다.',
+        roundsData: [
+          { roundKey: 'TS111', roundLabel: '제111회(2월)', isCbtDoc: false, docApplyStart: '2026-12-22', docApplyEnd: '2027-02-08', docExamDate: '2027-02-20', docPassDate: '2027-02-26', finalPassDate: '2027-02-26' },
+          { roundKey: 'TS112', roundLabel: '제112회(3월)', isCbtDoc: false, docApplyStart: '2027-02-23', docApplyEnd: '2027-03-15', docExamDate: '2027-03-27', docPassDate: '2027-04-02', finalPassDate: '2027-04-02' },
+          { roundKey: 'TS113', roundLabel: '제113회(5월)', isCbtDoc: false, docApplyStart: '2027-03-30', docApplyEnd: '2027-05-03', docExamDate: '2027-05-15', docPassDate: '2027-05-21', finalPassDate: '2027-05-21' },
+          { roundKey: 'TS114', roundLabel: '제114회(6월)', isCbtDoc: false, docApplyStart: '2027-05-18', docApplyEnd: '2027-06-14', docExamDate: '2027-06-26', docPassDate: '2027-07-02', finalPassDate: '2027-07-02' },
+          { roundKey: 'TS115', roundLabel: '제115회(8월)', isCbtDoc: false, docApplyStart: '2027-06-29', docApplyEnd: '2027-08-02', docExamDate: '2027-08-14', docPassDate: '2027-08-20', finalPassDate: '2027-08-20' },
+          { roundKey: 'TS116', roundLabel: '제116회(10월)', isCbtDoc: false, docApplyStart: '2027-08-10', docApplyEnd: '2027-09-20', docExamDate: '2027-10-02', docPassDate: '2027-10-08', finalPassDate: '2027-10-08' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2026-12-22', docApplyEnd: '2027-02-08', docExamDate: '2027-02-20', docPassDate: '2027-02-26', finalPassDate: '2027-02-26',
+        isConfirmed: true, userMemo: '한경 TESAT위원회 2027 정기 8회 일정 확정'
+      },
+      {
+        id: 'nikh_history_2027', category: '국가공인', grade: '국가검정', baseCertName: '한국사능력검정시험', name: '한국사능력검정시험 (심화 1·2·3급 / 기본 4·5·6급)',
+        agency: '교육부 · 국사편찬위원회',
+        round: '제82회 (연 5회: 82~86회)', annualRoundsText: '제82회(2.13) · 83회(5.23) · 84회(8.7) · 85회(10.16) · 86회(11.27)',
+        isCbtDoc: false, pracType: '단일시험(실기없음)', pracDetail: '객관식 50문항 (심화 80분 · 기본 70분)',
+        writtenSubjects: ['전근대사 및 근현대 한국사 전반 (정치·경제·사회·문화)'],
+        writtenMethod: '5지택1형(심화) / 4지택1형(기본) 50문항',
+        overview: '국사편찬위원회가 주관하는 한국사 대표 국가검정으로 공무원·공기업·교원 임용 및 교양 학습에 폭넓게 활용됩니다.',
+        roundsData: [
+          { roundKey: 'HK82', roundLabel: '제82회(2월)', isCbtDoc: false, docApplyStart: '2027-01-12', docApplyEnd: '2027-01-19', docExamDate: '2027-02-13', docPassDate: '2027-02-26', finalPassDate: '2027-02-26' },
+          { roundKey: 'HK83', roundLabel: '제83회(5월)', isCbtDoc: false, docApplyStart: '2027-04-20', docApplyEnd: '2027-04-27', docExamDate: '2027-05-23', docPassDate: '2027-06-04', finalPassDate: '2027-06-04' },
+          { roundKey: 'HK84', roundLabel: '제84회(8월)', isCbtDoc: false, docApplyStart: '2027-07-06', docApplyEnd: '2027-07-13', docExamDate: '2027-08-07', docPassDate: '2027-08-20', finalPassDate: '2027-08-20' },
+          { roundKey: 'HK85', roundLabel: '제85회(10월)', isCbtDoc: false, docApplyStart: '2027-09-06', docApplyEnd: '2027-09-13', docExamDate: '2027-10-16', docPassDate: '2027-10-29', finalPassDate: '2027-10-29' },
+          { roundKey: 'HK86', roundLabel: '제86회(11월)', isCbtDoc: false, docApplyStart: '2027-11-02', docApplyEnd: '2027-11-09', docExamDate: '2027-11-27', docPassDate: '2027-12-10', finalPassDate: '2027-12-10' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2027-01-12', docApplyEnd: '2027-01-19', docExamDate: '2027-02-13', docPassDate: '2027-02-26', finalPassDate: '2027-02-26',
+        isConfirmed: true, userMemo: '국사편찬위원회 2027 연간 시행계획 확정'
+      },
+      {
+        id: 'kait_linux_2027', category: '국가공인', grade: '국가공인', baseCertName: '리눅스마스터', name: '리눅스마스터 (1급 · 2급)',
+        agency: '한국정보통신진흥협회 (KAIT · 과학기술정보통신부 국가공인)',
+        round: '2701회 (2급 연 4회)', annualRoundsText: '2급 1차 온라인 + 2차 시험장(3.13 / 6.12 / 9.4 / 12월)',
+        isCbtDoc: false, pracType: '필답형', pracDetail: '1급 2차는 리눅스 서버 관리 필답·실무형 / 2급은 1차(온라인)+2차(객관식) (네이버 자격증 연동)',
+        writtenSubjects: ['리눅스 일반 및 운영·관리', '리눅스 활용 · 네트워크 및 서버 보안'],
+        writtenMethod: '1차 온라인 평가 + 2차 오프라인 검정',
+        overview: '한국정보통신진흥협회(KAIT)가 시행하는 리눅스 기반 서버·클라우드 운영 국가공인 자격입니다.',
+        roundsData: [
+          { roundKey: 'LM1', roundLabel: '2701회(상반기)', isCbtDoc: false, docApplyStart: '2026-12-28', docApplyEnd: '2027-01-08', docExamDate: '2027-01-30', docPassDate: '2027-02-03', pracApplyStart: '2027-02-01', pracApplyEnd: '2027-02-12', pracExamDate: '2027-03-13', pracExamNote: '2급 2차 3.13(토)', finalPassDate: '2027-04-02' },
+          { roundKey: 'LM2', roundLabel: '2702회(2분기)', isCbtDoc: false, docApplyStart: '2027-04-05', docApplyEnd: '2027-04-16', docExamDate: '2027-05-01', docPassDate: '2027-05-05', pracApplyStart: '2027-05-03', pracApplyEnd: '2027-05-14', pracExamDate: '2027-06-12', pracExamNote: '2급 2차 6.12(토)', finalPassDate: '2027-07-02' },
+          { roundKey: 'LM3', roundLabel: '2703회(3분기)', isCbtDoc: false, docApplyStart: '2027-07-05', docApplyEnd: '2027-07-16', docExamDate: '2027-07-31', docPassDate: '2027-08-04', pracApplyStart: '2027-08-02', pracApplyEnd: '2027-08-13', pracExamDate: '2027-09-04', pracExamNote: '2급 2차 9.4(토)', finalPassDate: '2027-10-01' }
+        ],
+        selectedRoundIdx: 0,
+        docApplyStart: '2026-12-28', docApplyEnd: '2027-01-08', docExamDate: '2027-01-30', docPassDate: '2027-02-03',
+        pracApplyStart: '2027-02-01', pracApplyEnd: '2027-02-12', pracExamDate: '2027-03-13', pracExamNote: '2급 2차 3.13(토)', finalPassDate: '2027-04-02',
+        isConfirmed: true, userMemo: 'KAIT 2027 확정 일정 · 네이버 자격증 연동'
       }
     ];
 
@@ -1366,7 +1883,7 @@
         }
 
         list.push({
-          id: 'qcat_' + idx,
+          id: 'qcat_' + normalizeCertKey(nm),
           category: '국가기술',
           grade: grade,
           baseCertName: nm,
@@ -1456,7 +1973,8 @@
       renderLimit: 25,
       darkMode: false,
       activeExemptSubjectName: '',
-      interests: ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'], // ★ 관심종목
+      interests: ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'], // ★ 관심종목 (연도 변경 시에도 영구 유지)
+      interestCertKeys: [], // 종목명 기반 영구 매칭 키 (연도가 바뀌거나 ID가 갱신되어도 관심 지정 유지)
       planned: ['qnet_air_eng', 'kins_ri_2027'], // ✓ 응시종목
       selectedRounds: {}, // { [certId]: roundIdx } — 회차 선택만 가볍게 보관해 예상→확정 동기화 시 항상 최신 공고 반영!
       bookedDates: {}, // { [certId]: { docDate, pracDate, memo } }
@@ -1522,7 +2040,26 @@
         appState.targetYear = loaded.targetYear || autoYr;
         if (autoYr > appState.targetYear) appState.targetYear = autoYr;
         appState.interests = Array.isArray(loaded.interests) ? loaded.interests : appState.interests;
+        appState.interestCertKeys = Array.isArray(loaded.interestCertKeys) ? loaded.interestCertKeys : [];
         appState.planned = Array.isArray(loaded.planned) ? loaded.planned : appState.planned;
+
+        // Migrate any legacy index-based qcat_0..448 IDs or cross-year IDs via deterministic name matching
+        var legacyIdxMap = {};
+        QNET_COMPACT_CATALOG.forEach(function (row, idx) {
+          legacyIdxMap['qcat_' + idx] = 'qcat_' + normalizeCertKey(row[0]);
+        });
+        appState.interests = appState.interests.map(function (id) { return legacyIdxMap[id] || id; });
+        appState.planned = appState.planned.map(function (id) { return legacyIdxMap[id] || id; });
+
+        // Re-link any interestCertKeys across year rollovers so ★ 관심종목 NEVER unchecks when year changes
+        if (appState.interestCertKeys.length > 0) {
+          BASE_CATALOG_CACHE.forEach(function (base) {
+            var bKey = normalizeCertKey(base.baseCertName || base.name);
+            if (bKey && appState.interestCertKeys.indexOf(bKey) !== -1 && appState.interests.indexOf(base.id) === -1) {
+              appState.interests.push(base.id);
+            }
+          });
+        }
         appState.bookedDates = loaded.bookedDates || {};
         appState.selectedRounds = loaded.selectedRounds || {};
         if (loaded.customOverrides && typeof loaded.customOverrides === 'object') {
@@ -1590,10 +2127,23 @@
       }
     }
 
+    function syncInterestCertKeys() {
+      var keys = [];
+      BASE_CATALOG_CACHE.forEach(function (base) {
+        if (appState.interests.indexOf(base.id) !== -1) {
+          var k = normalizeCertKey(base.baseCertName || base.name);
+          if (k && keys.indexOf(k) === -1) keys.push(k);
+        }
+      });
+      appState.interestCertKeys = keys;
+    }
+
     function persistState(statusText) {
+      syncInterestCertKeys();
       var ok = safeSetStorage(STORAGE_KEY, JSON.stringify({
         targetYear: appState.targetYear,
         interests: appState.interests,
+        interestCertKeys: appState.interestCertKeys,
         planned: appState.planned,
         selectedRounds: appState.selectedRounds,
         bookedDates: appState.bookedDates,
@@ -1608,14 +2158,54 @@
     }
 
     var toastTimer = null;
+    var toastHideTimer = null;
     function showToast(msg) {
       var box = document.getElementById('toastBox');
       var text = document.getElementById('toastMessage');
       if (!box || !text) return;
       text.textContent = msg;
-      box.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { box.classList.add('hidden'); }, 2900);
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      box.classList.remove('hidden');
+      requestAnimationFrame(function () {
+        box.classList.add('toast-visible');
+      });
+      toastTimer = setTimeout(function () {
+        box.classList.remove('toast-visible');
+        toastHideTimer = setTimeout(function () { box.classList.add('hidden'); }, 220);
+      }, 2700);
+    }
+
+    var modalCloseTimers = {};
+    function openModalSmooth(modalId) {
+      var el = document.getElementById(modalId);
+      if (!el) return;
+      if (modalCloseTimers[modalId]) {
+        clearTimeout(modalCloseTimers[modalId]);
+        delete modalCloseTimers[modalId];
+      }
+      el.classList.remove('hidden');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.classList.add('modal-visible');
+        });
+      });
+    }
+
+    function closeModalSmooth(modalId) {
+      var el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('modal-visible');
+      modalCloseTimers[modalId] = setTimeout(function () {
+        el.classList.add('hidden');
+        delete modalCloseTimers[modalId];
+      }, 210);
+    }
+
+    function handleModalBackdropClick(event, closeFn) {
+      if (event && event.target === event.currentTarget && typeof closeFn === 'function') {
+        closeFn();
+      }
     }
 
     function toggleDarkMode() {
@@ -1652,8 +2242,14 @@
       tabs.forEach(function (t) {
         var sec = document.getElementById('tab-' + t);
         if (sec) {
-          if (t === tabName) sec.classList.remove('hidden');
-          else sec.classList.add('hidden');
+          if (t === tabName) {
+            sec.classList.remove('hidden', 'tab-panel-animate');
+            void sec.offsetWidth;
+            sec.classList.add('tab-panel-animate');
+          } else {
+            sec.classList.add('hidden');
+            sec.classList.remove('tab-panel-animate');
+          }
         }
         var topBtn = document.querySelector('[data-tab-top="' + t + '"]');
         if (topBtn) {
@@ -1824,7 +2420,7 @@
         if (checkWritten && eff.effectiveDocDate) {
           var d1 = eff.effectiveDocDate;
           if (!dateMap[d1]) dateMap[d1] = [];
-          dateMap[d1].push({ id: item.id, name: item.name, type: eff.bookedDocDate ? '내 확정 필기일' : '지정일 본시험' });
+          dateMap[d1].push({ id: item.id, name: item.name, shortName: item.baseCertName || item.name, type: eff.bookedDocDate ? '내 확정 필기일' : '지정일 본시험' });
         }
         // Practical exam check: simultaneous 필답형 or user-booked practical date
         var isSimultaneousPrac = item.pracExamDate && (!item.pracType || item.pracType.indexOf('작업형') === -1 || item.pracType.indexOf('복합형') !== -1);
@@ -1832,7 +2428,7 @@
           var d2 = eff.effectivePracDate;
           if (d2) {
             if (!dateMap[d2]) dateMap[d2] = [];
-            dateMap[d2].push({ id: item.id, name: item.name, type: eff.bookedPracDate ? '내 확정 실기일' : '필답형 실기일' });
+            dateMap[d2].push({ id: item.id, name: item.name, shortName: item.baseCertName || item.name, type: eff.bookedPracDate ? '내 확정 실기일' : '필답형 실기일' });
           }
         }
       });
@@ -2065,7 +2661,7 @@
         : '';
 
       return (
-        '<article class="bg-white dark:bg-slate-800 rounded-2xl p-4 border ' + (conflictDate ? 'border-rose-400 dark:border-rose-600' : 'border-slate-200 dark:border-slate-700') + ' shadow-sm hover:shadow transition space-y-3">' +
+        '<article class="cert-card-smooth bg-white dark:bg-slate-800 rounded-2xl p-4 border ' + (conflictDate ? 'border-rose-400 dark:border-rose-600' : 'border-slate-200 dark:border-slate-700') + ' shadow-sm space-y-3">' +
           '<div class="flex items-start justify-between gap-2 flex-wrap">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ' + getCategoryStyle(item.category) + '">' + escapeHtml(item.category) + '</span>' +
@@ -2216,11 +2812,18 @@
         alertBox.classList.remove('hidden');
         alertBox.innerHTML =
           '<div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1.5">' +
-            '<div class="font-extrabold text-amber-800 dark:text-amber-300">💡 관심종목 후보 간 동시 시행일 겹침 참고 (' + conflictInfo.conflicts.length + '건 — 실제 치를 종목만 [+ 응시예정]을 눌러 3. 응시종목으로 넘기세요)</div>' +
-            conflictInfo.conflicts.map(function (c) {
-              var names = c.entries.map(function (e) { return e.name + '(' + e.type + ')'; }).join(' ↔ ');
-              return '<div>• <strong>' + escapeHtml(c.date) + '</strong>: ' + escapeHtml(names) + '</div>';
-            }).join('') +
+            '<div class="font-extrabold text-amber-900 dark:text-amber-200">관심종목 간 동시 시행일 겹침 참고 : ' + conflictInfo.conflicts.length + '건</div>' +
+            '<div class="text-amber-800/90 dark:text-amber-300/90">실제 응시할 종목만 [+ 응시예정]으로 확정하세요.</div>' +
+            '<div class="space-y-0.5 pt-0.5 font-semibold text-amber-950 dark:text-amber-100">' +
+              conflictInfo.conflicts.map(function (c) {
+                var uniqueNames = [];
+                c.entries.forEach(function (e) {
+                  var label = e.shortName || e.name;
+                  if (uniqueNames.indexOf(label) === -1) uniqueNames.push(label);
+                });
+                return '<div>- ' + escapeHtml(c.date) + ' : ' + escapeHtml(uniqueNames.join(' ↔ ')) + '</div>';
+              }).join('') +
+            '</div>' +
           '</div>';
       } else {
         alertBox.classList.add('hidden');
@@ -2258,8 +2861,12 @@
           '<div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 space-y-1.5">' +
             '<div class="font-extrabold text-rose-700 dark:text-rose-300">⚠ 응시종목 간 시험일(필답형 실기 또는 내가 지정한 필기/실기일) 중복 (' + conflictInfo.conflicts.length + '건)</div>' +
             conflictInfo.conflicts.map(function (c) {
-              var names = c.entries.map(function (e) { return e.name + '(' + e.type + ')'; }).join(' ↔ ');
-              return '<div>• <strong>' + escapeHtml(c.date) + '</strong>: ' + escapeHtml(names) + '</div>';
+              var uniqueNames = [];
+              c.entries.forEach(function (e) {
+                var label = e.shortName || e.name;
+                if (uniqueNames.indexOf(label) === -1) uniqueNames.push(label);
+              });
+              return '<div class="font-semibold">- ' + escapeHtml(c.date) + ' : ' + escapeHtml(uniqueNames.join(' ↔ ')) + '</div>';
             }).join('') +
             '<div class="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">* CBT 필기시험은 기간 중 날짜를 다르게 지정하면 중복되지 않으며, 내가 직접 지정한 응시일이 같을 때만 경고합니다.</div>' +
           '</div>';
@@ -2329,11 +2936,11 @@
       if (item.docExamEnd) hint += ' ~ ' + item.docExamEnd + ' (이 기간 중 내가 접수한 CBT 응시일 선택)';
       document.getElementById('bookedDocWindowHint').textContent = hint;
 
-      document.getElementById('bookedDateModal').classList.remove('hidden');
+      openModalSmooth('bookedDateModal');
     }
 
     function closeBookedDateModal() {
-      document.getElementById('bookedDateModal').classList.add('hidden');
+      closeModalSmooth('bookedDateModal');
     }
 
     function saveBookedDate() {
@@ -2437,10 +3044,10 @@
         roundsTableHtml;
 
       document.getElementById('detailMarkAcquiredBtn').onclick = function () { quickMarkCertAcquired(item.id); };
-      document.getElementById('certDetailModal').classList.remove('hidden');
+      openModalSmooth('certDetailModal');
     }
 
-    function closeCertDetailModal() { document.getElementById('certDetailModal').classList.add('hidden'); }
+    function closeCertDetailModal() { closeModalSmooth('certDetailModal'); }
 
     function quickMarkCertAcquired(id) {
       var item = WORKING_SCHEDULES.find(function (s) { return s.id === id; });
@@ -2461,8 +3068,8 @@
     }
 
     // Cancelled / Unscheduled Archive
-    function openCancelledModal() { renderCancelledList(); document.getElementById('cancelledModal').classList.remove('hidden'); }
-    function closeCancelledModal() { document.getElementById('cancelledModal').classList.add('hidden'); }
+    function openCancelledModal() { renderCancelledList(); openModalSmooth('cancelledModal'); }
+    function closeCancelledModal() { closeModalSmooth('cancelledModal'); }
 
     function renderCancelledList() {
       var box = document.getElementById('cancelledListContainer');
@@ -2501,10 +3108,10 @@
       document.getElementById('moveToCancelTargetLabel').textContent = '대상: ' + item.name + ' (' + item.round + ')';
       document.getElementById('moveToCancelPreset').value = '정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정';
       document.getElementById('moveToCancelReasonText').value = '정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정';
-      document.getElementById('moveToCancelModal').classList.remove('hidden');
+      openModalSmooth('moveToCancelModal');
     }
 
-    function closeMoveToCancelModal() { document.getElementById('moveToCancelModal').classList.add('hidden'); }
+    function closeMoveToCancelModal() { closeModalSmooth('moveToCancelModal'); }
 
     function applyCancelReasonPreset(val) {
       var input = document.getElementById('moveToCancelReasonText');
@@ -2551,20 +3158,7 @@
       showToast('목록으로 다시 복원했습니다.');
     }
 
-    function addManualCancelledRecord() {
-      var name = document.getElementById('cancelNameInput').value.trim();
-      var agency = document.getElementById('cancelAgencyInput').value.trim() || '공고 확인';
-      var reason = document.getElementById('cancelReasonInput').value.trim();
-      if (!name || !reason) { showToast('종목명과 사유를 모두 입력해 주세요.'); return; }
-      appState.cancelledRecords.unshift({ id: 'canc_' + Date.now(), name: name, agency: agency, dateRecorded: getTodayYmd(), reason: reason, restoreId: null });
-      document.getElementById('cancelNameInput').value = '';
-      document.getElementById('cancelAgencyInput').value = '';
-      document.getElementById('cancelReasonInput').value = '';
-      persistState();
-      renderCancelledList();
-      renderStatsStrip();
-      showToast('미시행 사유 내역에 기록했습니다.');
-    }
+
 
     function removeCancelledRecord(cancId) {
       appState.cancelledRecords = appState.cancelledRecords.filter(function (r) { return r.id !== cancId; });
@@ -3142,9 +3736,13 @@
       '유통관리사',
       '무역영어',
       '전산회계운용사',
+      '경영정보시각화능력',
+      '전자상거래',
+      '한글속기',
       '비서1급',
       '비서2급',
       '비서3급',
+      '비서',
       'itq',
       'gtq',
       'erp정보관리사',
@@ -3388,8 +3986,8 @@
       refreshIcons();
     }
 
-    function openNaverGuideModal() { document.getElementById('naverGuideModal').classList.remove('hidden'); }
-    function closeNaverGuideModal() { document.getElementById('naverGuideModal').classList.add('hidden'); }
+    function openNaverGuideModal() { openModalSmooth('naverGuideModal'); }
+    function closeNaverGuideModal() { closeModalSmooth('naverGuideModal'); }
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
