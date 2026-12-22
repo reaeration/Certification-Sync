@@ -56,59 +56,60 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 min-h-screen pb-24 md:pb-10 transition-colors duration-200">
 
-  <!-- Top Header (Multi-Year Auto Rollover in December + Version 3.0 Classic Bar) -->
+  <!-- Top Header: Row 1 [Certificate Icon + CertSync], Row 2 [연도선택 · 로컬 저장됨 · 미시행 사유 · 네이버 등록법 · 다크전환 일직선 배치] -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
-          CS
+    <div class="max-w-5xl mx-auto px-4 py-2.5 space-y-2">
+      <!-- Row 1: Certificate Visual Icon + CertSync Title -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="14" rx="2"></rect>
+            <line x1="7" y1="7.5" x2="14" y2="7.5"></line>
+            <line x1="7" y1="11" x2="11.5" y2="11"></line>
+            <circle cx="16.5" cy="13.5" r="2.5"></circle>
+            <path d="M15.2 15.6L14.5 21l2-1.3 2 1.3-.7-5.4"></path>
+          </svg>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">CertSync</h1>
-            <select id="targetYearSelect" onchange="handleYearChange(this.value)" class="px-2 py-0.5 text-xs font-extrabold rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-600/20 dark:text-blue-300 border border-brand-200 dark:border-blue-800 cursor-pointer focus:outline-none" aria-label="기준 연도 선택">
-              <option value="2027">2027년 기준</option>
-              <option value="2028">2028년 (12월 자동전환·예상)</option>
-            </select>
-            <span id="autoYearRolloverBadge" class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">12월 차년도 자동전환 활성</span>
-            <span id="syncStatusBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">로컬 저장됨</span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">큐넷 전 종목 · 국가전문 · 원자력 · 국가공인 · 어학 · 민간 · 국제기술 통합 관리</p>
-        </div>
+        <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">CertSync</h1>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="openCancelledModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800 flex items-center gap-1 transition" title="당해 미시행 및 제외된 시험 사유 확인">
+      <!-- Row 2: 연도 선택 · 로컬 저장됨 · 미시행 사유 · 네이버 등록법 · 다크모드 나란히 일직선 배치 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <select id="targetYearSelect" onchange="handleYearChange(this.value)" class="w-auto shrink-0 px-2 py-1 text-xs font-extrabold rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-600/20 dark:text-blue-300 border border-brand-200 dark:border-blue-800 cursor-pointer focus:outline-none" aria-label="기준 연도 선택">
+          <option value="2027">2027년</option>
+          <option value="2028">2028년</option>
+        </select>
+        <span id="syncStatusBadge" class="shrink-0 px-2 py-1 text-[11px] font-semibold rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">로컬 저장됨</span>
+        <button type="button" onclick="openCancelledModal()" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800 inline-flex items-center gap-1 transition" title="당해 미시행 및 제외된 시험 사유 확인">
           <i data-lucide="archive-x" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">미시행 사유</span>
-          <span id="headerCancelledCount" class="px-1.5 py-0.2 rounded-full bg-amber-200/80 dark:bg-amber-800 text-[10px] font-extrabold">0</span>
+          <span>미시행 사유</span>
         </button>
-        <button type="button" onclick="openNaverGuideModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 transition" title="네이버 캘린더 ics 등록 위치 안내">
+        <button type="button" onclick="openNaverGuideModal()" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-1 transition" title="네이버 캘린더 ics 등록 위치 안내">
           <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">네이버 등록법</span>
+          <span>네이버 등록법</span>
         </button>
-
-        <button type="button" onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition" aria-label="테마 전환">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        <button type="button" onclick="toggleDarkMode()" class="shrink-0 p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" aria-label="테마 전환">
+          <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Desktop & Tablet Top Tab Bar -->
+    <!-- Desktop & Tablet Top Tab Bar (검색 → 관심종목 → 응시종목 → 필기합격 → 최종합격) -->
     <nav class="hidden md:block max-w-5xl mx-auto px-4 border-t border-slate-100 dark:border-slate-800/80">
       <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-tab-top="timeline" onclick="switchTab('timeline')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5 tab-active">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span>1. 종합검색</span>
         </button>
-        <button type="button" data-tab-top="bookmarks" onclick="switchTab('bookmarks')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
-          <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
-          <span>2. 관심 · 응시예정</span>
-          <span id="topBookmarkCount" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-brand-100 text-brand-700 dark:bg-blue-900/50 dark:text-blue-300 font-bold">0</span>
+        <button type="button" data-tab-top="interests" onclick="switchTab('interests')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="star" class="w-4 h-4"></i>
+          <span>2. 관심종목</span>
+          <span id="topInterestCount" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 font-bold">0</span>
         </button>
-        <button type="button" data-tab-top="editor" onclick="switchTab('editor')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>3. 일정 추가 · 수정</span>
+        <button type="button" data-tab-top="planned" onclick="switchTab('planned')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
+          <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+          <span>3. 응시종목</span>
+          <span id="topPlannedCount" class="ml-0.5 px-1.5 py-0.2 text-[11px] rounded-full bg-brand-100 text-brand-700 dark:bg-blue-900/50 dark:text-blue-300 font-bold">0</span>
         </button>
         <button type="button" data-tab-top="exemption" onclick="switchTab('exemption')" class="px-4 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-brand-600 whitespace-nowrap transition flex items-center gap-1.5">
           <i data-lucide="calculator" class="w-4 h-4"></i>
@@ -128,7 +129,7 @@
     <!-- Quick Summary Strip (4 Boxes: 관심 vs 시험응시 예정 완전 분리 + 중복 없을 때는 녹색 문구 숨김) -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
       <!-- Box 1: 통합 등록 일정 (총 등록 종목 수 + 관심 체크 OO건) -->
-      <div onclick="openInterestSubView()" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
+      <div onclick="switchTab('interests')" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
         <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">통합 등록 일정</div>
         <div class="mt-1 flex items-baseline justify-between gap-1">
           <span id="statTotalCount" class="text-xl font-extrabold text-slate-900 dark:text-white">0건</span>
@@ -137,7 +138,7 @@
       </div>
 
       <!-- Box 2: 시험응시 예정 종목 (실제 응시 확정 OO건 · 평소 녹색 글씨 제거, 실제 중복 시에만 경고 표시) -->
-      <div onclick="openPlannedSubView()" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
+      <div onclick="switchTab('planned')" class="cursor-pointer bg-white dark:bg-slate-800 rounded-xl p-3 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-brand-500 transition">
         <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">시험응시 예정 종목</div>
         <div class="mt-1 flex items-baseline justify-between gap-1">
           <span id="statPlannedCount" class="text-xl font-extrabold text-brand-600 dark:text-blue-400">0건</span>
@@ -246,180 +247,39 @@
     </section>
 
     <!-- =========================================================
-         TAB 2: 관심 종목(★ 후보) vs 시험응시 예정 종목(✓ 실제 응시) 분리 관리
+         TAB 2: 관심종목 (종합검색에서 ★ 관심으로 체크한 후보 자격증 모음)
          ========================================================= -->
-    <section id="tab-bookmarks" class="hidden space-y-3.5">
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900 dark:text-white">내 관심 종목(★) &amp; 실제 시험응시 예정(✓) 분리 관리</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">후보로 체크해 둔 <strong>관심 종목</strong>과 실제로 접수해 응시할 <strong>시험응시 예정 종목</strong>을 구분해 관리하며, CBT 필기 등 내가 실제 접수한 날짜를 직접 업데이트할 수 있습니다.</p>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap shrink-0">
-            <button type="button" onclick="exportAllPlannedICS()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-naver hover:opacity-95 text-white shadow-sm flex items-center gap-1.5 transition">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>응시예정 일괄 .ics 다운로드</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Sub-view Switcher inside Tab 2 -->
-        <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-700 text-xs">
-          <button type="button" id="subBtnPlanned" onclick="setBookmarkSubView('PLANNED')" class="px-3.5 py-2 rounded-xl font-bold bg-brand-600 text-white">
-            ✓ 시험응시 예정 종목 (<span id="subCountPlanned">0</span>건)
-          </button>
-          <button type="button" id="subBtnInterest" onclick="setBookmarkSubView('INTEREST')" class="px-3.5 py-2 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
-            ★ 관심 체크 후보군 (<span id="subCountInterest">0</span>건)
-          </button>
+    <section id="tab-interests" class="hidden space-y-3.5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">관심종목 관리 (<span id="subCountInterest">0</span>건)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">종합검색에서 후보로 체크해 둔 종목들입니다. 실제 치를 시험이 결정되면 카드 우측 상단의 <strong>[+ 응시예정]</strong>을 눌러 <strong>3. 응시종목</strong>으로 넘기세요.</p>
         </div>
       </div>
 
-      <!-- Smart Conflict Notice (Excludes unbooked CBT windows; checks Written-essay practicals & booked dates!) -->
-      <div id="conflictAlertContainer" class="hidden"></div>
-
-      <!-- Cards List -->
-      <div id="bookmarksContainer" class="space-y-3"></div>
+      <div id="interestConflictContainer" class="hidden"></div>
+      <div id="interestsContainer" class="space-y-3"></div>
     </section>
 
     <!-- =========================================================
-         TAB 3: 일정 추가 · 수정
+         TAB 3: 응시종목 (실제 시험응시 예정 확정 종목 + CBT 필기시험일 직접 지정)
          ========================================================= -->
-    <section id="tab-editor" class="hidden space-y-4">
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h2 id="editorFormTitle" class="text-base font-extrabold text-slate-900 dark:text-white">새 자격증 시험 일정 추가 / 종목 상세 정보 편집</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">종합검색 카드에서 [일정 수정]을 누르면 이곳으로 불러와 확정 공고일이나 필기 과목·실기 형태를 자유롭게 보완할 수 있습니다.</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="resetScheduleForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600">입력 초기화</button>
-            <button type="button" onclick="openResetConfirmModal()" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-xs font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-100">초기 데이터 리셋</button>
-          </div>
+    <section id="tab-planned" class="hidden space-y-3.5">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">응시종목 관리 (<span id="subCountPlanned">0</span>건)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">실제 응시하기로 체크한 종목 목록입니다. 큐넷 기사·산업기사 등 CBT 필기시험은 각 카드의 <strong>[내 필기시험 응시일 직접 지정]</strong>에서 내가 접수한 날짜를 바로 선택할 수 있습니다.</p>
         </div>
-
-        <input type="hidden" id="formCertId" value="" />
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">카테고리 분류 *</label>
-            <select id="formCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold">
-              <option value="국가기술">국가기술 (큐넷 · K-data)</option>
-              <option value="국가전문">국가전문 (소방시설 · 연구실안전 · 환경측정분석 등)</option>
-              <option value="원자력">원자력 (KINS 면허 · 기술자격)</option>
-              <option value="국가공인">국가공인 (공인 민간자격)</option>
-              <option value="어학">어학 (TOEIC · JPT · JLPT 등)</option>
-              <option value="민간">민간 (공공기관 · 재단 · 협회 · KPC)</option>
-              <option value="국제기술">국제기술 (FE · PE · PMP 등)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">자격증 / 시험명 *</label>
-            <input id="formName" type="text" placeholder="예: 조경기사" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">당해 시행 회차명 *</label>
-            <input id="formRound" type="text" placeholder="예: 2027년 정기 제1회" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">시행 / 주관 기관</label>
-            <input id="formAgency" type="text" placeholder="예: 한국산업인력공단 (Q-Net)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">실기 시험 형태</label>
-            <select id="formPracType" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
-              <option value="필답형">필답형</option>
-              <option value="복합형(필답+작업)">복합형 (필답형 + 작업형)</option>
-              <option value="작업형">작업형</option>
-              <option value="면접형(구술)">면접형 (구술)</option>
-              <option value="단일시험(실기없음)">단일시험 (필기/CBT 단일)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">당해 총 시행 회차 요약</label>
-            <input id="formAnnualRounds" type="text" placeholder="예: 정기 1·2·3회 시행" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">필기시험 출제과목 (쉼표로 구분)</label>
-            <input id="formWrittenSubjects" type="text" placeholder="예: 조경사, 조경계획, 조경설계, 조경식재, 조경시공구조학, 조경관리론" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">종목 직무 개요 / 실기 과목 설명</label>
-            <input id="formOverview" type="text" placeholder="예: 조경 계획·설계부터 식재, 시공, 관리까지 수행" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-          <div class="font-bold text-brand-700 dark:text-blue-400">1차 / 필기(또는 단일 본시험) 일정</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">접수 시작일 *</label>
-              <input id="formDocApplyStart" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">접수 마감일</label>
-              <input id="formDocApplyEnd" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">필기 시험일(시작일) *</label>
-              <input id="formDocExamDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">필기 발표일</label>
-              <input id="formDocPassDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-          <div class="font-bold text-emerald-700 dark:text-emerald-400">2차 / 실기(면접) 시험 일정</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">실기 접수시작</label>
-              <input id="formPracApplyStart" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">실기 접수마감</label>
-              <input id="formPracApplyEnd" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">실기 대표 시험일</label>
-              <input id="formPracExamDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-            <div>
-              <label class="block text-slate-600 dark:text-slate-400 mb-1">최종 발표일</label>
-              <input id="formFinalPassDate" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs items-center">
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">비고 / 수험 메모</label>
-            <input id="formMemo" type="text" placeholder="예: 1부 09:30 시행" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900" />
-          </div>
-          <div class="flex items-center gap-4 pt-4 flex-wrap">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
-              <input id="formIsConfirmed" type="checkbox" checked class="rounded text-brand-600" />
-              <span>확정공고</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
-              <input id="formInterest" type="checkbox" checked class="rounded text-amber-500" />
-              <span>★ 관심종목 체크</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
-              <input id="formPlanned" type="checkbox" class="rounded text-brand-600" />
-              <span>✓ 시험응시 예정 확정</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" id="deleteScheduleBtn" onclick="deleteEditingSchedule()" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300">일정 삭제</button>
-          <button type="button" onclick="saveScheduleForm()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition">일정 저장하기</button>
+        <div class="shrink-0">
+          <button type="button" onclick="exportAllPlannedICS()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-naver hover:opacity-95 text-white shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>응시종목 일괄 .ics 다운로드</span>
+          </button>
         </div>
       </div>
+
+      <div id="plannedConflictContainer" class="hidden"></div>
+      <div id="plannedContainer" class="space-y-3"></div>
     </section>
 
     <!-- =========================================================
@@ -503,14 +363,15 @@
         <i data-lucide="search" class="w-4 h-4 mb-0.5"></i>
         <span>종합검색</span>
       </button>
-      <button type="button" data-tab-bottom="bookmarks" onclick="switchTab('bookmarks')" class="relative flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
-        <i data-lucide="calendar-check-2" class="w-4 h-4 mb-0.5"></i>
-        <span>관심·응시</span>
-        <span id="bottomBookmarkCount" class="absolute top-0.5 right-3 px-1 text-[9px] rounded-full bg-brand-600 text-white font-bold">0</span>
+      <button type="button" data-tab-bottom="interests" onclick="switchTab('interests')" class="relative flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
+        <i data-lucide="star" class="w-4 h-4 mb-0.5"></i>
+        <span>관심종목</span>
+        <span id="bottomInterestCount" class="absolute top-0.5 right-2.5 px-1 text-[9px] rounded-full bg-amber-500 text-white font-bold">0</span>
       </button>
-      <button type="button" data-tab-bottom="editor" onclick="switchTab('editor')" class="flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
-        <i data-lucide="plus-circle" class="w-4 h-4 mb-0.5"></i>
-        <span>일정추가</span>
+      <button type="button" data-tab-bottom="planned" onclick="switchTab('planned')" class="relative flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
+        <i data-lucide="calendar-check-2" class="w-4 h-4 mb-0.5"></i>
+        <span>응시종목</span>
+        <span id="bottomPlannedCount" class="absolute top-0.5 right-2.5 px-1 text-[9px] rounded-full bg-brand-600 text-white font-bold">0</span>
       </button>
       <button type="button" data-tab-bottom="exemption" onclick="switchTab('exemption')" class="flex flex-col items-center justify-center py-1 text-slate-500 dark:text-slate-400">
         <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i>
@@ -581,7 +442,6 @@
           ✓ 이미 취득한 자격증으로 등록 (검색 제외)
         </button>
         <div class="flex gap-2">
-          <button type="button" id="detailEditSubjectsBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">과목·개요 편집</button>
           <button type="button" onclick="closeCertDetailModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-slate-700">닫기</button>
         </div>
       </div>
@@ -678,17 +538,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: Factory Reset Confirmation -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
-      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">기본 공고 데이터로 리셋할까요?</h3>
-      <p class="text-xs text-slate-600 dark:text-slate-300">수동 편집한 일정과 관심·응시예정·접수일·필기면제·취득 내역이 초기 공고 상태로 초기화됩니다.</p>
-      <div class="flex justify-end gap-2 text-xs">
-        <button type="button" onclick="closeResetConfirmModal()" class="px-3.5 py-2 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700">취소</button>
-        <button type="button" onclick="confirmFactoryReset()" class="px-3.5 py-2 rounded-xl font-bold bg-rose-600 text-white hover:bg-rose-700">초기화 실행</button>
-      </div>
-    </div>
-  </div>
+
 
   <!-- Toast Notification -->
   <div id="toastBox" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold shadow-lg flex items-center gap-2">
@@ -1179,7 +1029,7 @@
         writtenMethod: '한국표준협회 과정 이수 및 자격시험 평가',
         overview: '한국표준협회(KSA)가 운영하는 기업 ESG 경영 추진 및 공시 대응 등록민간자격입니다.',
         docApplyStart: '2027-02-15', docApplyEnd: '2027-03-15', docExamDate: '2027-03-23', docPassDate: '2027-04-05', finalPassDate: '2027-04-05',
-        isConfirmed: true, userMemo: '한국표준협회(KSAEDU) 일정 반영'
+        isConfirmed: false, userMemo: '한국표준협회 분기별 운영 주기 기반 예상 일정'
       },
       {
         id: 'env_ghg_auditor_2027', category: '민간', grade: '공공양성', baseCertName: '온실가스검증심사원(보)', name: '온실가스검증심사원(보) 양성·전형',
@@ -1276,7 +1126,7 @@
         selectedRoundIdx: 0,
         docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16',
         pracApplyStart: '2027-08-02', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11월 말', finalPassDate: '2028-01-14',
-        isConfirmed: true, userMemo: '국립환경인재개발원 공고 제2026-26호(2026.12.11) 시행계획 반영 · 실기 차수별 선착순 접수'
+        isConfirmed: false, userMemo: '2027 시행계획(제2026-26호) 기반 정기 주기 예상일정 (하반기 제26회 실기부터 GC 2종 무작위 배정)'
       },
       {
         id: 'pro_env_analyst_water_2027', category: '국가전문', grade: '전문자격', baseCertName: '수질환경측정분석사', name: '환경측정분석사 — 수질분야 (수질환경측정분석사)',
@@ -1293,7 +1143,7 @@
         selectedRoundIdx: 0,
         docApplyStart: '2027-05-03', docApplyEnd: '2027-05-14', docExamDate: '2027-06-19', docPassDate: '2027-07-16',
         pracApplyStart: '2027-08-03', pracApplyEnd: '2027-08-06', pracExamDate: '2027-08-21', pracExamNote: '작업형 8~11월 차수별 · 구술형 11월 말', finalPassDate: '2028-01-14',
-        isConfirmed: true, userMemo: '국립환경인재개발원 공고 제2026-26호(2026.12.11) 시행계획 반영 · 실기 차수별 선착순 접수'
+        isConfirmed: false, userMemo: '2027 시행계획(제2026-26호) 기반 정기 주기 예상일정 (하반기 제26회 실기부터 GC 2종 무작위 배정)'
       },
       {
         id: 'pro_eia_2027', category: '국가전문', grade: '전문자격', baseCertName: '환경영향평가사', name: '환경영향평가사',
@@ -1471,7 +1321,7 @@
           isCbtDoc: false,
           pracType: p[12],
           pracDetail: p[10] || '국가전문자격 2차(또는 단일) 본시험',
-          writtenSubjects: ['세부 과목은 큐넷(Q-Net) 자격별 시행계획 공고 참조 ([과목·개요 편집]에서 직접 메모 가능)'],
+          writtenSubjects: ['세부 과목은 큐넷(Q-Net) 자격별 시행계획 공고 참조'],
           writtenMethod: '국가전문자격 법령 기준 (1·2차 구분 자격은 통상 1차 합격 시 다음 회 시험에 한해 1차 면제)',
           overview: p[13],
           roundsData: null,
@@ -1504,7 +1354,7 @@
         var roundLabels = roundsData.map(function (r) { return r.roundLabel; }).join(' · ');
 
         var pracType = '필답형/작업형(공고참조)';
-        var pracDetail = '종목별 필답형·작업형·복합형 세부 방식은 큐넷 출제기준 참조 ([과목·개요 편집]에서 직접 메모 가능)';
+        var pracDetail = '종목별 필답형·작업형·복합형 세부 방식은 큐넷 출제기준 참조';
         var writtenMethod = 'CBT 객관식 4지 택일형 (과목당 40점·평균 60점 이상, 기능사는 총점 60점 이상)';
         if (series === 'PE') {
           pracType = '면접형(구술)';
@@ -1527,7 +1377,7 @@
           isCbtDoc: Boolean(first.isCbtDoc),
           pracType: pracType,
           pracDetail: pracDetail,
-          writtenSubjects: [fld + ' 직무분야 큐넷 출제기준 과목 ([과목·개요 편집]으로 내 과목 메모 가능)'],
+          writtenSubjects: [fld + ' 직무분야 큐넷 출제기준 과목'],
           writtenMethod: writtenMethod,
           overview: '한국산업인력공단(Q-Net)이 시행하는 [' + fld + '] 직무분야 ' + grade + ' 등급 국가기술자격입니다. 당해 시행 회차(' + roundLabels + ')가 모두 반영되어 있습니다.',
           roundsData: roundsData,
@@ -1563,10 +1413,25 @@
     }
 
     function getEffectiveItemForYear(item, targetYear) {
-      if (targetYear === 2027 || String(item.id).indexOf('user_') === 0) {
-        return item;
-      }
       var copy = JSON.parse(JSON.stringify(item));
+      if (targetYear === 2027) {
+        return copy;
+      }
+      if (Array.isArray(copy.roundsData)) {
+        copy.roundsData = copy.roundsData.map(function (r) {
+          var rc = JSON.parse(JSON.stringify(r));
+          rc.docApplyStart = shiftYmdToTargetYear(rc.docApplyStart, targetYear);
+          rc.docApplyEnd = shiftYmdToTargetYear(rc.docApplyEnd, targetYear);
+          rc.docExamDate = shiftYmdToTargetYear(rc.docExamDate, targetYear);
+          rc.docExamEnd = shiftYmdToTargetYear(rc.docExamEnd, targetYear);
+          rc.docPassDate = shiftYmdToTargetYear(rc.docPassDate, targetYear);
+          rc.pracApplyStart = shiftYmdToTargetYear(rc.pracApplyStart, targetYear);
+          rc.pracApplyEnd = shiftYmdToTargetYear(rc.pracApplyEnd, targetYear);
+          rc.pracExamDate = shiftYmdToTargetYear(rc.pracExamDate, targetYear);
+          rc.finalPassDate = shiftYmdToTargetYear(rc.finalPassDate, targetYear);
+          return rc;
+        });
+      }
       copy.docApplyStart = shiftYmdToTargetYear(copy.docApplyStart, targetYear);
       copy.docApplyEnd = shiftYmdToTargetYear(copy.docApplyEnd, targetYear);
       copy.docExamDate = shiftYmdToTargetYear(copy.docExamDate, targetYear);
@@ -1583,7 +1448,6 @@
     var appState = {
       targetYear: getAutoDefaultYear(),
       activeTab: 'timeline',
-      bookmarkSubView: 'PLANNED', // 'PLANNED' vs 'INTEREST'
       viewMode: 'card',
       categoryFilter: 'ALL',
       statusFilter: 'ALL',
@@ -1592,11 +1456,10 @@
       renderLimit: 25,
       darkMode: false,
       activeExemptSubjectName: '',
-      interests: ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'], // ★ 관심 체크
-      planned: ['qnet_air_eng', 'kins_ri_2027'], // ✓ 실제 시험응시 예정
+      interests: ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'], // ★ 관심종목
+      planned: ['qnet_air_eng', 'kins_ri_2027'], // ✓ 응시종목
+      selectedRounds: {}, // { [certId]: roundIdx } — 회차 선택만 가볍게 보관해 예상→확정 동기화 시 항상 최신 공고 반영!
       bookedDates: {}, // { [certId]: { docDate, pracDate, memo } }
-      customOverrides: {}, // { [certId]: modifiedItem }
-      userAddedSchedules: [],
       removedForecastIds: [],
       exemptSubjects: [],
       passedCerts: [],
@@ -1609,18 +1472,36 @@
     function safeGetStorage(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
     function safeSetStorage(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 
+    function applyRoundIndexToItem(item, roundIdx) {
+      if (!Array.isArray(item.roundsData) || !item.roundsData[roundIdx]) return item;
+      var r = item.roundsData[roundIdx];
+      item.selectedRoundIdx = roundIdx;
+      item.round = r.roundLabel + (item.annualRoundsText ? ' (' + item.annualRoundsText + ')' : '');
+      item.isCbtDoc = Boolean(r.isCbtDoc);
+      item.docApplyStart = r.docApplyStart || null;
+      item.docApplyEnd = r.docApplyEnd || null;
+      item.docExamDate = r.docExamDate || null;
+      item.docExamEnd = r.docExamEnd || null;
+      item.docPassDate = r.docPassDate || null;
+      item.pracApplyStart = r.pracApplyStart || null;
+      item.pracApplyEnd = r.pracApplyEnd || null;
+      item.pracExamDate = r.pracExamDate || null;
+      item.pracExamNote = r.pracExamNote || null;
+      item.finalPassDate = r.finalPassDate || r.docPassDate || null;
+      return item;
+    }
+
     function rebuildWorkingSchedules() {
       var merged = [];
-      appState.userAddedSchedules.forEach(function (u) {
-        if (appState.removedForecastIds.indexOf(u.id) === -1) merged.push(cloneDeep(u));
-      });
       BASE_CATALOG_CACHE.forEach(function (base) {
-        if (appState.removedForecastIds.indexOf(base.id) !== -1) return;
-        if (appState.customOverrides[base.id]) {
-          merged.push(cloneDeep(appState.customOverrides[base.id]));
-        } else {
-          merged.push(getEffectiveItemForYear(base, appState.targetYear));
+        // 만약 예전에 예상공고여서 제외했더라도 새 동기화에서 확정공고(base.isConfirmed)로 승격되었다면 자동 복원하여 최신 확정 일정 보장!
+        if (!base.isConfirmed && appState.removedForecastIds.indexOf(base.id) !== -1) return;
+        var item = getEffectiveItemForYear(base, appState.targetYear);
+        var savedIdx = appState.selectedRounds[base.id];
+        if (typeof savedIdx === 'number') {
+          applyRoundIndexToItem(item, savedIdx);
         }
+        merged.push(item);
       });
       return merged;
     }
@@ -1643,8 +1524,15 @@
         appState.interests = Array.isArray(loaded.interests) ? loaded.interests : appState.interests;
         appState.planned = Array.isArray(loaded.planned) ? loaded.planned : appState.planned;
         appState.bookedDates = loaded.bookedDates || {};
-        appState.customOverrides = loaded.customOverrides || {};
-        appState.userAddedSchedules = Array.isArray(loaded.userAddedSchedules) ? loaded.userAddedSchedules : [];
+        appState.selectedRounds = loaded.selectedRounds || {};
+        if (loaded.customOverrides && typeof loaded.customOverrides === 'object') {
+          Object.keys(loaded.customOverrides).forEach(function (cid) {
+            var ov = loaded.customOverrides[cid];
+            if (ov && typeof ov.selectedRoundIdx === 'number' && typeof appState.selectedRounds[cid] !== 'number') {
+              appState.selectedRounds[cid] = ov.selectedRoundIdx;
+            }
+          });
+        }
         appState.removedForecastIds = Array.isArray(loaded.removedForecastIds) ? loaded.removedForecastIds : [];
         appState.exemptSubjects = Array.isArray(loaded.exemptSubjects) ? loaded.exemptSubjects.map(function (ex) {
           var normGrp = normalizeExemptGroupCode(ex.group, ex.name);
@@ -1707,9 +1595,8 @@
         targetYear: appState.targetYear,
         interests: appState.interests,
         planned: appState.planned,
+        selectedRounds: appState.selectedRounds,
         bookedDates: appState.bookedDates,
-        customOverrides: appState.customOverrides,
-        userAddedSchedules: appState.userAddedSchedules,
         removedForecastIds: appState.removedForecastIds,
         exemptSubjects: appState.exemptSubjects,
         passedCerts: appState.passedCerts,
@@ -1757,25 +1644,11 @@
       if (el) el.classList.add('hidden');
     }
 
-    function openInterestSubView() {
-      appState.bookmarkSubView = 'INTEREST';
-      switchTab('bookmarks');
-    }
-
-    function openPlannedSubView() {
-      appState.bookmarkSubView = 'PLANNED';
-      switchTab('bookmarks');
-    }
-
-    function setBookmarkSubView(mode) {
-      appState.bookmarkSubView = mode;
-      renderBookmarksTab();
-    }
-
     function switchTab(tabName) {
       if (tabName === 'github') tabName = 'passed';
+      if (tabName === 'bookmarks') tabName = 'planned';
       appState.activeTab = tabName;
-      var tabs = ['timeline', 'bookmarks', 'editor', 'exemption', 'passed'];
+      var tabs = ['timeline', 'interests', 'planned', 'exemption', 'passed'];
       tabs.forEach(function (t) {
         var sec = document.getElementById('tab-' + t);
         if (sec) {
@@ -1993,10 +1866,17 @@
       document.getElementById('statTotalCount').textContent = activeSchedules.length + '건';
       document.getElementById('statInterestSub').textContent = '★ 관심 ' + validInterests.length + '건';
 
+      var topIntEl = document.getElementById('topInterestCount');
+      var botIntEl = document.getElementById('bottomInterestCount');
+      if (topIntEl) topIntEl.textContent = String(validInterests.length);
+      if (botIntEl) botIntEl.textContent = String(validInterests.length);
+
       // Box 2: 시험응시 예정 종목 OO건 (중복 없을 때는 옆 녹색 글씨 완전히 숨김! 실제 중복 시에만 경고 배지 노출)
       document.getElementById('statPlannedCount').textContent = validPlanned.length + '건';
-      document.getElementById('topBookmarkCount').textContent = String(validPlanned.length);
-      document.getElementById('bottomBookmarkCount').textContent = String(validPlanned.length);
+      var topPlanEl = document.getElementById('topPlannedCount');
+      var botPlanEl = document.getElementById('bottomPlannedCount');
+      if (topPlanEl) topPlanEl.textContent = String(validPlanned.length);
+      if (botPlanEl) botPlanEl.textContent = String(validPlanned.length);
 
       var cBadge = document.getElementById('statConflictBadge');
       if (plannedConflicts.conflicts.length > 0) {
@@ -2013,8 +1893,7 @@
       // Box 4: 취득 완료 자격증
       document.getElementById('statPassedCount').textContent = appState.passedCerts.length + '건';
 
-      var cancCountEl = document.getElementById('headerCancelledCount');
-      if (cancCountEl) cancCountEl.textContent = String(appState.cancelledRecords.length);
+
 
       var hiddenCount = WORKING_SCHEDULES.length - activeSchedules.length;
       var noticeEl = document.getElementById('hiddenAcquiredNotice');
@@ -2060,28 +1939,31 @@
     }
 
     function selectCardRound(certId, roundIdx) {
-      var item = WORKING_SCHEDULES.find(function (s) { return s.id === certId; });
-      if (!item || !Array.isArray(item.roundsData) || !item.roundsData[roundIdx]) return;
-      var r = getEffectiveItemForYear(item.roundsData[roundIdx], appState.targetYear);
-      item.selectedRoundIdx = roundIdx;
-      item.round = r.roundLabel + (item.annualRoundsText ? ' (' + item.annualRoundsText + ')' : '');
-      item.isCbtDoc = Boolean(r.isCbtDoc);
-      item.docApplyStart = r.docApplyStart || null;
-      item.docApplyEnd = r.docApplyEnd || null;
-      item.docExamDate = r.docExamDate || null;
-      item.docExamEnd = r.docExamEnd || null;
-      item.docPassDate = r.docPassDate || null;
-      item.pracApplyStart = r.pracApplyStart || null;
-      item.pracApplyEnd = r.pracApplyEnd || null;
-      item.pracExamDate = r.pracExamDate || null;
-      item.pracExamNote = r.pracExamNote || null;
-      item.finalPassDate = r.finalPassDate || r.docPassDate || null;
-      appState.customOverrides[certId] = cloneDeep(item);
+      appState.selectedRounds[certId] = roundIdx;
+      WORKING_SCHEDULES = rebuildWorkingSchedules();
       persistState();
       renderAll();
     }
 
-    function buildScheduleCardHtml(item, conflictIds) {
+    function setInlineWrittenDate(certId, ymdVal) {
+      var prev = appState.bookedDates[certId] || {};
+      var cleaned = (ymdVal || '').trim() || null;
+      if (!cleaned && !prev.pracDate && !prev.memo) {
+        delete appState.bookedDates[certId];
+        showToast('지정했던 필기 응시일을 해제했습니다.');
+      } else {
+        appState.bookedDates[certId] = {
+          docDate: cleaned,
+          pracDate: prev.pracDate || null,
+          memo: prev.memo || ''
+        };
+        if (cleaned) showToast('내 필기시험 응시일(' + cleaned + ')이 지정되었습니다.');
+      }
+      persistState();
+      renderAll();
+    }
+
+    function buildScheduleCardHtml(item, conflictIds, cardContext) {
       var isInterest = appState.interests.indexOf(item.id) !== -1;
       var isPlanned = appState.planned.indexOf(item.id) !== -1;
       var eff = getEffectiveExamDates(item);
@@ -2152,6 +2034,28 @@
           '</div>';
       }
 
+      var inlineWrittenPickerHtml = '';
+      if (cardContext === 'PLANNED') {
+        var hasCbtWindow = Boolean(item.isCbtDoc && item.docExamDate && item.docExamEnd);
+        var minAttr = hasCbtWindow ? (' min="' + escapeHtml(item.docExamDate) + '" max="' + escapeHtml(item.docExamEnd) + '"') : '';
+        var windowText = hasCbtWindow
+          ? ('CBT 선택 가능 기간: ' + escapeHtml(item.docExamDate) + ' ~ ' + escapeHtml(item.docExamEnd))
+          : ('공고 필기/본시험일: ' + escapeHtml(item.docExamDate || '-'));
+        inlineWrittenPickerHtml =
+          '<div class="p-3 rounded-xl bg-brand-50/80 dark:bg-blue-950/40 border border-brand-200 dark:border-blue-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
+            '<div>' +
+              '<div class="font-extrabold text-brand-700 dark:text-blue-300">내 필기시험 응시일 직접 지정</div>' +
+              '<div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">' + windowText + '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<input type="date" aria-label="내 필기시험 응시일 선택" value="' + escapeHtml(eff.bookedDocDate || '') + '"' + minAttr + ' onchange="setInlineWrittenDate(\'' + item.id + '\', this.value)" class="px-2.5 py-1.5 rounded-lg border border-brand-300 dark:border-blue-700 bg-white dark:bg-slate-800 font-bold text-slate-900 dark:text-white" />' +
+              (eff.bookedDocDate
+                ? '<button type="button" onclick="setInlineWrittenDate(\'' + item.id + '\', \'\')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-300 font-bold">초기화</button>'
+                : '') +
+            '</div>' +
+          '</div>';
+      }
+
       var bookedInfoLine = eff.bookedMemo
         ? '<p class="text-xs text-brand-700 dark:text-blue-300 bg-brand-50/70 dark:bg-blue-950/40 px-3 py-1.5 rounded-lg font-semibold">📌 내 접수 메모: ' + escapeHtml(eff.bookedMemo) + '</p>'
         : '';
@@ -2205,6 +2109,7 @@
             pracRowHtml +
           '</div>' +
 
+          inlineWrittenPickerHtml +
           bookedInfoLine +
           (item.userMemo ? '<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/40 px-3 py-1.5 rounded-lg border-l-2 border-brand-500">' + escapeHtml(item.userMemo) + '</p>' : '') +
 
@@ -2212,11 +2117,10 @@
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<button type="button" onclick="downloadSingleICS(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-naver hover:opacity-95 text-white transition">N 네이버(.ics)</button>' +
               '<button type="button" onclick="openGoogleCalendar(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-brand-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition">G 구글캘린더</button>' +
-              '<button type="button" onclick="openBookedDateModal(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">' + (eff.bookedDocDate || eff.bookedPracDate ? '접수일 변경' : '접수일 지정') + '</button>' +
+              '<button type="button" onclick="openBookedDateModal(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">' + (eff.bookedDocDate || eff.bookedPracDate ? '실기일·메모 변경' : '실기일·메모 지정') + '</button>' +
             '</div>' +
             '<div class="flex items-center gap-1.5">' +
               forecastCancelBtn +
-              '<button type="button" onclick="loadScheduleIntoEditor(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">일정 수정</button>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -2297,65 +2201,84 @@
       }
     }
 
-    function renderBookmarksTab() {
-      var container = document.getElementById('bookmarksContainer');
-      var alertBox = document.getElementById('conflictAlertContainer');
+    function renderInterestsTab() {
+      var container = document.getElementById('interestsContainer');
+      var alertBox = document.getElementById('interestConflictContainer');
       if (!container || !alertBox) return;
 
       var activeList = getActiveUnacquiredSchedules();
-      var plannedItems = activeList.filter(function (s) { return appState.planned.indexOf(s.id) !== -1; });
       var interestItems = activeList.filter(function (s) { return appState.interests.indexOf(s.id) !== -1; });
+      var countEl = document.getElementById('subCountInterest');
+      if (countEl) countEl.textContent = String(interestItems.length);
 
-      document.getElementById('subCountPlanned').textContent = String(plannedItems.length);
-      document.getElementById('subCountInterest').textContent = String(interestItems.length);
-
-      var btnP = document.getElementById('subBtnPlanned');
-      var btnI = document.getElementById('subBtnInterest');
-      if (appState.bookmarkSubView === 'PLANNED') {
-        btnP.className = 'px-3.5 py-2 rounded-xl font-bold bg-brand-600 text-white';
-        btnI.className = 'px-3.5 py-2 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
-      } else {
-        btnI.className = 'px-3.5 py-2 rounded-xl font-bold bg-amber-500 text-white';
-        btnP.className = 'px-3.5 py-2 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
-      }
-
-      var targetIds = appState.bookmarkSubView === 'PLANNED' ? appState.planned : appState.interests;
-      var targetItems = appState.bookmarkSubView === 'PLANNED' ? plannedItems : interestItems;
-      var conflictInfo = detectConflictsForIdList(targetIds);
-
+      var conflictInfo = detectConflictsForIdList(appState.interests);
       if (conflictInfo.conflicts.length > 0) {
         alertBox.classList.remove('hidden');
-        var headerText = appState.bookmarkSubView === 'PLANNED'
-          ? '⚠ 시험응시 예정 종목 간 실제 시험일(필답형 실기 또는 내 확정 접수일) 중복 (' + conflictInfo.conflicts.length + '건)'
-          : '💡 관심 후보 종목 간 필답형 실기/본시험 일정 겹침 참고 (' + conflictInfo.conflicts.length + '건 — 응시 가능한 종목만 [✓ 응시예정]으로 선택하세요)';
         alertBox.innerHTML =
-          '<div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 space-y-1.5">' +
-            '<div class="font-extrabold text-rose-700 dark:text-rose-300">' + headerText + '</div>' +
+          '<div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1.5">' +
+            '<div class="font-extrabold text-amber-800 dark:text-amber-300">💡 관심종목 후보 간 동시 시행일 겹침 참고 (' + conflictInfo.conflicts.length + '건 — 실제 치를 종목만 [+ 응시예정]을 눌러 3. 응시종목으로 넘기세요)</div>' +
             conflictInfo.conflicts.map(function (c) {
               var names = c.entries.map(function (e) { return e.name + '(' + e.type + ')'; }).join(' ↔ ');
               return '<div>• <strong>' + escapeHtml(c.date) + '</strong>: ' + escapeHtml(names) + '</div>';
             }).join('') +
-            '<div class="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">* 기간 중 날짜를 자유롭게 고르는 CBT 필기시험은 중복으로 잡지 않으며, [접수일 지정]에서 내가 고른 날짜가 같을 때만 경고합니다.</div>' +
           '</div>';
       } else {
         alertBox.classList.add('hidden');
         alertBox.innerHTML = '';
       }
 
-      if (targetItems.length === 0) {
-        var emptyTitle = appState.bookmarkSubView === 'PLANNED'
-          ? '아직 실제 응시하기로 확정한 [시험응시 예정 종목]이 없습니다.'
-          : '체크해 둔 [관심 종목] 후보가 없습니다.';
+      if (interestItems.length === 0) {
         container.innerHTML =
           '<div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-700 space-y-2">' +
-            '<div class="text-sm font-bold text-slate-700 dark:text-slate-200">' + emptyTitle + '</div>' +
-            '<p class="text-xs text-slate-500 dark:text-slate-400">[1. 종합검색] 또는 관심 후보군에서 실제로 응시할 종목의 [+ 응시예정] 버튼을 눌러 확정해 보세요.</p>' +
+            '<div class="text-sm font-bold text-slate-700 dark:text-slate-200">체크해 둔 관심종목이 없습니다.</div>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400">[1. 종합검색]에서 관심 있는 자격증의 [☆ 관심] 버튼을 눌러 후보로 담아 보세요.</p>' +
           '</div>';
         return;
       }
 
-      container.innerHTML = targetItems.map(function (item) {
-        return buildScheduleCardHtml(item, conflictInfo.conflictIds);
+      container.innerHTML = interestItems.map(function (item) {
+        return buildScheduleCardHtml(item, conflictInfo.conflictIds, 'INTEREST');
+      }).join('');
+    }
+
+    function renderPlannedTab() {
+      var container = document.getElementById('plannedContainer');
+      var alertBox = document.getElementById('plannedConflictContainer');
+      if (!container || !alertBox) return;
+
+      var activeList = getActiveUnacquiredSchedules();
+      var plannedItems = activeList.filter(function (s) { return appState.planned.indexOf(s.id) !== -1; });
+      var countEl = document.getElementById('subCountPlanned');
+      if (countEl) countEl.textContent = String(plannedItems.length);
+
+      var conflictInfo = detectConflictsForIdList(appState.planned);
+      if (conflictInfo.conflicts.length > 0) {
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML =
+          '<div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200 space-y-1.5">' +
+            '<div class="font-extrabold text-rose-700 dark:text-rose-300">⚠ 응시종목 간 시험일(필답형 실기 또는 내가 지정한 필기/실기일) 중복 (' + conflictInfo.conflicts.length + '건)</div>' +
+            conflictInfo.conflicts.map(function (c) {
+              var names = c.entries.map(function (e) { return e.name + '(' + e.type + ')'; }).join(' ↔ ');
+              return '<div>• <strong>' + escapeHtml(c.date) + '</strong>: ' + escapeHtml(names) + '</div>';
+            }).join('') +
+            '<div class="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">* CBT 필기시험은 기간 중 날짜를 다르게 지정하면 중복되지 않으며, 내가 직접 지정한 응시일이 같을 때만 경고합니다.</div>' +
+          '</div>';
+      } else {
+        alertBox.classList.add('hidden');
+        alertBox.innerHTML = '';
+      }
+
+      if (plannedItems.length === 0) {
+        container.innerHTML =
+          '<div class="bg-white dark:bg-slate-800 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-700 space-y-2">' +
+            '<div class="text-sm font-bold text-slate-700 dark:text-slate-200">아직 선택한 응시종목이 없습니다.</div>' +
+            '<p class="text-xs text-slate-500 dark:text-slate-400">[1. 종합검색] 또는 [2. 관심종목]에서 실제로 치를 시험의 [+ 응시예정] 버튼을 눌러 추가해 보세요.</p>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = plannedItems.map(function (item) {
+        return buildScheduleCardHtml(item, conflictInfo.conflictIds, 'PLANNED');
       }).join('');
     }
 
@@ -2464,7 +2387,7 @@
         ? '<ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-200 font-medium">' +
             item.writtenSubjects.map(function (sub) { return '<li>' + escapeHtml(sub) + '</li>'; }).join('') +
           '</ol>'
-        : '<div class="text-slate-500">세부 과목 미입력 ([과목·개요 편집]에서 직접 추가 가능)</div>';
+        : '<div class="text-slate-500">세부 과목은 주관기관 시행공고문을 참조하세요.</div>';
 
       var roundsTableHtml = '';
       if (Array.isArray(item.roundsData) && item.roundsData.length > 0) {
@@ -2497,7 +2420,7 @@
       document.getElementById('detailModalBody').innerHTML =
         '<div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-1">' +
           '<div class="font-extrabold text-slate-900 dark:text-white">종목 개요 및 수행직무</div>' +
-          '<p class="text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(item.overview || '상세 직무 개요를 [과목·개요 편집]에서 추가할 수 있습니다.') + '</p>' +
+          '<p class="text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(item.overview || '주관기관 자격 개요를 참조하세요.') + '</p>' +
         '</div>' +
         '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
           '<div class="p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/50 space-y-1.5">' +
@@ -2514,7 +2437,6 @@
         roundsTableHtml;
 
       document.getElementById('detailMarkAcquiredBtn').onclick = function () { quickMarkCertAcquired(item.id); };
-      document.getElementById('detailEditSubjectsBtn').onclick = function () { closeCertDetailModal(); loadScheduleIntoEditor(item.id); };
       document.getElementById('certDetailModal').classList.remove('hidden');
     }
 
@@ -2714,153 +2636,6 @@
         btnCard.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition';
       }
       renderTimelineTab();
-    }
-
-    // Editor CRUD
-    function loadScheduleIntoEditor(id) {
-      var item = WORKING_SCHEDULES.find(function (s) { return s.id === id; });
-      if (!item) return;
-      switchTab('editor');
-      document.getElementById('editorFormTitle').textContent = '종목 정보 및 일정 수정: ' + item.name;
-      document.getElementById('formCertId').value = item.id;
-      document.getElementById('formCategory').value = item.category;
-      document.getElementById('formName').value = item.name;
-      document.getElementById('formRound').value = item.round || '';
-      document.getElementById('formAgency').value = item.agency || '';
-      var pSel = document.getElementById('formPracType');
-      pSel.value = ['필답형', '복합형(필답+작업)', '작업형', '면접형(구술)', '단일시험(실기없음)'].indexOf(item.pracType) !== -1 ? item.pracType : '필답형';
-      document.getElementById('formAnnualRounds').value = item.annualRoundsText || '';
-      document.getElementById('formWrittenSubjects').value = Array.isArray(item.writtenSubjects) ? item.writtenSubjects.join(', ') : '';
-      document.getElementById('formOverview').value = item.overview || '';
-      document.getElementById('formDocApplyStart').value = item.docApplyStart || '';
-      document.getElementById('formDocApplyEnd').value = item.docApplyEnd || '';
-      document.getElementById('formDocExamDate').value = item.docExamDate || '';
-      document.getElementById('formDocPassDate').value = item.docPassDate || '';
-      document.getElementById('formPracApplyStart').value = item.pracApplyStart || '';
-      document.getElementById('formPracApplyEnd').value = item.pracApplyEnd || '';
-      document.getElementById('formPracExamDate').value = item.pracExamDate || '';
-      document.getElementById('formFinalPassDate').value = item.finalPassDate || '';
-      document.getElementById('formMemo').value = item.userMemo || '';
-      document.getElementById('formIsConfirmed').checked = Boolean(item.isConfirmed);
-      document.getElementById('formInterest').checked = appState.interests.indexOf(item.id) !== -1;
-      document.getElementById('formPlanned').checked = appState.planned.indexOf(item.id) !== -1;
-      if (String(item.id).indexOf('user_') === 0) document.getElementById('deleteScheduleBtn').classList.remove('hidden');
-      else document.getElementById('deleteScheduleBtn').classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetScheduleForm() {
-      document.getElementById('editorFormTitle').textContent = '새 자격증 시험 일정 추가 / 종목 상세 정보 편집';
-      document.getElementById('formCertId').value = '';
-      document.getElementById('formName').value = '';
-      document.getElementById('formRound').value = '';
-      document.getElementById('formAgency').value = '';
-      document.getElementById('formPracType').value = '필답형';
-      document.getElementById('formAnnualRounds').value = '';
-      document.getElementById('formWrittenSubjects').value = '';
-      document.getElementById('formOverview').value = '';
-      document.getElementById('formDocApplyStart').value = '';
-      document.getElementById('formDocApplyEnd').value = '';
-      document.getElementById('formDocExamDate').value = '';
-      document.getElementById('formDocPassDate').value = '';
-      document.getElementById('formPracApplyStart').value = '';
-      document.getElementById('formPracApplyEnd').value = '';
-      document.getElementById('formPracExamDate').value = '';
-      document.getElementById('formFinalPassDate').value = '';
-      document.getElementById('formMemo').value = '';
-      document.getElementById('formIsConfirmed').checked = true;
-      document.getElementById('formInterest').checked = true;
-      document.getElementById('formPlanned').checked = false;
-      document.getElementById('deleteScheduleBtn').classList.add('hidden');
-    }
-
-    function saveScheduleForm() {
-      var id = document.getElementById('formCertId').value;
-      var name = document.getElementById('formName').value.trim();
-      var round = document.getElementById('formRound').value.trim() || (appState.targetYear + '년');
-      var docApplyStart = document.getElementById('formDocApplyStart').value;
-      var docExamDate = document.getElementById('formDocExamDate').value;
-
-      if (!name || !docApplyStart || !docExamDate) {
-        showToast('자격증명, 접수 시작일, 필기/본시험일은 필수입니다.');
-        return;
-      }
-
-      var rawSubjects = document.getElementById('formWrittenSubjects').value.trim();
-      var subjectArr = rawSubjects ? rawSubjects.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
-
-      var prev = WORKING_SCHEDULES.find(function (s) { return s.id === id; });
-
-      var record = {
-        id: id || ('user_' + Date.now()),
-        category: document.getElementById('formCategory').value,
-        grade: prev && prev.grade ? prev.grade : '',
-        baseCertName: name,
-        name: name,
-        agency: document.getElementById('formAgency').value.trim() || '사용자 등록',
-        round: round,
-        annualRoundsText: document.getElementById('formAnnualRounds').value.trim() || round,
-        isCbtDoc: prev ? Boolean(prev.isCbtDoc) : false,
-        pracType: document.getElementById('formPracType').value,
-        pracDetail: prev && prev.pracDetail && prev.pracType === document.getElementById('formPracType').value ? prev.pracDetail : document.getElementById('formPracType').value,
-        writtenSubjects: subjectArr,
-        writtenMethod: prev && prev.writtenMethod ? prev.writtenMethod : '',
-        overview: document.getElementById('formOverview').value.trim(),
-        roundsData: prev && prev.roundsData ? prev.roundsData : null,
-        selectedRoundIdx: prev && typeof prev.selectedRoundIdx === 'number' ? prev.selectedRoundIdx : 0,
-        docApplyStart: docApplyStart,
-        docApplyEnd: document.getElementById('formDocApplyEnd').value || null,
-        docExamDate: docExamDate,
-        docExamEnd: prev ? prev.docExamEnd : null,
-        docPassDate: document.getElementById('formDocPassDate').value || null,
-        pracApplyStart: document.getElementById('formPracApplyStart').value || null,
-        pracApplyEnd: document.getElementById('formPracApplyEnd').value || null,
-        pracExamDate: document.getElementById('formPracExamDate').value || null,
-        pracExamNote: null,
-        finalPassDate: document.getElementById('formFinalPassDate').value || document.getElementById('formDocPassDate').value || null,
-        isConfirmed: document.getElementById('formIsConfirmed').checked,
-        userMemo: document.getElementById('formMemo').value.trim()
-      };
-
-      if (!id || String(record.id).indexOf('user_') === 0) {
-        var uIdx = appState.userAddedSchedules.findIndex(function (u) { return u.id === record.id; });
-        if (uIdx >= 0) appState.userAddedSchedules[uIdx] = record;
-        else appState.userAddedSchedules.unshift(record);
-      } else {
-        appState.customOverrides[record.id] = record;
-      }
-
-      var wantIn = document.getElementById('formInterest').checked;
-      var wantPl = document.getElementById('formPlanned').checked;
-      if (wantPl) wantIn = true;
-
-      var inIdx = appState.interests.indexOf(record.id);
-      if (wantIn && inIdx === -1) appState.interests.push(record.id);
-      if (!wantIn && inIdx >= 0) appState.interests.splice(inIdx, 1);
-
-      var plIdx = appState.planned.indexOf(record.id);
-      if (wantPl && plIdx === -1) appState.planned.push(record.id);
-      if (!wantPl && plIdx >= 0) appState.planned.splice(plIdx, 1);
-
-      WORKING_SCHEDULES = rebuildWorkingSchedules();
-      persistState();
-      resetScheduleForm();
-      renderAll();
-      switchTab('timeline');
-      showToast('저장되었습니다.');
-    }
-
-    function deleteEditingSchedule() {
-      var id = document.getElementById('formCertId').value;
-      if (!id) return;
-      appState.userAddedSchedules = appState.userAddedSchedules.filter(function (s) { return s.id !== id; });
-      appState.interests = appState.interests.filter(function (b) { return b !== id; });
-      appState.planned = appState.planned.filter(function (b) { return b !== id; });
-      WORKING_SCHEDULES = rebuildWorkingSchedules();
-      persistState();
-      resetScheduleForm();
-      renderAll();
-      showToast('삭제했습니다.');
     }
 
     // Calendar (.ics & Google Calendar — Honors User-Booked Exam Dates!)
@@ -3127,7 +2902,20 @@
         return;
       }
       var todayYmd = getTodayYmd();
-      box.innerHTML = appState.exemptSubjects.map(function (ex) {
+      var sortedExempts = appState.exemptSubjects.slice().sort(function (a, b) {
+        var ra = diffDaysFromToday(a.expiryDate);
+        var rb = diffDaysFromToday(b.expiryDate);
+        var va = ra !== null && ra >= 0;
+        var vb = rb !== null && rb >= 0;
+        // 유효기간이 남은 과목을 상단에 두되, 남은 D-day가 작은(임박한) 종목부터 상단 -> 많이 남은 종목이 하단으로 배치
+        if (va !== vb) return va ? -1 : 1;
+        if (va && vb) {
+          if (ra !== rb) return ra - rb;
+          return String(a.expiryDate || '').localeCompare(String(b.expiryDate || ''));
+        }
+        return (rb || 0) - (ra || 0);
+      });
+      box.innerHTML = sortedExempts.map(function (ex) {
         var isValid = ex.expiryDate >= todayYmd;
         var remainDays = diffDaysFromToday(ex.expiryDate);
         var dLabel = remainDays === 0 ? 'D-Day' : ('D-' + remainDays);
@@ -3555,7 +3343,16 @@
         box.innerHTML = '<div class="text-xs text-slate-500 dark:text-slate-400 py-4 text-center">등록된 취득 완료 자격증이 없습니다.</div>';
         return;
       }
-      box.innerHTML = appState.passedCerts.map(function (c) {
+      var sortedPassed = appState.passedCerts.slice().sort(function (a, b) {
+        var da = String(a.date || '').trim();
+        var db = String(b.date || '').trim();
+        // 최근 취득일이 상단 -> 과거 취득일이 하단 (취득일 미입력 항목은 맨 아래)
+        if (da && db && da !== db) return db.localeCompare(da);
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        return 0;
+      });
+      box.innerHTML = sortedPassed.map(function (c) {
         var naverBtnHtml = isNaverCertEligible(c)
           ? '<button type="button" onclick="openNaverCertApp(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-naver hover:opacity-95 text-white font-extrabold text-xs flex items-center gap-1 shadow-sm whitespace-nowrap transition" title="휴대폰 네이버앱 자격증 인증 페이지로 바로 이동">' +
               '<span class="font-black">N</span>' +
@@ -3584,7 +3381,8 @@
     function renderAll() {
       renderStatsStrip();
       renderTimelineTab();
-      renderBookmarksTab();
+      renderInterestsTab();
+      renderPlannedTab();
       renderMyExemptList();
       renderPassedList();
       refreshIcons();
@@ -3592,25 +3390,6 @@
 
     function openNaverGuideModal() { document.getElementById('naverGuideModal').classList.remove('hidden'); }
     function closeNaverGuideModal() { document.getElementById('naverGuideModal').classList.add('hidden'); }
-    function openResetConfirmModal() { document.getElementById('resetConfirmModal').classList.remove('hidden'); }
-    function closeResetConfirmModal() { document.getElementById('resetConfirmModal').classList.add('hidden'); }
-
-    function confirmFactoryReset() {
-      appState.interests = ['qnet_air_eng', 'qnet_water_eng', 'kins_ri_2027', 'qnet_landscape_eng'];
-      appState.planned = ['qnet_air_eng', 'kins_ri_2027'];
-      appState.bookedDates = {};
-      appState.customOverrides = {};
-      appState.userAddedSchedules = [];
-      appState.removedForecastIds = [];
-      appState.exemptSubjects = [];
-      appState.passedCerts = [];
-      appState.cancelledRecords = cloneDeep(DEFAULT_CANCELLED_RECORDS);
-      WORKING_SCHEDULES = rebuildWorkingSchedules();
-      persistState('초기화 완료');
-      closeResetConfirmModal();
-      renderAll();
-      showToast('초기화했습니다.');
-    }
 
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
