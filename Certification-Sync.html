@@ -332,17 +332,12 @@
          TAB 3: 응시종목 (실제 시험응시 예정 확정 종목 + CBT 필기시험일 직접 지정)
          ========================================================= -->
     <section id="tab-planned" class="hidden space-y-3.5">
-      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">응시종목 관리 (<span id="subCountPlanned">0</span>건)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">실제 응시하기로 체크한 종목 목록입니다. 큐넷 기사·산업기사 등 CBT 필기시험은 각 카드의 <strong>[내 필기시험 응시일 직접 지정]</strong>에서 내가 접수한 날짜를 바로 선택할 수 있습니다.</p>
-        </div>
-        <div class="shrink-0">
-          <button type="button" onclick="exportAllPlannedICS()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-naver hover:opacity-95 text-white shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>응시종목 일괄 .ics 다운로드</span>
-          </button>
-        </div>
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white whitespace-nowrap">응시종목 관리 (<span id="subCountPlanned">0</span>건)</h2>
+        <button type="button" onclick="exportAllPlannedICS()" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold bg-naver hover:opacity-95 text-white shadow-sm inline-flex items-center gap-1.5 transition whitespace-nowrap">
+          <span class="font-black">N</span>
+          <span>캘린더 일괄 다운로드</span>
+        </button>
       </div>
 
       <div id="plannedConflictContainer" class="hidden"></div>
@@ -519,28 +514,19 @@
     </div>
   </div>
 
-  <!-- MODAL 3: 예상공고 → 당해/회차 미시행 제외 처리 입력 모달 -->
-  <div id="moveToCancelModal" onclick="handleModalBackdropClick(event, closeMoveToCancelModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-700 shadow-xl space-y-4 text-xs">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">예상공고 미시행 제외 및 사유 기록</h3>
-        <button type="button" onclick="closeMoveToCancelModal()" class="text-slate-400 hover:text-slate-600 font-bold px-1.5">✕</button>
+  <!-- MODAL 3: 응시종목 필수 확인 알림 모달 (필기시험일 미지정 안내 및 주요 시험 이슈 공지) -->
+  <div id="examAlertModal" onclick="handleModalBackdropClick(event, closeExamAlertModal)" class="modal-backdrop-smooth hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 border border-rose-200 dark:border-rose-800 shadow-xl space-y-4 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-rose-600 text-white font-black text-xs flex items-center justify-center shrink-0">!</span>
+          <h3 id="examAlertModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">응시종목 확인 알림</h3>
+        </div>
+        <button type="button" onclick="closeExamAlertModal()" class="text-slate-400 hover:text-slate-600 font-bold px-1.5">✕</button>
       </div>
-      <p id="moveToCancelTargetLabel" class="text-slate-600 dark:text-slate-300 font-semibold"></p>
-      <input type="hidden" id="moveToCancelId" value="" />
-      <div class="space-y-2">
-        <label class="block font-bold text-slate-700 dark:text-slate-200">미시행 / 회차 제외 사유 *</label>
-        <select id="moveToCancelPreset" onchange="applyCancelReasonPreset(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
-          <option value="정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정">정식 공고 확인 결과 당해/회차 미시행 확정</option>
-          <option value="검정시행 조정제도(격년 시행) 대상 종목으로 당해 미시행">검정시행 조정제도(격년 시행) 적용으로 당해 미시행</option>
-          <option value="주관기관 일정 통합 또는 자격 종목 개편·폐지">주관기관 일정 통합 또는 종목 개편·폐지</option>
-          <option value="CUSTOM">직접 사유 입력</option>
-        </select>
-        <input id="moveToCancelReasonText" type="text" value="정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정" placeholder="상세 사유를 입력하세요" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
-      </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeMoveToCancelModal()" class="px-3.5 py-2 rounded-xl font-semibold bg-slate-100 dark:bg-slate-700">취소</button>
-        <button type="button" onclick="confirmMoveToCancelled()" class="px-4 py-2 rounded-xl font-bold bg-amber-600 hover:bg-amber-700 text-white">예상공고에서 삭제 후 사유 보관</button>
+      <div id="examAlertModalBody" class="space-y-3"></div>
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closeExamAlertModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white dark:bg-brand-600 dark:hover:bg-brand-700 transition">확인</button>
       </div>
     </div>
   </div>
@@ -562,7 +548,7 @@
 
       <ol class="space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
         <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-          <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 1.</span> 카드 하단의 <strong>[N 네이버(.ics)]</strong> 또는 응시종목 탭의 <strong>[일괄 .ics 다운로드]</strong>를 눌러 <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">.ics</code> 파일을 내려받습니다. (내 접수 시험일을 지정해 두면 그 날짜로 생성됩니다.)
+          <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 1.</span> 카드 하단의 <strong>[N 네이버]</strong> 또는 응시종목 탭의 <strong>[N 캘린더 일괄 다운로드]</strong>를 눌러 <code class="px-1 py-0.5 bg-slate-200 dark:bg-slate-700 rounded">.ics</code> 파일을 내려받습니다. (내 접수 시험일을 지정해 두면 그 날짜로 생성됩니다.)
         </li>
         <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <span class="font-extrabold text-brand-600 dark:text-blue-400">STEP 2 (PC 웹).</span> 네이버 캘린더 좌측 사이드바 <strong>[내 캘린더]</strong> 목록에서 일정을 넣을 캘린더 이름 오른쪽의 <strong>[▶] 화살표</strong>를 클릭한 뒤 <strong>[가져오기/내보내기]</strong>를 선택합니다.
@@ -692,7 +678,7 @@
       {
         id: 'qnet_ghg_eng', category: '국가기술', grade: '기사', baseCertName: '온실가스관리기사', name: '온실가스관리기사',
         agency: '한국산업인력공단 (Q-Net) · 기후에너지환경부',
-        round: '제2회 (연 2회: 제2·3회)', annualRoundsText: '정기 제2회 · 제3회 (제1회 미배정)',
+        round: '제2회 (정기 제2회 · 제3회)', annualRoundsText: '정기 제2회 · 제3회',
         isCbtDoc: true, pracType: '필답형', pracDetail: '온실가스관리 실무 — 필답형 (약 3시간, 100점 만점 60점 이상)',
         writtenSubjects: ['기후변화의 이해', '온실가스 배출원 파악', '온실가스 산정과 데이터 품질관리', '온실가스 감축관리', '온실가스 관련 법규'],
         writtenMethod: 'CBT 객관식 4지 택일형 · 5과목 100문항 (2시간 30분)',
@@ -718,7 +704,7 @@
       {
         id: 'qnet_3dprinter_ie', category: '국가기술', grade: '산업기사', baseCertName: '3D프린터개발산업기사', name: '3D프린터개발산업기사',
         agency: '한국산업인력공단 (Q-Net) · 과학기술정보통신부',
-        round: '제3회 (연 1회: 제3회 배정)', annualRoundsText: '정기 제3회 시행 (연 1회)',
+        round: '정기 제3회', annualRoundsText: '정기 제3회',
         isCbtDoc: true, pracType: '복합형(필답+작업)', pracDetail: '3D프린터 개발 실무 — 복합형 [필답형 + 회로구현·아두이노 프로그래밍 작업형]',
         writtenSubjects: ['3D프린터 회로 및 기구', '3D프린터 장치', '3D프린터 프로그램', '3D프린터 품질보증 및 안전관리'],
         writtenMethod: 'CBT 객관식 4지 택일형 · 4과목 80문항 (2시간)',
@@ -1413,7 +1399,7 @@
       {
         id: 'kca_infocomm_2027', category: '국가기술', grade: '기사', baseCertName: '정보통신기사', name: '정보통신기사 · 정보통신산업기사',
         agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
-        round: '제1회 (연 3회: 1·2·4회)', annualRoundsText: '2027년 정기 제1회 · 제2회 · 제4회 (KCA 시행)',
+        round: '제1회 (정기 제1회 · 제2회 · 제4회)', annualRoundsText: '정기 제1회 · 제2회 · 제4회',
         isCbtDoc: true, pracType: '필답형', pracDetail: '정보통신설비 설계·시공 및 감리 실무 — 필답형',
         writtenSubjects: ['디지털전자회로', '정보통신시스템', '정보통신네트워크', '정보전송공학', '전자계산기일반 및 정보설비기준'],
         writtenMethod: '전국 12개 KCA 시험장 CBT 필기',
@@ -1431,7 +1417,7 @@
       {
         id: 'kca_infosec_2027', category: '국가기술', grade: '기사', baseCertName: '정보보안기사', name: '정보보안기사 · 정보보안산업기사',
         agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
-        round: '제1회 (연 3회: 1·2·4회)', annualRoundsText: '2027년 정기 제1회 · 제2회 · 제4회 (KCA 시행)',
+        round: '제1회 (정기 제1회 · 제2회 · 제4회)', annualRoundsText: '정기 제1회 · 제2회 · 제4회',
         isCbtDoc: true, pracType: '필답형', pracDetail: '정보보안 실무 (시스템·네트워크·애플리케이션 침해대응 및 보안관제 필답·단답·서술형)',
         writtenSubjects: ['시스템 보안', '네트워크 보안', '애플리케이션 보안', '정보보안 일반', '정보보안 관리 및 법규'],
         writtenMethod: 'KCA 전국 시험장 CBT 필기 (과목당 40점 · 평균 60점 이상)',
@@ -1449,7 +1435,7 @@
       {
         id: 'kca_wireless_2027', category: '국가기술', grade: '기사', baseCertName: '무선설비기사', name: '무선설비 · 방송통신 · 전파전자통신 (기사 · 산업기사 · 기능사)',
         agency: '한국방송통신전파진흥원 (KCA · cq.or.kr) · 과학기술정보통신부',
-        round: '제1회 (KCA 정기 1·2·4회)', annualRoundsText: '2027년 KCA 정기검정 제1회 · 제2회 · 제4회',
+        round: '제1회 (정기 제1회 · 제2회 · 제4회)', annualRoundsText: '정기 제1회 · 제2회 · 제4회',
         isCbtDoc: true, pracType: '작업형', pracDetail: '무선·방송·전파통신 회로 조립·계측기 측정 및 설비 설계 실무 작업형',
         writtenSubjects: ['디지털전자회로', '무선통신시스템 / 방송통신시스템', '안테나공학 / 전송기술', '전자계산기일반 및 무선설비기준'],
         writtenMethod: 'KCA 전국 시험장 CBT 필기',
@@ -1861,7 +1847,9 @@
           return JSON.parse(JSON.stringify(tplMap[rn] || tplMap[Object.keys(tplMap)[0]]));
         });
         var first = roundsData[0];
-        var roundLabels = roundsData.map(function (r) { return r.roundLabel; }).join(' · ');
+        var roundLabels = (series === 'ALWAYS')
+          ? '연중 상시검정'
+          : ('정기 ' + rNums.map(function (rn) { return '제' + rn + '회'; }).join(' · '));
 
         var pracType = '필답형/작업형(공고참조)';
         var pracDetail = '종목별 필답형·작업형·복합형 세부 방식은 큐넷 출제기준 참조';
@@ -1882,8 +1870,8 @@
           baseCertName: nm,
           name: nm,
           agency: '한국산업인력공단 (Q-Net) · 직무분야: ' + fld,
-          round: first.roundLabel + ' (' + roundLabels + ')',
-          annualRoundsText: roundLabels + ' 시행',
+          round: roundsData.length === 1 ? roundLabels : (first.roundLabel + ' (' + roundLabels + ')'),
+          annualRoundsText: roundLabels,
           isCbtDoc: Boolean(first.isCbtDoc),
           pracType: pracType,
           pracDetail: pracDetail,
@@ -1971,7 +1959,7 @@
       planned: ['qnet_air_eng', 'kins_ri_2027'], // ✓ 응시종목
       selectedRounds: {}, // { [certId]: roundIdx } — 회차 선택만 가볍게 보관해 예상→확정 동기화 시 항상 최신 공고 반영!
       bookedDates: {}, // { [certId]: { docDate, pracDate, memo } }
-      removedForecastIds: [],
+      acknowledgedIssues: {}, // { [issueKey]: true }
       exemptSubjects: [],
       passedCerts: [],
       cancelledRecords: []
@@ -2001,7 +1989,7 @@
       if (!Array.isArray(item.roundsData) || !item.roundsData[roundIdx]) return item;
       var r = item.roundsData[roundIdx];
       item.selectedRoundIdx = roundIdx;
-      item.round = r.roundLabel + (item.annualRoundsText ? ' (' + item.annualRoundsText + ')' : '');
+      item.round = (item.roundsData.length === 1) ? (item.annualRoundsText || r.roundLabel) : (r.roundLabel + (item.annualRoundsText ? ' (' + item.annualRoundsText + ')' : ''));
       item.isCbtDoc = Boolean(r.isCbtDoc);
       item.docApplyStart = r.docApplyStart || null;
       item.docApplyEnd = r.docApplyEnd || null;
@@ -2020,7 +2008,7 @@
       var merged = [];
       var todayYmd = getTodayYmd();
       BASE_CATALOG_CACHE.forEach(function (base) {
-        if (!base.isConfirmed && appState.removedForecastIds.indexOf(base.id) !== -1) return;
+        // All forecast & confirmed items remain searchable; official unscheduled items live in DEFAULT_CANCELLED_RECORDS
         var item = getEffectiveItemForYear(base, appState.targetYear);
         if (Array.isArray(item.roundsData) && item.roundsData.length > 0) {
           var autoIdx = getAutoCurrentRoundIndex(item.roundsData, todayYmd);
@@ -2089,7 +2077,7 @@
             }
           });
         }
-        appState.removedForecastIds = Array.isArray(loaded.removedForecastIds) ? loaded.removedForecastIds : [];
+        appState.acknowledgedIssues = (loaded.acknowledgedIssues && typeof loaded.acknowledgedIssues === 'object') ? loaded.acknowledgedIssues : {};
         appState.exemptSubjects = Array.isArray(loaded.exemptSubjects) ? loaded.exemptSubjects.map(function (ex) {
           var normGrp = normalizeExemptGroupCode(ex.group, ex.name);
           return {
@@ -2106,9 +2094,7 @@
           }
           return c;
         }) : [];
-        appState.cancelledRecords = Array.isArray(loaded.cancelledRecords) && loaded.cancelledRecords.length > 0
-          ? loaded.cancelledRecords
-          : cloneDeep(DEFAULT_CANCELLED_RECORDS);
+        appState.cancelledRecords = cloneDeep(DEFAULT_CANCELLED_RECORDS);
         appState.darkMode = Boolean(loaded.darkMode);
       } else {
         appState.targetYear = autoYr;
@@ -2123,6 +2109,7 @@
       applyTheme();
       renderAll();
       calculateExemption();
+      checkUnacknowledgedPlannedIssues();
     }
 
     function handleYearChange(yrVal) {
@@ -2166,7 +2153,7 @@
         planned: appState.planned,
         selectedRounds: appState.selectedRounds,
         bookedDates: appState.bookedDates,
-        removedForecastIds: appState.removedForecastIds,
+        acknowledgedIssues: appState.acknowledgedIssues,
         exemptSubjects: appState.exemptSubjects,
         passedCerts: appState.passedCerts,
         cancelledRecords: appState.cancelledRecords,
@@ -2846,11 +2833,199 @@
       });
     }
 
+    // 필기시험일 직접 지정 가능 대상 판정:
+    // 1) 기사 · 산업기사 · 기능사 중 CBT 기간 선택형 필기시험 (빅데이터분석기사·원자력기사 등 단일 지정일 지필 제외)
+    // 2) 상시시험(상시검정 기능사, 대한상공회의소 상시, 한국소방안전원 상시, 국제 상시 CBT 등)
+    function isSelectableWrittenDateExam(item) {
+      if (!item) return false;
+      var roundText = String((item.round || '') + ' ' + (item.annualRoundsText || ''));
+      if (roundText.indexOf('상시') !== -1) return true;
+      var g = String(item.grade || '');
+      var isTargetTechGrade = (g === '기사' || g === '산업기사' || g === '기능사' || g === '기능사(상시)');
+      if (isTargetTechGrade && item.isCbtDoc && Boolean(item.docExamEnd)) {
+        return true;
+      }
+      return false;
+    }
+
+    // 응시종목 주요 공식 이슈(과목 개편 · 장비 변경 · 전산 중단 등) 조회
+    function getMajorExamIssuesForItem(item) {
+      if (!item) return [];
+      var issues = [];
+      var yr = appState.targetYear;
+      var baseNm = String(item.baseCertName || item.name || '');
+
+      if (yr === 2027) {
+        if (item.id === 'pro_fire_facility_2027' || baseNm.indexOf('소방시설관리사') !== -1) {
+          issues.push({
+            key: item.id + '::fire_mgr_2027_reform',
+            badge: '2027 과목 전면 개편',
+            title: '제27회 소방시설관리사 1·2차 시험과목 전면 개편 시행',
+            detail: '2027년부터 1차 필기가 4과목(소방안전관리론, 소방기계 점검실무, 소방전기 점검실무, 소방 관계 법령)으로, 2차 시험이 소방시설등 점검실무·관리실무로 전면 개편됩니다. (1차 2027-05-01 / 2차 2027-09-04)'
+          });
+        }
+        if (baseNm === '산업안전기사') {
+          issues.push({
+            key: item.id + '::ind_safety_2027_reform',
+            badge: '2027 출제기준·과목 개편',
+            title: '2027.1.1 시행 산업안전기사 필기 6과목 → 5과목 통합 개편',
+            detail: '2027년 1월 1일부터 전기·화학 설비 위험방지 과목이 [전기 및 화학설비 안전관리]로 통합되어 총 5과목 100문항(2시간 30분) 체제로 시행됩니다.'
+          });
+        }
+        if (baseNm === '정보처리기사') {
+          issues.push({
+            key: item.id + '::it_eng_2027_reform',
+            badge: '2027 출제기준·과목 개편',
+            title: '2027.1.1 시행 정보처리기사 필기 5과목 → 4과목 통합 개편',
+            detail: '2027년 1월 1일부터 기존 소프트웨어 설계 과목이 [소프트웨어 개발]에 통합되어 총 4과목 80문항(2시간)으로 변경 시행됩니다.'
+          });
+        }
+        if (baseNm.indexOf('환경측정분석사') !== -1) {
+          issues.push({
+            key: item.id + '::env_analyst_2027_gc',
+            badge: '2027 하반기 실기 장비 변경',
+            title: '2027년 하반기(제26회) 실기 유기분석 GC 장비 추첨 배정 안내',
+            detail: '국립환경인재개발원 공고(제2026-26호)에 따라 2027년 하반기 실기시험부터 유기분석 GC 장비가 2종(Agilent 7890 / PerkinElmer Clarus 690)으로 다변화되어 무작위 추첨 배정됩니다.'
+          });
+        }
+        if (String(item.agency || '').indexOf('Q-Net') !== -1) {
+          var overlapsOctOutage =
+            (item.pracApplyStart && item.pracApplyStart >= '2027-09-15' && item.pracApplyStart <= '2027-11-10') ||
+            (item.pracExamDate && item.pracExamDate >= '2027-10-08' && item.pracExamDate <= '2027-12-10') ||
+            (item.docExamDate && item.docExamDate >= '2027-10-01' && item.docExamDate <= '2027-11-20');
+          if (overlapsOctOutage) {
+            issues.push({
+              key: item.id + '::qnet_2027_oct_outage_' + (item.selectedRoundIdx || 0),
+              badge: '큐넷 전산 중단 공지',
+              title: '차세대 큐넷 전산 구축에 따른 서비스 전면 중단 (10.8 ~ 10.18)',
+              detail: '2027.10.08(금) 18:00 ~ 10.18(월) 09:00 기간 동안 큐넷 원서접수·수험표 출력·자격증 발급이 전면 중단됩니다. 실기 접수 및 수험표 사전 출력 일정을 미리 확인하세요.'
+            });
+          }
+        }
+      }
+      return issues;
+    }
+
+    var pendingAlertIssueKeys = [];
+
+    function saveWrittenDateFromAlertModal(certId) {
+      var inp = document.getElementById('alertModalDocDateInput');
+      if (!inp || !inp.value) {
+        showToast('필기시험일을 선택해 주세요.');
+        return;
+      }
+      setInlineWrittenDate(certId, inp.value);
+      closeExamAlertModal();
+    }
+
+    function openExamAlertModal(certId) {
+      var item = WORKING_SCHEDULES.find(function (s) { return s.id === certId; });
+      if (!item) return;
+      var eff = getEffectiveExamDates(item);
+      var isPlanned = appState.planned.indexOf(item.id) !== -1;
+      var needsWrittenDate = isPlanned && isSelectableWrittenDateExam(item) && !eff.bookedDocDate;
+      var issues = getMajorExamIssuesForItem(item);
+
+      pendingAlertIssueKeys = issues.map(function (iss) { return iss.key; });
+
+      var titleEl = document.getElementById('examAlertModalTitle');
+      var bodyEl = document.getElementById('examAlertModalBody');
+      if (!titleEl || !bodyEl) return;
+
+      titleEl.textContent = item.name;
+      var blocks = [];
+
+      if (needsWrittenDate) {
+        var hasWindow = Boolean(item.isCbtDoc && item.docExamDate && item.docExamEnd);
+        var minMaxAttr = hasWindow ? (' min="' + escapeHtml(item.docExamDate) + '" max="' + escapeHtml(item.docExamEnd) + '"') : '';
+        var rangeDesc = hasWindow
+          ? ('선택 가능 기간 : ' + escapeHtml(formatCompactDateRange(item.docExamDate, item.docExamEnd)))
+          : ('시행 일정 : ' + escapeHtml(item.annualRoundsText || item.round || '-'));
+
+        blocks.push(
+          '<div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 space-y-2.5">' +
+            '<div class="text-sm font-black text-rose-700 dark:text-rose-300">필기시험일을 지정하시오.</div>' +
+            '<div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">' + rangeDesc + '</div>' +
+            '<div class="flex items-center gap-2 pt-0.5">' +
+              '<input id="alertModalDocDateInput" type="date"' + minMaxAttr + ' class="flex-1 px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-slate-800 font-bold text-slate-900 dark:text-white" />' +
+              '<button type="button" onclick="saveWrittenDateFromAlertModal(\'' + item.id + '\')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold whitespace-nowrap transition">지정 저장</button>' +
+            '</div>' +
+          '</div>'
+        );
+        if (issues.length === 0) {
+          showToast('필기시험일을 지정하시오.');
+        }
+      }
+
+      issues.forEach(function (iss) {
+        blocks.push(
+          '<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 space-y-1.5">' +
+            '<div class="inline-flex items-center px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">' + escapeHtml(iss.badge) + '</div>' +
+            '<div class="font-extrabold text-slate-900 dark:text-white text-xs leading-snug">' + escapeHtml(iss.title) + '</div>' +
+            '<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11.5px]">' + escapeHtml(iss.detail) + '</p>' +
+          '</div>'
+        );
+      });
+
+      if (blocks.length === 0) return;
+      bodyEl.innerHTML = blocks.join('');
+      openModalSmooth('examAlertModal');
+    }
+
+    function checkUnacknowledgedPlannedIssues() {
+      var activeList = getActiveUnacquiredSchedules();
+      var plannedItems = activeList.filter(function (s) { return appState.planned.indexOf(s.id) !== -1; });
+      var unackedBlocks = [];
+      var newKeys = [];
+
+      plannedItems.forEach(function (item) {
+        var issues = getMajorExamIssuesForItem(item);
+        issues.forEach(function (iss) {
+          if (!appState.acknowledgedIssues[iss.key]) {
+            newKeys.push(iss.key);
+            unackedBlocks.push(
+              '<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 space-y-1.5">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold">' + escapeHtml(iss.badge) + '</span>' +
+                  '<span class="font-extrabold text-brand-700 dark:text-blue-300 text-xs">' + escapeHtml(item.name) + '</span>' +
+                '</div>' +
+                '<div class="font-extrabold text-slate-900 dark:text-white text-xs leading-snug">' + escapeHtml(iss.title) + '</div>' +
+                '<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[11.5px]">' + escapeHtml(iss.detail) + '</p>' +
+              '</div>'
+            );
+          }
+        });
+      });
+
+      if (unackedBlocks.length > 0) {
+        pendingAlertIssueKeys = newKeys;
+        var titleEl = document.getElementById('examAlertModalTitle');
+        var bodyEl = document.getElementById('examAlertModalBody');
+        if (titleEl && bodyEl) {
+          titleEl.textContent = '응시종목 주요 변경 · 유의사항 안내';
+          bodyEl.innerHTML = unackedBlocks.join('');
+          openModalSmooth('examAlertModal');
+        }
+      }
+    }
+
+    function closeExamAlertModal() {
+      if (pendingAlertIssueKeys.length > 0) {
+        pendingAlertIssueKeys.forEach(function (k) { appState.acknowledgedIssues[k] = true; });
+        pendingAlertIssueKeys = [];
+        persistState();
+      }
+      closeModalSmooth('examAlertModal');
+    }
+
     function selectCardRound(certId, roundIdx) {
       appState.selectedRounds[certId] = { idx: roundIdx, savedOn: getTodayYmd() };
       WORKING_SCHEDULES = rebuildWorkingSchedules();
       persistState();
       renderAll();
+      if (appState.planned.indexOf(certId) !== -1) {
+        checkUnacknowledgedPlannedIssues();
+      }
     }
 
     function setInlineWrittenDate(certId, ymdVal) {
@@ -2886,12 +3061,17 @@
         ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">확정공고</span>'
         : '';
 
-      var conflictTag = conflictDate
-        ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-200 border border-rose-300">중복 ' + escapeHtml(conflictDate) + '</span>'
-        : '';
-
       var orgInfo = getIssuingAndMinistry(item);
-      var roundInfoLine = item.round || item.annualRoundsText || (appState.targetYear + '년 시행');
+      var roundInfoLine = item.annualRoundsText || item.round || (appState.targetYear + '년 시행');
+
+      var canSelectWrittenDate = isSelectableWrittenDateExam(item);
+      var itemIssues = (cardContext === 'PLANNED') ? getMajorExamIssuesForItem(item) : [];
+      var needsWrittenDateAlert = (cardContext === 'PLANNED') && canSelectWrittenDate && !eff.bookedDocDate;
+      var showRedExclamation = (cardContext === 'PLANNED') && (needsWrittenDateAlert || itemIssues.length > 0);
+      var exclamationTitle = needsWrittenDateAlert ? '필기시험일을 지정하시오.' : '응시종목 주요 변경·공지 확인';
+      var redAlertBtnHtml = showRedExclamation
+        ? '<button type="button" onclick="openExamAlertModal(\'' + item.id + '\')" aria-label="' + escapeHtml(exclamationTitle) + '" title="' + escapeHtml(exclamationTitle) + '" class="w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-black text-xs inline-flex items-center justify-center shadow-sm ring-2 ring-rose-200 dark:ring-rose-900/70 shrink-0 transition">!</button>'
+        : '';
 
       // 필기시험일: 사용자가 직접 시험일을 지정한 경우 기존 범위 대신 내 지정일로 즉시 대체!
       var docApplyCell = escapeHtml(formatCompactDateRange(item.docApplyStart, item.docApplyEnd));
@@ -2941,20 +3121,21 @@
       }
 
       var inlineWrittenPickerHtml = '';
-      if (cardContext === 'PLANNED') {
+      if (cardContext === 'PLANNED' && canSelectWrittenDate) {
         var hasCbtWindow = Boolean(item.isCbtDoc && item.docExamDate && item.docExamEnd);
         var minAttr = hasCbtWindow ? (' min="' + escapeHtml(item.docExamDate) + '" max="' + escapeHtml(item.docExamEnd) + '"') : '';
         var windowText = hasCbtWindow
-          ? ('CBT 선택 기간: ' + escapeHtml(formatCompactDateRange(item.docExamDate, item.docExamEnd)))
-          : ('공고 필기일: ' + escapeHtml(item.docExamDate || '-'));
+          ? ('선택 가능 기간 : ' + escapeHtml(formatCompactDateRange(item.docExamDate, item.docExamEnd)))
+          : ('상시 시험일 선택');
         inlineWrittenPickerHtml =
-          '<div class="p-2.5 rounded-xl bg-brand-50/80 dark:bg-blue-950/40 border border-brand-200 dark:border-blue-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
+          '<div class="p-2.5 rounded-xl ' + (eff.bookedDocDate ? 'bg-brand-50/80 dark:bg-blue-950/40 border-brand-200 dark:border-blue-800/80' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800') + ' border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">' +
             '<div>' +
-              '<div class="font-extrabold text-brand-700 dark:text-blue-300">내 필기시험일 직접 지정</div>' +
+              '<div class="font-extrabold ' + (eff.bookedDocDate ? 'text-brand-700 dark:text-blue-300' : 'text-rose-700 dark:text-rose-300') + '">내 필기시험일 직접 지정</div>' +
               '<div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">' + windowText + '</div>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<input type="date" aria-label="내 필기시험 응시일 선택" value="' + escapeHtml(eff.bookedDocDate || '') + '"' + minAttr + ' onchange="setInlineWrittenDate(\'' + item.id + '\', this.value)" class="px-2.5 py-1.5 rounded-lg border border-brand-300 dark:border-blue-700 bg-white dark:bg-slate-800 font-bold text-slate-900 dark:text-white" />' +
+              '<button type="button" onclick="openBookedDateModal(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-700 dark:text-indigo-300 font-bold whitespace-nowrap">시간·장소 메모</button>' +
               (eff.bookedDocDate
                 ? '<button type="button" onclick="setInlineWrittenDate(\'' + item.id + '\', \'\')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-300 font-bold">초기화</button>'
                 : '') +
@@ -2962,12 +3143,8 @@
           '</div>';
       }
 
-      var bookedInfoLine = eff.bookedMemo
+      var bookedInfoLine = (cardContext === 'PLANNED' && canSelectWrittenDate && eff.bookedMemo)
         ? '<p class="text-xs text-brand-700 dark:text-blue-300 bg-brand-50/70 dark:bg-blue-950/40 px-3 py-1.5 rounded-lg font-semibold">📌 내 접수 메모: ' + escapeHtml(eff.bookedMemo) + '</p>'
-        : '';
-
-      var forecastCancelBtn = !item.isConfirmed
-        ? '<button type="button" onclick="openMoveToCancelModal(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition">미시행 제외</button>'
         : '';
 
       var starSvg = isInterest
@@ -2982,14 +3159,13 @@
         '</svg>';
 
       return (
-        '<article class="cert-card-smooth bg-white dark:bg-slate-800 rounded-2xl p-4 border ' + (conflictDate ? 'border-rose-400 dark:border-rose-600' : 'border-slate-200 dark:border-slate-700') + ' shadow-sm space-y-3">' +
+        '<article class="cert-card-smooth bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">' +
           '<!-- Top Row: [4-Tier Classification -> 접수 D-날짜 -> 확정공고] on left + [Square Star & Square Calendar-Check] on top-right -->' +
           '<div class="flex items-center justify-between gap-2">' +
             '<div class="flex items-center gap-1.5 flex-wrap min-w-0">' +
               '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ' + tierStyle + '">' + escapeHtml(tierLabel) + '</span>' +
               formatDDayBadge(milestone) +
               confirmBadge +
-              conflictTag +
             '</div>' +
             '<div class="flex items-center gap-1.5 shrink-0">' +
               '<button type="button" onclick="toggleInterest(\'' + item.id + '\')" aria-label="관심종목 체크" title="관심종목" class="w-8 h-8 rounded-lg flex items-center justify-center border transition ' +
@@ -3011,6 +3187,7 @@
           '<div class="space-y-1">' +
             '<div class="flex items-center gap-2 flex-wrap">' +
               '<h3 onclick="openCertDetailModal(\'' + item.id + '\')" class="cursor-pointer text-sm sm:text-base font-extrabold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-blue-400 leading-snug">' + escapeHtml(item.name) + '</h3>' +
+              redAlertBtnHtml +
               getPracTypeBadge(item.pracType) +
             '</div>' +
             '<div class="text-xs text-slate-600 dark:text-slate-300 space-y-0.5 leading-relaxed">' +
@@ -3062,10 +3239,6 @@
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<button type="button" onclick="downloadSingleICS(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-naver hover:opacity-95 text-white transition">N 네이버</button>' +
               '<button type="button" onclick="openGoogleCalendar(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-brand-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition">G 캘린더</button>' +
-              '<button type="button" onclick="openBookedDateModal(\'' + item.id + '\')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">시험일 지정</button>' +
-            '</div>' +
-            '<div class="flex items-center gap-1.5">' +
-              forecastCancelBtn +
             '</div>' +
           '</div>' +
         '</article>'
@@ -3160,17 +3333,25 @@
       if (conflictInfo.conflicts.length > 0) {
         alertBox.classList.remove('hidden');
         alertBox.innerHTML =
-          '<div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1.5">' +
-            '<div class="font-extrabold text-amber-900 dark:text-amber-200">관심종목 간 동시 시행일 겹침 참고 : ' + conflictInfo.conflicts.length + '건</div>' +
-            '<div class="text-amber-800/90 dark:text-amber-300/90">실제 응시할 종목만 [+ 응시예정]으로 확정하세요.</div>' +
-            '<div class="space-y-0.5 pt-0.5 font-semibold text-amber-950 dark:text-amber-100">' +
+          '<div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border-2 border-amber-300 dark:border-amber-700 text-xs space-y-2 shadow-sm">' +
+            '<div class="font-extrabold text-amber-950 dark:text-amber-200">관심종목 간 동시 시행일 겹침 참고 : ' + conflictInfo.conflicts.length + '건</div>' +
+            '<div class="space-y-1.5">' +
               conflictInfo.conflicts.map(function (c) {
                 var uniqueNames = [];
                 c.entries.forEach(function (e) {
                   var label = e.shortName || e.name;
                   if (uniqueNames.indexOf(label) === -1) uniqueNames.push(label);
                 });
-                return '<div>- ' + escapeHtml(c.date) + ' : ' + escapeHtml(uniqueNames.join(' ↔ ')) + '</div>';
+                var highlightedCerts = uniqueNames.map(function (nm) {
+                  return '<span class="font-black text-rose-700 dark:text-rose-300">' + escapeHtml(nm) + '</span>';
+                }).join('<span class="mx-1 font-black text-amber-700 dark:text-amber-300">↔</span>');
+                return (
+                  '<div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900/90 border-l-4 border-rose-500 border border-amber-200 dark:border-rose-800/80 flex items-center gap-2 flex-wrap shadow-sm">' +
+                    '<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white font-extrabold text-xs tracking-tight shrink-0">' + escapeHtml(c.date) + '</span>' +
+                    '<span class="font-extrabold text-slate-400">:</span>' +
+                    '<span class="text-xs sm:text-sm leading-snug">' + highlightedCerts + '</span>' +
+                  '</div>'
+                );
               }).join('') +
             '</div>' +
           '</div>';
@@ -3261,13 +3442,21 @@
         if (appState.interests.indexOf(id) === -1) {
           appState.interests.push(id);
         }
-        showToast('✓ 실제 시험응시 예정 종목으로 확정했습니다! 접수 후 [접수일 지정]으로 내 시험일을 입력해 보세요.');
+        var addedItem = WORKING_SCHEDULES.find(function (s) { return s.id === id; });
+        if (addedItem && isSelectableWrittenDateExam(addedItem) && !(appState.bookedDates[id] && appState.bookedDates[id].docDate)) {
+          showToast('✓ 응시종목으로 등록했습니다. [3. 응시종목]에서 필기시험일을 지정해 주세요.');
+        } else {
+          showToast('✓ 실제 시험응시 예정 종목으로 등록했습니다.');
+        }
       } else {
         appState.planned.splice(idx, 1);
         showToast('시험응시 예정 종목에서 제외했습니다 (★ 관심 체크는 유지됨).');
       }
       persistState();
       renderAll();
+      if (idx === -1) {
+        checkUnacknowledgedPlannedIssues();
+      }
     }
 
     // Booked Exam Date Modal Handlers (Update actual CBT / Practical booked date!)
@@ -3494,92 +3683,17 @@
         return;
       }
       box.innerHTML = appState.cancelledRecords.map(function (rec) {
-        var restoreBtn = rec.restoreId
-          ? '<button type="button" onclick="restoreCancelledToForecast(\'' + rec.id + '\')" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 dark:bg-blue-900/40 dark:text-blue-300 font-bold shrink-0">복원</button>'
-          : '';
         return (
-          '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-2">' +
-            '<div class="space-y-1 min-w-0">' +
-              '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="px-2 py-0.2 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[10px] font-extrabold">미시행·제외</span>' +
-                '<span class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(rec.name) + '</span>' +
-                '<span class="text-[11px] text-slate-400">(' + escapeHtml(rec.agency || '-') + ' · ' + escapeHtml(rec.dateRecorded || '-') + ')</span>' +
-              '</div>' +
-              '<p class="text-slate-600 dark:text-slate-300">사유: ' + escapeHtml(rec.reason) + '</p>' +
+          '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 space-y-1">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 text-[10px] font-extrabold">미시행</span>' +
+              '<span class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(rec.name) + '</span>' +
+              '<span class="text-[11px] text-slate-400">(' + escapeHtml(rec.agency || '-') + ')</span>' +
             '</div>' +
-            '<div class="flex items-center gap-1 shrink-0">' +
-              restoreBtn +
-              '<button type="button" onclick="removeCancelledRecord(\'' + rec.id + '\')" class="px-2 py-1 rounded text-slate-400 hover:text-rose-600 font-bold">✕</button>' +
-            '</div>' +
+            '<p class="text-slate-600 dark:text-slate-300 leading-relaxed">사유 : ' + escapeHtml(rec.reason) + '</p>' +
           '</div>'
         );
       }).join('');
-    }
-
-    function openMoveToCancelModal(certId) {
-      var item = WORKING_SCHEDULES.find(function (s) { return s.id === certId; });
-      if (!item) return;
-      document.getElementById('moveToCancelId').value = item.id;
-      document.getElementById('moveToCancelTargetLabel').textContent = '대상: ' + item.name + ' (' + item.round + ')';
-      document.getElementById('moveToCancelPreset').value = '정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정';
-      document.getElementById('moveToCancelReasonText').value = '정식 공고 확인 결과 당해 연도(또는 해당 회차) 미시행 확정';
-      openModalSmooth('moveToCancelModal');
-    }
-
-    function closeMoveToCancelModal() { closeModalSmooth('moveToCancelModal'); }
-
-    function applyCancelReasonPreset(val) {
-      var input = document.getElementById('moveToCancelReasonText');
-      if (!input) return;
-      if (val === 'CUSTOM') { input.value = ''; input.focus(); }
-      else input.value = val;
-    }
-
-    function confirmMoveToCancelled() {
-      var id = document.getElementById('moveToCancelId').value;
-      var reason = document.getElementById('moveToCancelReasonText').value.trim();
-      if (!id || !reason) { showToast('미시행 제외 사유를 입력해 주세요.'); return; }
-      var item = WORKING_SCHEDULES.find(function (s) { return s.id === id; });
-      if (!item) return;
-
-      appState.cancelledRecords.unshift({
-        id: 'canc_' + Date.now(),
-        name: item.name + ' (' + item.round + ')',
-        agency: item.agency,
-        dateRecorded: getTodayYmd(),
-        reason: reason,
-        restoreId: id
-      });
-      if (appState.removedForecastIds.indexOf(id) === -1) appState.removedForecastIds.push(id);
-      appState.interests = appState.interests.filter(function (b) { return b !== id; });
-      appState.planned = appState.planned.filter(function (b) { return b !== id; });
-
-      WORKING_SCHEDULES = rebuildWorkingSchedules();
-      closeMoveToCancelModal();
-      persistState();
-      renderAll();
-      showToast('예상공고에서 삭제하고 [미시행 사유 모음]에 기록했습니다.');
-    }
-
-    function restoreCancelledToForecast(cancId) {
-      var rec = appState.cancelledRecords.find(function (r) { return r.id === cancId; });
-      if (!rec || !rec.restoreId) return;
-      appState.removedForecastIds = appState.removedForecastIds.filter(function (id) { return id !== rec.restoreId; });
-      appState.cancelledRecords = appState.cancelledRecords.filter(function (r) { return r.id !== cancId; });
-      WORKING_SCHEDULES = rebuildWorkingSchedules();
-      persistState();
-      renderCancelledList();
-      renderAll();
-      showToast('목록으로 다시 복원했습니다.');
-    }
-
-
-
-    function removeCancelledRecord(cancId) {
-      appState.cancelledRecords = appState.cancelledRecords.filter(function (r) { return r.id !== cancId; });
-      persistState();
-      renderCancelledList();
-      renderStatsStrip();
     }
 
     // Search & Filters
@@ -4064,16 +4178,24 @@
         var roundLimitYmd = (group === 'professional' && isTwoYearProfessionalExam(r.title)) ? twoYrExpYmd : expYmd;
         var isEligible = r.applyStart <= roundLimitYmd;
         if (isEligible) eligibleCount++;
+        var tStr = String(r.title || '');
+        var regMatch = tStr.match(/제([1-4])회\s*실기/);
+        var applyLabel = regMatch
+          ? ('실기 ' + regMatch[1] + '차 접수시작')
+          : (tStr.indexOf('2차') !== -1 ? '2차 접수시작' : (tStr.indexOf('면접') !== -1 ? '면접 접수시작' : '실기 접수시작'));
         return (
           '<div class="flex items-center justify-between gap-2 p-3 rounded-xl border text-xs ' +
             (isEligible ? 'bg-emerald-50/60 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800' : 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-800 opacity-75') + '">' +
-            '<div>' +
-              '<div class="font-extrabold text-slate-900 dark:text-white">' + escapeHtml(r.title) + '</div>' +
-              '<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">실기·2차 접수시작: <strong>' + escapeHtml(r.applyStart) + '</strong> · 시험일: ' + escapeHtml(r.examDate) + '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="font-extrabold text-slate-900 dark:text-white break-keep leading-snug">' + escapeHtml(r.title) + '</div>' +
+              '<div class="text-[11px] text-slate-600 dark:text-slate-300 mt-1 space-y-0.5 leading-relaxed">' +
+                '<div class="whitespace-nowrap">' + escapeHtml(applyLabel) + ' : <strong>' + escapeHtml(r.applyStart) + '</strong></div>' +
+                '<div class="whitespace-nowrap">시험일 : <strong>' + escapeHtml(r.examDate) + '</strong></div>' +
+              '</div>' +
             '</div>' +
             (isEligible
-              ? '<span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-600 text-white shrink-0">응시 가능</span>'
-              : '<span class="px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0">기간 만료</span>') +
+              ? '<span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-600 text-white shrink-0 whitespace-nowrap">응시 가능</span>'
+              : '<span class="px-2.5 py-1 rounded-full font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 shrink-0 whitespace-nowrap">기간 만료</span>') +
           '</div>'
         );
       }).join('');
